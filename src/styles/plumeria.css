@@ -2670,3 +2670,6 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 
 /* お問い合わせ・採用の受付停止のお知らせ：淡い赤の面 → 白地に左の赤の帯（枠線はそのまま） */
 .pl .pl-form-disabled-banner { background: #ffffff; box-shadow: inset 4px 0 0 #b3453a; }
+/* 重要事項説明の「公開情報で確認できる項目」の項目名の列：淡い灰色の面 → 白地（2026-11-29 ボス指示）。
+   項目名は太字のまま、文字を深いティールにして値と見分ける。ほかのページの同じ部品（アクセスの札など）は変えない */
+.pl #public .pl-hs-facts dt { background: #ffffff; padding-inline: 0; color: var(--green-deep); }
