@@ -2638,3 +2638,35 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-hero-copy,
   .pl .pl-hero-tiles .pl-tile { background: color-mix(in srgb, var(--surface) 96%, transparent); }
 }
+
+/* ── 白基調・色はアクセントに（2026-11-29 ボス指示。トップで見本を比べ「案2」を全ページに）─────────────────
+   地と飾りの面はすべて白にし、ブランドの色（ターコイズ・深いティール・花芯の黄・ピンク）は
+   線・縁・左の帯・文字・小さな印にだけ使う。
+   色の面のまま残すもの（案2）：一番上のお知らせの帯（デモであることを確実に伝えるため）、
+   右下の電話・見学ボタン（白い写真や地の上でも見失わないため）、申し込み・電話のボタン、
+   表の見出し・料金や対象の図・グラフ・状況の札（色そのものが意味を持つもの）、選び方の図。
+   元に戻すときは、このブロックを消す。 */
+.pl { --bg: #ffffff; }
+.pl .pl-hero-media { background: #ffffff; }
+
+/* フッター：淡い水色のグラデーションの面 → 白地、上にターコイズの線。上の波も白にする（白地どうしで見えなくなる） */
+.pl .pl-foot { background-color: #ffffff; background-image: none; border-top: 3px solid var(--green); }
+.pl .pl-hill-foot { color: #ffffff; }
+
+/* トップの電話番号の枠：ミントの面 → 白地にターコイズの細い縁 */
+.pl .pl-hero-desk { background: #ffffff; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--green) 45%, white); }
+.pl .pl-hero-desk:hover { background: color-mix(in srgb, var(--mint) 45%, white); }
+
+/* 採用の帯：砂色の面 → 白地に左の黄の帯と細い枠 */
+.pl .pl-recruit-strip { background: #ffffff; box-shadow: inset 5px 0 0 var(--accent), inset 0 0 0 1px var(--line); }
+
+/* 訪問介護・訪問看護の支援内容の枠：淡いターコイズの面 → 白地（左のターコイズの帯は残す） */
+.pl .pl-taskgroup { background: #ffffff; }
+
+/* ショートステイの医療行為の枠：可・要相談・不可の淡い色の面 → 白地。
+   区別は左の色の帯（線の種類も違う）と「可・要相談・不可」の札で残す */
+.pl .pl-med-group,
+.pl .pl-med-group[data-st] { background: #ffffff; }
+
+/* お問い合わせ・採用の受付停止のお知らせ：淡い赤の面 → 白地に左の赤の帯（枠線はそのまま） */
+.pl .pl-form-disabled-banner { background: #ffffff; box-shadow: inset 4px 0 0 #b3453a; }
