@@ -2716,3 +2716,26 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-head .pl-brand-name { letter-spacing: 0.04em; }
   .pl .pl-head .pl-brand-en { letter-spacing: 0.12em; }
 }
+
+/* ── 島とロゴの札・採用情報の札の角（2026-11-29 ボス判断：決定会議の案A）─────────────────
+   【決まりの例外】2026-10-20 の決まり（四角を基本に、押せる物だけ小さな丸 4px、大きなカード 3px）に対して、
+   次の部品は「ブランド部品」として例外にし、iPhone のアプリのアイコンと同じくらいの丸みにする。
+     ・島（ダイナミックアイランド風のメニュー全体）と、ハンバーガーを開いた一覧 … 18px
+     ・ロゴの札（ヘッダー・トップの写真の上・フッター）と、ヘッダーの「採用情報」の札 … 13px
+   値は、PC 文字サイズ「大」での高さ（島84px・札60px）の約22%。文字サイズや画面幅で高さが変わるため、
+   割合は島で約17〜24%、札で約16〜25%の幅で動く（px で固定し、高さには連動させない）。
+   この例外はここに挙げた部品だけに限る。ボタン・タイル・カードなど、ほかの部品は 4px（3px）のまま。
+   滑らかな角（corner-shape: squircle）は使えるブラウザだけで付き、使えない環境では普通の角丸になる。 */
+.pl { --pl-r-island: 18px; --pl-r-brand: 13px; }
+.pl .pl-head-inner,
+.pl .pl-menu[open] .pl-menu-list { border-radius: var(--pl-r-island); }
+/* 写真の上の札・フッターの札は、押せる物の 4px の指定（.pl :is(…) で詳細度が高い）に負けないよう .pl-hero / .pl-foot を前に付ける */
+.pl .pl-head .pl-brand,
+.pl .pl-hero .pl-hero-brand-card,
+.pl .pl-foot .pl-foot-badge,
+.pl .pl-head .pl-head-recruit { border-radius: var(--pl-r-brand); }
+@supports (corner-shape: squircle) {
+  .pl :is(.pl-head-inner, .pl-menu[open] .pl-menu-list, .pl-head .pl-brand, .pl-hero-brand-card, .pl-foot-badge, .pl-head .pl-head-recruit) { corner-shape: squircle; }
+  /* 島の縁の光と表面の照りは角の丸みを inherit で受け継ぐため、角の形も同じにそろえる */
+  .pl .pl-head-inner::before, .pl .pl-head-inner::after { corner-shape: inherit; }
+}
