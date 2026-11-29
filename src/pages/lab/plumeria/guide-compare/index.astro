@@ -90,5 +90,9 @@ const lanes: { title: string; bars: Bar[] }[] = [
   .rm-bar:hover { filter: brightness(1.08); }
   .rm-bar:focus-visible { outline: 3px solid #1f2d2f; outline-offset: 2px; clip-path: none; }
   .rm-talk { background: #6b717a; } .rm-stay { background: #137f80; } .rm-home { background: #b35f16; } .rm-med { background: #4664b0; }
+  /* 分類（相談・住まいを移る など）の境目をはっきり見せる（2026-11-29 ボス指示）：境目の線を濃く太くし、段ごとに背景を交互に変える */
+  .rm-lane, .rm-cells { border-top: 2px solid #2f6f73; }
+  .rm-lane:nth-of-type(4n) { background: #d3e7e7; }
+  .rm-lane:nth-of-type(4n) + .rm-cells { background-color: #f3f8f8; }
   .rm-note { font-size: .85em; color: #5b6b6d; }
 </style>
