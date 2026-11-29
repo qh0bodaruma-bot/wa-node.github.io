@@ -2739,3 +2739,30 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   /* 島の縁の光と表面の照りは角の丸みを inherit で受け継ぐため、角の形も同じにそろえる */
   .pl .pl-head-inner::before, .pl .pl-head-inner::after { corner-shape: inherit; }
 }
+
+/* ── 押せる物の角もアイコン風の丸みにする（2026-11-29 ボス指示）─────────────────
+   2026-10-20 の「押せる物だけ小さな丸 4px（大きなカード 3px）」を改め、押せる物は iPhone のアイコンのような
+   滑らかな丸みにする（決定会議では案B として「悪い」判定だったが、ボスの指示で採用。押せる物と情報の囲みの区別は、
+   情報の囲みを四角のまま残すことで保つ）。値は高さのおおよそ22%前後に合わせた3段：
+     ・小さい物（文字サイズの切替・小さいボタン・追従ボタンの区切り）… 10px
+     ・ボタン・タイル・ページ内の飛び先など … 12px
+     ・大きなカード（写真つきのサービスカード）・選び方の図の行き先の箱 … 14px
+   島 18px・ロゴの札 13px（上の例外）はそのまま。円形の部品は円のまま。 */
+.pl { --pl-r-tap-s: 10px; --pl-r-tap: 12px; --pl-r-tap-l: 14px; }
+.pl :is(
+  .pl-btn, .pl-tile, .pl-purpose-list a,
+  .pl-hs-jump a, .pl-page-nav a,
+  .pl-desk, .pl-recruit-strip,
+  .pl-job-card > summary, .pl-purpose-guide > summary,
+  .pl-float-cta, .pl-print-button, .pl-foot-desk-action
+) { border-radius: var(--pl-r-tap); }
+.pl :is(.pl-hs-jump, .pl-page-nav) a:not([class]):not([hidden]) { border-radius: var(--pl-r-tap); }
+.pl :is(.pl-btn-sm, .pl-textsize, .pl-float-seg) { border-radius: var(--pl-r-tap-s); }
+.pl .pl-textsize button { border-radius: calc(var(--pl-r-tap-s) - 3px); }
+.pl .pl-card.pl-service-intro-card,
+.pl .gf a.gf-res { border-radius: var(--pl-r-tap-l); }
+@supports (corner-shape: squircle) {
+  .pl :is(.pl-btn, .pl-btn-sm, .pl-tile, .pl-purpose-list a, .pl-hs-jump a, .pl-page-nav a, .pl-desk, .pl-recruit-strip,
+    .pl-job-card > summary, .pl-purpose-guide > summary, .pl-float-cta, .pl-float-seg, .pl-print-button, .pl-foot-desk-action,
+    .pl-textsize, .pl-textsize button, .pl-service-intro-card, .gf a.gf-res) { corner-shape: squircle; }
+}

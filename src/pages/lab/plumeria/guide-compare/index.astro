@@ -1,0 +1,94 @@
+---
+// 「生活スタイルから選ぶ」の図の比較ページ（2026-11-29 ボス指示）。
+// いまの分岐の図（案A）と、ロードマップ風の図（案B）を並べ、プルメリアさんに見比べてもらうためのページ。
+// メニューやサイトマップからはリンクしない（URL を直接お伝えして見てもらう）。
+// 案B の時期の区切り・各サービスを使える時期は制作者の推測で、先方に未確認（プルメリアⅡの「要介護1以上」を除く）。
+import PlumeriaLayout from '../../../../layouts/PlumeriaLayout.astro';
+import PlumeriaGuideJourney from '../../../../components/plumeria/PlumeriaGuideJourney.astro';
+import { routes } from '../../../../data/plumeria';
+
+const phases = [
+  { name: '元気なうち', sub: '自立' },
+  { name: '少し手助けが必要', sub: '要支援' },
+  { name: '介護が必要', sub: '要介護1以上' },
+  { name: '医療の手当ても必要', sub: '看護・処置' },
+];
+type Bar = { name: string; sub: string; href: string; from: number; to: number; kind: 'talk' | 'stay' | 'home' | 'med' };
+const lanes: { title: string; bars: Bar[] }[] = [
+  { title: '相談', bars: [{ name: '居宅介護支援', sub: '分からないとき・迷ったときは、いつでもケアマネジャーへ', href: routes.careManagement, from: 1, to: 5, kind: 'talk' }] },
+  { title: '住まいを移る', bars: [
+    { name: 'プルメリアⅠ', sub: '自立・介護予防向けの住まい', href: routes.housingUnit('1'), from: 1, to: 3, kind: 'stay' },
+    { name: 'プルメリアⅡ', sub: '介護対応型（要介護1以上）', href: routes.housingUnit('2'), from: 3, to: 5, kind: 'stay' },
+  ] },
+  { title: 'しばらく泊まる', bars: [{ name: 'ショートステイ', sub: 'プルメリアⅢ｜ご家族が休む間などに', href: routes.shortStay, from: 2, to: 5, kind: 'stay' }] },
+  { title: '自宅で暮らす', bars: [
+    { name: '訪問介護', sub: '入浴・食事・家事の手伝い', href: routes.homeCare, from: 2, to: 5, kind: 'home' },
+    { name: '福祉用具', sub: '歩行器・介護ベッドなどの道具', href: routes.welfareEquipment, from: 2, to: 5, kind: 'home' },
+    { name: '訪問看護', sub: '看護師がご自宅で体調を確認', href: routes.homeNursing, from: 4, to: 5, kind: 'med' },
+  ] },
+];
+---
+<PlumeriaLayout
+  title="選び方の図の比較｜プルメリア（デモ）"
+  description="サービスの選び方の図を2つの形で並べた、確認用のページです。"
+  currentPath={routes.services}
+>
+  <div class="pl-wrap" style="padding-top:28px">
+    <h1 class="pl-h2">選び方の図の比較（ご確認用）</h1>
+    <p>サービス一覧の「生活スタイルから選ぶ」の図を、2つの形で並べています。分かりやすいと感じる方をお知らせください。</p>
+    <ul>
+      <li><a href="#plan-a">案A：質問に答えてたどる図（いまの形）</a></li>
+      <li><a href="#plan-b">案B：からだの状態に沿って並べる図（ロードマップ風）</a></li>
+    </ul>
+  </div>
+
+  <div id="plan-a" class="cmp-label pl-wrap"><span>案A</span>質問に答えてたどる図（いまの形）</div>
+  <PlumeriaGuideJourney />
+
+  <section class="pl-sec pl-sec-tight" id="plan-b">
+    <div class="cmp-label pl-wrap"><span>案B</span>からだの状態に沿って並べる図（ロードマップ風）</div>
+    <div class="pl-wrap">
+      <h2 class="pl-h2">生活スタイルから選ぶ</h2>
+      <p>横は「からだの状態の変化」、縦はサービスの種類です。帯の長さは、そのサービスを使える時期の目安です。</p>
+      <div class="rm-scroll">
+        <div class="rm" role="list">
+          <div class="rm-corner" aria-hidden="true"></div>
+          {phases.map((p) => <div class="rm-ph" aria-hidden="true">{p.name}<small>{p.sub}</small></div>)}
+          {lanes.map((l) => (
+            <>
+              <div class="rm-lane" role="listitem">{l.title}</div>
+              <div class="rm-cells">
+                {l.bars.map((b) => (
+                  <a class={`rm-bar rm-${b.kind}`} href={b.href} style={`grid-column:${b.from}/${b.to}`}>
+                    {b.name}<small>{b.sub}（{phases[b.from - 1].name}〜）</small>
+                  </a>
+                ))}
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+      <p class="rm-note">※時期の区切りは目安です。ご利用の条件は各サービスのページでご確認いただくか、お問い合わせください。</p>
+    </div>
+  </section>
+</PlumeriaLayout>
+
+<style>
+  .cmp-label { margin-top: 32px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .cmp-label span { background: #2f6f73; color: #fff; padding: 2px 12px; border-radius: 10px; }
+  .rm-scroll { overflow-x: auto; }
+  .rm { display: grid; grid-template-columns: 130px repeat(4, minmax(150px, 1fr)); border: 1px solid #d9e2e2; min-width: 760px; }
+  .rm-corner, .rm-ph { background: #2f6f73; }
+  .rm-ph { color: #fff; font-weight: 700; text-align: center; padding: 8px 4px; border-left: 1px solid rgba(255,255,255,.3); }
+  .rm-ph small { display: block; font-weight: 400; font-size: .8em; }
+  .rm-lane { background: #e9f3f3; font-weight: 700; padding: 12px; border-top: 1px solid #d9e2e2; display: flex; align-items: center; }
+  .rm-cells { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 0; padding: 12px 0; border-top: 1px solid #d9e2e2;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #d9e2e2 calc(25% - 1px) 25%); }
+  .rm-bar { display: block; margin: 0 10px 0 6px; padding: 8px 26px 8px 12px; color: #fff; text-decoration: none; font-weight: 700;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); border-radius: 12px 0 0 12px; }
+  .rm-bar small { display: block; font-weight: 400; font-size: .8em; }
+  .rm-bar:hover { filter: brightness(1.08); }
+  .rm-bar:focus-visible { outline: 3px solid #1f2d2f; outline-offset: 2px; clip-path: none; }
+  .rm-talk { background: #6b717a; } .rm-stay { background: #137f80; } .rm-home { background: #b35f16; } .rm-med { background: #4664b0; }
+  .rm-note { font-size: .85em; color: #5b6b6d; }
+</style>
