@@ -11,14 +11,16 @@ import { PLUMERIA_TRIAL_ENABLED } from '../../data/plumeriaTrial';
       </p>
       <h2 class="pl-h2">空室状況（お試し表示）</h2>
       <ul class="pt-public-vac" data-pt-public-vac></ul>
-      <h2 class="pl-h2" style="margin-top:28px">お知らせ（お試し表示）</h2>
-      <ul class="pl-news" data-pt-public-news></ul>
+      {/* お試しのお知らせは、トップの「お知らせ」の欄の中に、公式のお知らせと分けて出す（決定会議 2026-11-29 案A：
+          見出しを1つにまとめ、お試しと公式が混ざらないよう点線の枠と「お試し表示」の札で区別する）。
+          出し先は index.astro の [data-pt-public-news]。無いページでは出さない */}
     </div>
   </section>
 )}
 
 <style is:global>
-  .pt-public[hidden] { display: none !important; }
+  .pt-public[hidden], .pt-public-newswrap[hidden] { display: none !important; }
+  .pt-public-newswrap { margin-top: 28px; }
   .pt-att { margin-top: 10px; }
   .pt-att-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
   .pt-att-imgs a { display: block; border-radius: 8px; overflow: hidden; background: #eef3f5; aspect-ratio: 4 / 3; }
@@ -54,12 +56,14 @@ import { PLUMERIA_TRIAL_ENABLED } from '../../data/plumeriaTrial';
         h('b', {}, v.name), h('small', {}, v.sub), h('br'),
         h('span', { class: `pt-public-state ${cls[v.state] ?? ''}` }, v.state),
         h('small', { style: 'margin-left:8px' }, `${fmtDateTime(v.updated_at)} 時点`))));
-      const news = root.querySelector('[data-pt-public-news]')!;
-      news.replaceChildren(...(posts.length ? posts.map((p) => h('li', {},
+      const news = document.querySelector<HTMLElement>('[data-pt-public-news]');
+      if (news) news.replaceChildren(...(posts.length ? posts.map((p) => h('li', {},
         h('span', { class: 'pl-num-face pl-news-date' }, fmtDate(p.publish_on)),
         h('span', { class: 'pl-cat pl-cat-accent' }, p.category),
         h('span', { class: 'pl-news-text' }, p.title, h('span', { class: 'pt-public-body' }, p.body), renderAttachments(p.attachments)))) : [h('li', {}, h('span', { class: 'pl-news-text' }, 'お試しで公開されたお知らせは、まだありません。'))]));
       root.hidden = false;
+      const newsWrap = document.querySelector<HTMLElement>('[data-pt-public-news-wrap]');
+      if (newsWrap && news) newsWrap.hidden = false;
     } catch {
       // 読み込めない場合は、お試し表示ごと出さない（本来のページ表示には影響させない）
     }

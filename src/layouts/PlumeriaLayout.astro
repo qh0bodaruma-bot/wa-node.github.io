@@ -217,6 +217,19 @@ const footNavGroups = [
 
     <main id="top" tabindex="-1">
       <slot />
+      {/* 見本（デモ）であることや、本番サイトへの切り替えの予定など、制作側の事情だけを書いた注記は、
+          本文から外してページの最後のこの枠にまとめる（決定会議 2026-11-29 案A）。
+          料金の確認日・「確認中」・加算の注意など、読み手の判断に関わる注記は本文の数字の隣に残す */}
+      {Astro.slots.has('demo-notes') && (
+        <section class="pl-sec pl-sec-tight pl-demo-notes-sec" aria-labelledby="pl-demo-notes-title">
+          <div class="pl-wrap pl-reading">
+            <div class="pl-demo-notes">
+              <p class="pl-demo-notes-title" id="pl-demo-notes-title">このページの掲載内容について（見本の注記）</p>
+              <slot name="demo-notes" />
+            </div>
+          </div>
+        </section>
+      )}
       {currentPath !== routes.top && currentPath !== routes.contact && currentPath !== routes.recruit &&
         <div class="pl-wrap pl-print-tools"><button type="button" class="pl-print-button" data-pl-print hidden>このページを印刷・PDF保存</button></div>}
     </main>

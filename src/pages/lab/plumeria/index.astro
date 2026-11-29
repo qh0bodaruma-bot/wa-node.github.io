@@ -1,6 +1,7 @@
 ---
 import PlumeriaLayout from '../../../layouts/PlumeriaLayout.astro';
 import PlumeriaTrialPublic from '../../../components/plumeria/PlumeriaTrialPublic.astro';
+import { PLUMERIA_TRIAL_ENABLED } from '../../../data/plumeriaTrial';
 import { services, recruitEntry, routes, corp, shortStayTel, news, newsListUrl, brandOrigin, plImg, careManagementFlow, housingUnits } from '../../../data/plumeria';
 
 // 重要事項説明は「サービス」でも「ヘッダーの常設メニュー」でもないため、
@@ -200,6 +201,12 @@ const heroSlides = [
         <a href={newsListUrl} data-astro-reload>お知らせ一覧を見る（現在の公式サイト）→</a>
       </p>
       <p class="pl-note">掲載元：公式サイトのお知らせ一覧（2026年9月9日確認）。本文はPDFで公開されています。</p>
+      {PLUMERIA_TRIAL_ENABLED && (
+        <div class="pt-public-newswrap" data-pt-public-news-wrap hidden>
+          <p class="pt-public-band"><strong>お試し表示</strong>　管理画面から試しに出したお知らせです。仮の内容で、実際のご案内ではありません。</p>
+          <ul class="pl-news" data-pt-public-news></ul>
+        </div>
+      )}
     </div>
   </section>
 

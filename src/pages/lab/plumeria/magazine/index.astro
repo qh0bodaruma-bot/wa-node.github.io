@@ -42,7 +42,7 @@ import { routes, magazineIssues, magazineListUrl } from '../../../../data/plumer
         <a href={magazineListUrl} data-astro-reload>バックナンバーの一覧を見る（現在の公式サイト）→</a>
       </p>
       <p class="pl-note">
-        PDFは現在の公式サイトで配信されているものです（2026年9月16日確認）。本番サイトでは、このページから直接配信する形に切り替えます。
+        PDFは現在の公式サイトで配信されているものです（2026年9月16日確認）。
       </p>
     </div>
   </section>
@@ -53,4 +53,7 @@ import { routes, magazineIssues, magazineListUrl } from '../../../../data/plumer
       <a class="pl-more" href={`${routes.top}#news`}>お知らせを見る →</a>
     </div>
   </section>
+  <Fragment slot="demo-notes">
+    <p class="pl-note">本番サイトでは、このページから直接配信する形に切り替えます。</p>
+  </Fragment>
 </PlumeriaLayout>

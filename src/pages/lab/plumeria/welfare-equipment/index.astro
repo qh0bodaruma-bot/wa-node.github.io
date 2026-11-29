@@ -21,8 +21,10 @@ import { routes, plImg } from '../../../../data/plumeria';
         <li>利用できる方・対応地域・費用</li>
         <li>専用の相談窓口と利用までの流れ</li>
       </ul>
-      <p class="pl-note">このデモでは、用具の申込みや予約は受け付けていません。</p>
       <a class="pl-more" href={routes.services}>他のサービスも確認する →</a>
     </div>
   </section>
+  <Fragment slot="demo-notes">
+    <p class="pl-note">このデモでは、用具の申込みや予約は受け付けていません。</p>
+  </Fragment>
 </PlumeriaLayout>

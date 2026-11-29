@@ -2699,3 +2699,10 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl :is(#part-compare, #part-life) { scroll-margin-top: 120px; }
 /* 目次をまとまりごとに分けたため、ボタンが nav の直下でなくなり、文中リンクの下線が付いた。ボタンには下線を付けない */
 .pl .pl-hs-toc .pl-hs-jump a { text-decoration: none; }
+
+/* ページの最後の「このページの掲載内容について（見本の注記）」の枠（決定会議 2026-11-29 案A）。
+   制作側の事情だけを書いた注記をここにまとめる。本文と混ざらないよう、細い枠で囲んで小さく出す */
+.pl .pl-demo-notes { padding: 14px 18px; border: 1px dashed color-mix(in srgb, var(--ink) 30%, white); }
+.pl .pl-demo-notes-title { margin: 0 0 6px; font-size: calc(13px * var(--pl-fs)); font-weight: 700; color: var(--muted); letter-spacing: 0.06em; }
+.pl .pl-demo-notes .pl-note { margin: 0; }
+.pl .pl-demo-notes .pl-note + .pl-note { margin-top: 4px; }
