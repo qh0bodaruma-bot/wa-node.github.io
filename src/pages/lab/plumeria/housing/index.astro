@@ -2,12 +2,20 @@
 import PlumeriaLayout from '../../../../layouts/PlumeriaLayout.astro';
 import PlumeriaVacancyStatus from '../../../../components/plumeria/PlumeriaVacancyStatus.astro';
 import {
-  routes, housingUnits, corp,
+  routes, housingUnits, corp, plImg,
   housingFeeTable, housingAdmissionConditions, housingAdmissionCautions, housingAdmissionFlow,
   housingCommonAreas, housingBasicServices, housingOptionalServices, housingSafetyItems,
 } from '../../../../data/plumeria';
 
 // 月額合計の行（見出しと大きな数字に使う）。表の値をそのまま引く。
+// 実物の写真（2026-11-29 ボス提供、プルメリアさん了承済み。人物・ナンバー等は消し込み済み）
+const facilityPhotos = [
+  { img: plImg('housing-building.webp'), cap: '建物の全体（5階建て）' },
+  { img: plImg('housing-lounge.webp'), cap: '共用リビング' },
+  { img: plImg('housing-courtyard.webp'), cap: '中庭' },
+  { img: plImg('housing-garden.webp'), cap: '中庭の小道' },
+];
+
 const feeTotal = housingFeeTable.rows[housingFeeTable.rows.length - 1].values;
 
 // 料金の列がどちらの住宅に属するか（Aタイプ・B・Cタイプ＝Ⅰ、介護対応型＝Ⅱ）。
@@ -258,6 +266,11 @@ const day = [
   <section class="pl-sec pl-sec-beige" id="facility">
     <div class="pl-wrap">
       <h2 class="pl-h2">共用の施設は、来訪されたご家族・ご友人もお使いいただけます</h2>
+      <ul class="pl-hs-photos" aria-label="建物と共用の施設の写真">
+        {facilityPhotos.map((p) => (
+          <li><figure><img src={p.img} alt={p.cap} width="1200" height="900" loading="lazy" decoding="async" /><figcaption>{p.cap}</figcaption></figure></li>
+        ))}
+      </ul>
       <div class="pl-hs-lines pl-hs-lines-2">
         {housingCommonAreas.map((area) => (
           <div class="pl-hs-line">
@@ -330,6 +343,7 @@ const day = [
     <div class="pl-wrap pl-reading">
       <h2 class="pl-h2">駅も買い物も、歩いて行ける場所にあります</h2>
       <p class="pl-body" style="text-align:center">{corp.address}</p>
+      <figure class="pl-hs-entrance"><img src={plImg('housing-entrance.webp')} alt="「プルメリア」の看板がある正面玄関" width="1200" height="900" loading="lazy" decoding="async" /><figcaption>正面玄関。「プルメリア」の看板が目印です。</figcaption></figure>
       <ul class="pl-stats" aria-label="周辺までの距離">
         {nearbyFacts.map((f) => (
           <li>
