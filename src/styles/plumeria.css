@@ -2706,3 +2706,13 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-demo-notes-title { margin: 0 0 6px; font-size: calc(13px * var(--pl-fs)); font-weight: 700; color: var(--muted); letter-spacing: 0.06em; }
 .pl .pl-demo-notes .pl-note { margin: 0; }
 .pl .pl-demo-notes .pl-note + .pl-note { margin-top: 4px; }
+
+/* ヘッダーのロゴの「プルメリア」を1行に保つ（2026-11-29 ボス指示）。
+   スマホ幅で文字サイズ「大」にすると「プルメリ／ア」と2行に割れていた。
+   名前は折り返さず、狭い幅では字の間と左右の余白を少し詰めて収める */
+.pl .pl-head .pl-brand-name, .pl .pl-head .pl-brand-en { white-space: nowrap; }
+@media (max-width: 480px) {
+  .pl .pl-head .pl-brand { padding-inline: 10px 12px; gap: 8px; }
+  .pl .pl-head .pl-brand-name { letter-spacing: 0.04em; }
+  .pl .pl-head .pl-brand-en { letter-spacing: 0.12em; }
+}
