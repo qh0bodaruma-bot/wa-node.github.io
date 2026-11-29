@@ -2673,3 +2673,29 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 重要事項説明の「公開情報で確認できる項目」の項目名の列：淡い灰色の面 → 白地（2026-11-29 ボス指示）。
    項目名は太字のまま、文字を深いティールにして値と見分ける。ほかのページの同じ部品（アクセスの札など）は変えない */
 .pl #public .pl-hs-facts dt { background: #ffffff; padding-inline: 0; color: var(--green-deep); }
+
+/* トップの入口タイルの分類の札（住まい／在宅／採用／書類）。決定会議 2026-11-29 案B で、
+   「6つのサービス」のカードをやめる代わりに、カードにあった区分をタイルへ移した。
+   名前の上に小さく置き、色は深いティールの文字だけ（面は付けない） */
+.pl .pl-tile-kind {
+  display: block; font-size: calc(12px * var(--pl-fs)); font-weight: 700; letter-spacing: 0.12em;
+  line-height: 1.3; color: var(--green-deep);
+}
+
+/* 住宅のページの目次と、まとまりの区切り（決定会議 2026-11-29 案D）。
+   目次は「比べて選ぶ」「暮らしとサービス」の2つのまとまりに分け、本文にもまとまりの始まりに区切りの札を置く */
+.pl .pl-hs-toc { display: grid; gap: 10px; margin-block: 20px 14px; }
+.pl .pl-hs-toc-group { display: grid; gap: 4px; justify-items: center; }
+.pl .pl-hs-toc-title { margin: 0; font-size: calc(13px * var(--pl-fs)); font-weight: 700; letter-spacing: 0.12em; }
+.pl .pl-hs-toc-title a { color: var(--green-deep); text-decoration: none; }
+.pl .pl-hs-toc .pl-hs-jump { margin: 0; }
+.pl .pl-hs-part {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px;
+  margin: 36px 0 -8px; padding-top: 14px; border-top: 3px solid var(--green);
+  text-align: center; line-height: 1.5;
+}
+.pl .pl-hs-part-label { font-size: calc(15px * var(--pl-fs)); font-weight: 700; letter-spacing: 0.14em; color: var(--green-deep); }
+.pl .pl-hs-part-sub { font-size: calc(13px * var(--pl-fs)); color: var(--muted); }
+.pl :is(#part-compare, #part-life) { scroll-margin-top: 120px; }
+/* 目次をまとまりごとに分けたため、ボタンが nav の直下でなくなり、文中リンクの下線が付いた。ボタンには下線を付けない */
+.pl .pl-hs-toc .pl-hs-jump a { text-decoration: none; }

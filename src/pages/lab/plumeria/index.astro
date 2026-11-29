@@ -21,11 +21,19 @@ const menuHints: Record<string, string> = {
   'important-matters': '契約前に確認する書類',
 };
 
-// サービスのまとまりはフッターの区分（住まい／在宅サービス）に合わせる。
-const serviceGroups = [
-  { title: '住まい', ids: ['housing', 'short-stay'] },
-  { title: '在宅サービス', ids: ['home-care', 'home-nursing', 'care-management', 'welfare-equipment'] },
-].map((g) => ({ ...g, items: g.ids.map((id) => services.find((s) => s.id === id)!) }));
+// 入口タイルの分類の札。フッターの区分（住まい／在宅サービス）に合わせ、「住まいは2つ、在宅は4つ」が
+// タイルだけで分かるようにする（決定会議 2026-11-29 案B：「6つのサービス」のカードをやめる代わりに、
+// カードにあった区分をタイルへ移す）。
+const tileKinds: Record<string, string> = {
+  housing: '住まい',
+  'short-stay': '住まい',
+  'home-care': '在宅',
+  'home-nursing': '在宅',
+  'care-management': '在宅',
+  'welfare-equipment': '在宅',
+  recruit: '採用',
+  'important-matters': '書類',
+};
 
 // はじめての方へ。介護サービスの利用手順は居宅介護支援ページの5手順をそのまま使い、3つのまとまりで見せる。
 // 手順名は変えず、まとまりの切れ目は（認定／プラン／サービス）。
@@ -133,12 +141,41 @@ const heroSlides = [
             <li><a class="pl-tile" href={s.href}
                  data-pl-gtag={s.id === 'recruit' ? 'recruit_click' : 'service_select'}
                  data-pl-service={s.id} data-pl-cta="hero_tile">
+              <span class="pl-tile-kind">{tileKinds[s.id]}</span>
               <span class="pl-tile-label">{s.id === 'housing' ? <>サービス付き<br />高齢者向け住宅</> : s.name}</span>
               <span class="pl-tile-sub">{menuHints[s.id]}</span>
             </a></li>
           ))}
         </ul>
       </nav>
+    </div>
+  </section>
+
+  {/* 並び（決定会議 2026-11-29 案B）：入口のタイル → はじめての方へ → 空室・お知らせ → アクセス → プルメリアについて */}
+  <section class="pl-sec pl-sec-beige" id="first">
+    <div class="pl-wrap">
+      <h2 class="pl-h2">はじめての方へ：介護サービスは、認定・ケアプラン・サービス開始の順に進みます</h2>
+      <ol class="pl-hs-flow" style="margin-top:28px">
+        {firstFlowGroups.map((group, g) => (
+          <li class="pl-hs-stage">
+            <ol class="pl-hs-steps" style={`--from:${firstFlowGroups.slice(0, g).reduce((n, x) => n + x.length, 0)}`}>
+              {group.map((step) => <li>{step.title}</li>)}
+            </ol>
+          </li>
+        ))}
+      </ol>
+      <p style="margin:18px 0 0"><a class="pl-more" href={routes.careManagement} data-pl-gtag="service_select" data-pl-service="care-management" data-pl-cta="first_guide">居宅介護支援のページで、くわしく見る →</a></p>
+
+      <h3 class="pl-hs-line-name" style="margin-top:44px">住まいは、{housingUnits[0].name}が{housingUnits[0].kind}、{housingUnits[1].name}が{housingUnits[1].kind}です</h3>
+      <div class="pl-hs-lines pl-hs-lines-2" style="margin-top:14px">
+        {housingUnits.map((u) => (
+          <div class="pl-hs-line">
+            <h4 class="pl-hs-line-name">{u.name}</h4>
+            <p class="pl-hs-line-body">{u.kind}（対象：{u.target}）</p>
+            <a class="pl-more" style="margin-left:17px" href={routes.housingUnit(u.id)} data-pl-gtag="service_select" data-pl-service="housing" data-pl-cta="first_guide">{u.name}をくわしく見る →</a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -172,55 +209,6 @@ const heroSlides = [
       <span>採用情報を見る →</span>
     </a>
   </div>
-
-  <section class="pl-sec pl-sec-beige" id="first">
-    <div class="pl-wrap">
-      <h2 class="pl-h2">はじめての方へ：介護サービスは、認定・ケアプラン・サービス開始の順に進みます</h2>
-      <ol class="pl-hs-flow" style="margin-top:28px">
-        {firstFlowGroups.map((group, g) => (
-          <li class="pl-hs-stage">
-            <ol class="pl-hs-steps" style={`--from:${firstFlowGroups.slice(0, g).reduce((n, x) => n + x.length, 0)}`}>
-              {group.map((step) => <li>{step.title}</li>)}
-            </ol>
-          </li>
-        ))}
-      </ol>
-      <p style="margin:18px 0 0"><a class="pl-more" href={routes.careManagement} data-pl-gtag="service_select" data-pl-service="care-management" data-pl-cta="first_guide">居宅介護支援のページで、くわしく見る →</a></p>
-
-      <h3 class="pl-hs-line-name" style="margin-top:44px">住まいは、{housingUnits[0].name}が{housingUnits[0].kind}、{housingUnits[1].name}が{housingUnits[1].kind}です</h3>
-      <div class="pl-hs-lines pl-hs-lines-2" style="margin-top:14px">
-        {housingUnits.map((u) => (
-          <div class="pl-hs-line">
-            <h4 class="pl-hs-line-name">{u.name}</h4>
-            <p class="pl-hs-line-body">{u.kind}（対象：{u.target}）</p>
-            <a class="pl-more" style="margin-left:17px" href={routes.housingUnit(u.id)} data-pl-gtag="service_select" data-pl-service="housing" data-pl-cta="first_guide">{u.name}をくわしく見る →</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="pl-sec" id="services">
-    <div class="pl-wrap">
-      <h2 class="pl-h2">住まいと在宅の{services.length}つのサービスで、暮らしを支えます</h2>
-      <p class="pl-sec-lead">対象となる方・費用・ご相談の流れを、各ページにまとめています。</p>
-      {serviceGroups.map((g) => (
-        <div class="pl-hs-group">
-          <h3 class="pl-hs-group-title">{g.title}</h3>
-          <div class={`pl-hs-svc-grid pl-hs-svc-grid-${g.items.length}`}>
-            {g.items.map((s) => (
-              <a class="pl-card pl-service-intro-card" href={s.href} data-pl-gtag="service_select" data-pl-service={s.id} data-pl-cta="service_intro_card">
-                <img src={s.img} alt={s.alt} width="900" height="675" loading="lazy" decoding="async" />
-                <h4 class="pl-hs-line-name pl-hs-svc-name">{s.name}</h4>
-                <p class="pl-hs-line-body">{s.summary}</p>
-                <span class="pl-service-intro-more">くわしく見る →</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
 
   <section class="pl-sec pl-sec-beige" id="access">
     <div class="pl-wrap">

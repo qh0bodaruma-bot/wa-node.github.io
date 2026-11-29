@@ -102,19 +102,34 @@ const day = [
           </li>
         ))}
       </ul>
-      <nav class="pl-hs-jump" aria-label="このページの内容">
-        <a href="#choice">ⅠとⅡの違い</a>
-        <a href="#fee">料金</a>
-        <a href="#admission">入居の手順</a>
-        <a href="#facility">共用の施設</a>
-        <a href="#services">サービス</a>
-        <a href="#safety">安全</a>
-        <a href="#access">アクセス</a>
+      {/* ページ内の目次を2つのまとまりに分ける（決定会議 2026-11-29 案D）。
+          ページは分けず、並びも「比べて選ぶ（違い・料金・入居の手順）→暮らしとサービス」のまま。
+          費用と入居の流れは同じまとまりに置く */}
+      <nav class="pl-hs-toc" aria-label="このページの内容">
+        <div class="pl-hs-toc-group">
+          <p class="pl-hs-toc-title"><a href="#part-compare">比べて選ぶ</a></p>
+          <div class="pl-hs-jump">
+            <a href="#choice">ⅠとⅡの違い</a>
+            <a href="#fee">料金</a>
+            <a href="#admission">入居の手順</a>
+          </div>
+        </div>
+        <div class="pl-hs-toc-group">
+          <p class="pl-hs-toc-title"><a href="#part-life">暮らしとサービス</a></p>
+          <div class="pl-hs-jump">
+            <a href="#facility">共用の施設</a>
+            <a href="#day">一日の流れ</a>
+            <a href="#services">サービス</a>
+            <a href="#safety">安全</a>
+            <a href="#access">アクセス</a>
+          </div>
+        </div>
       </nav>
       <p class="pl-note" style="text-align:center">※ 短期入所（ショートステイ）をお探しの方は<a href={routes.shortStay}>プルメリアⅢ（ショートステイ）</a>をご覧ください。</p>
     </div>
   </section>
 
+  <div class="pl-wrap" id="part-compare"><p class="pl-hs-part"><span class="pl-hs-part-label">比べて選ぶ</span><span class="pl-hs-part-sub">ⅠとⅡの違い・料金・入居の手順</span></p></div>
   <section class="pl-sec" id="choice">
     <div class="pl-wrap">
       <h2 class="pl-h2">Ⅰは自立・介護予防向け、Ⅱは介護対応型です</h2>
@@ -239,6 +254,7 @@ const day = [
     </div>
   </section>
 
+  <div class="pl-wrap" id="part-life"><p class="pl-hs-part"><span class="pl-hs-part-label">暮らしとサービス</span><span class="pl-hs-part-sub">共用の施設・一日の流れ・サービス・安全・アクセス</span></p></div>
   <section class="pl-sec pl-sec-beige" id="facility">
     <div class="pl-wrap">
       <h2 class="pl-h2">共用の施設は、来訪されたご家族・ご友人もお使いいただけます</h2>
@@ -254,7 +270,7 @@ const day = [
     </div>
   </section>
 
-  <section class="pl-sec">
+  <section class="pl-sec" id="day">
     <div class="pl-wrap">
       <h2 class="pl-h2">一日の流れ（参考）</h2>
       <p class="pl-sec-lead">過ごし方の一例です。実際の時間は住宅ごとに確認中です。</p>
