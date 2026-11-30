@@ -339,22 +339,33 @@
 .pt-logout { justify-self: start; margin-top: 4px; background: none; border: 1px solid #c9cbcc; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 
 /* 確認まちがあるときの強調（見本・お試し版の「最終確認まち」とサイドメニューの「いまの状況」で共通）。
-   枠線だけを赤くし、背景や影は通常のカードのまま。
-   最初の約5秒だけ枠線を点滅させる。5秒を超えて自動で動き続ける表示には止める手段が要るため。動きを減らす設定の端末では動かさない。 */
+   左端の赤い帯と「要対応」の札で静かに示す。地と枠線は通常のカードのまま。
+   動くのは件数の横の赤い丸だけで、2秒に1回・3回（約6秒）ゆっくり脈打って止まる。動きを減らす設定の端末では動かさない。 */
 .pa-kpi.is-alert, .pa-nav a.pt-status.is-alert, .pa-nav a.pa-status-link.is-alert {
-  border-color: #c41e34;
-  box-shadow: 0 0 0 1px #c41e34;
+  position: relative;
+  box-shadow: inset 4px 0 0 #c41e34, var(--shadow);
+}
+.pa-kpi.is-alert::after {
+  content: "要対応"; position: absolute; top: 16px; right: 16px;
+  background: #c41e34; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1;
+  padding: 5px 9px; border-radius: 999px; letter-spacing: .04em;
+}
+.pa-kpi.is-alert .pa-delta { display: none; }
+.pa-kpi.is-alert .pa-kpi-u::after {
+  content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 10px; vertical-align: .15em;
+  border-radius: 50%; background: #d42a45;
 }
 .pa-nav a.pt-status.is-alert .pa-stat:nth-child(2), .pa-nav a.pa-status-link.is-alert .pa-stat:nth-child(2) { color: #a3172b; font-weight: 700; }
 .pa-nav a.pt-status.is-alert .pa-dot-warn, .pa-nav a.pa-status-link.is-alert .pa-dot-warn { background: #d42a45; }
 @media (prefers-reduced-motion: no-preference) {
-  /* 0.8秒に1回、枠線を太く明るい赤と通常の赤で段差に切り替える（6回＝約4.8秒）。
-     光の点滅は1秒に3回を超えると発作を起こすおそれがあるため、それより十分遅くする。 */
-  .pa-kpi.is-alert, .pa-nav a.pt-status.is-alert, .pa-nav a.pa-status-link.is-alert { animation: pt-border-flash .8s steps(1, end) 6; }
+  .pa-kpi.is-alert .pa-kpi-u::after,
+  .pa-nav a.pt-status.is-alert .pa-dot-warn, .pa-nav a.pa-status-link.is-alert .pa-dot-warn {
+    animation: pt-dot-pulse 2s ease-in-out 3;
+  }
 }
-@keyframes pt-border-flash {
-  0% { border-color: #ff3b55; box-shadow: 0 0 0 2px #ff3b55; }
-  50%, 100% { border-color: #c41e34; box-shadow: 0 0 0 1px #c41e34; }
+@keyframes pt-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 42, 69, .45); }
+  50% { box-shadow: 0 0 0 6px rgba(212, 42, 69, 0); transform: scale(1.25); }
 }
 .pa-kpi.is-alert .pa-kpi-v { color: #a3172b; }
 .pa-kpi.is-alert .pa-bar i.is-warn { background: #d42a45; }
