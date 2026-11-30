@@ -7,7 +7,6 @@ import { trialRoutes, postCategories, postTargets } from '../../../../../data/pl
     <form class="pa-card" data-pt-form novalidate>
       <div class="pa-card-head">
         <div>
-          <div class="pa-eyebrow" data-pt-mode>NEW POST</div>
           <h2 class="pa-h2" data-pt-heading>お知らせを書く</h2>
           <p class="pa-lead">書き終えたら「最終確認へ送る」を押します。公開の権限をお持ちの方は、そのまま公開もできます。</p>
         </div>
@@ -66,7 +65,6 @@ import { trialRoutes, postCategories, postTargets } from '../../../../../data/pl
 
     <div>
       <div class="pa-card">
-        <div class="pa-eyebrow">FLOW</div>
         <h2 class="pa-h2">公開までの流れ</h2>
         <div class="pa-insight" style="margin-top:14px">
           <p style="margin:0"><strong>1. 書く</strong>（下書きとして保存できます）</p>
@@ -76,7 +74,6 @@ import { trialRoutes, postCategories, postTargets } from '../../../../../data/pl
         </div>
       </div>
       <div class="pa-card" style="margin-top:16px">
-        <div class="pa-eyebrow">MY POSTS</div>
         <h2 class="pa-h2">自分が書いたもの</h2>
         <table class="pa-table" style="margin-top:12px">
           <thead><tr><th>タイトル</th><th>状態</th></tr></thead>
@@ -217,7 +214,6 @@ import { trialRoutes, postCategories, postTargets } from '../../../../../data/pl
         const st = statusLabel[p.status] ?? { t: p.status, badge: 'off' };
         const badge = form.querySelector<HTMLElement>('[data-pt-state]')!;
         badge.textContent = st.t; badge.className = `pa-badge pa-badge-${st.badge}`;
-        form.querySelector('[data-pt-mode]')!.textContent = 'EDIT';
         form.querySelector('[data-pt-heading]')!.textContent = 'お知らせを直す';
         if (p.status === 'returned' && p.return_reason) {
           const r = form.querySelector<HTMLElement>('[data-pt-reason]')!;
@@ -278,7 +274,6 @@ import { trialRoutes, postCategories, postTargets } from '../../../../../data/pl
           history.replaceState(null, '', `${trialRoutes.post}?id=${rowId}`);
           const badge = form.querySelector<HTMLElement>('[data-pt-state]')!;
           badge.textContent = statusLabel.draft.t; badge.className = `pa-badge pa-badge-${statusLabel.draft.badge}`;
-          form.querySelector('[data-pt-mode]')!.textContent = 'EDIT';
           form.querySelector('[data-pt-heading]')!.textContent = 'お知らせを直す';
           buttons.forEach((b) => (b.disabled = false));
           renderMine(profile.id);
