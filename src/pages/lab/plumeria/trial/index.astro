@@ -78,13 +78,13 @@ const catDesc: Record<string, string> = {
           <p class="pa-lead">本番では、ホームページの実際の訪問数を表示する予定です。お試し版では、画面の見え方だけをご確認ください。</p>
         </div>
         <div class="pa-legend">
-          <span><i style="background:#137792"></i>訪問数</span>
-          <span><i style="background:#a8d3e0"></i>空室情報まで</span>
+          <span><i style="background:#8b9098"></i>訪問数</span>
+          <span><i style="background:#3f51b5"></i>空室情報まで</span>
         </div>
       </div>
       <svg class="pa-chart" viewBox={`0 0 ${chartW} ${chartH + 40}`} role="img" aria-label="訪問数と空室情報到達数の6か月推移（仮データ）">
         {[0, 0.25, 0.5, 0.75, 1].map((r) => (
-          <line x1="0" x2={chartW} y1={chartH - chartH * r} y2={chartH - chartH * r} stroke="#e6eef1" stroke-width="1" />
+          <line x1="0" x2={chartW} y1={chartH - chartH * r} y2={chartH - chartH * r} stroke="#e6e6e3" stroke-width="1" />
         ))}
         {months.map((m, i) => {
           const cx = i * slot + slot / 2;
@@ -92,11 +92,11 @@ const catDesc: Record<string, string> = {
           const hr = (reached[i] / max) * chartH;
           return (
             <g>
-              <rect x={cx - barW - 3} y={chartH - hv} width={barW} height={hv} rx="5" fill="#137792" />
-              <rect x={cx + 3} y={chartH - hr} width={barW} height={hr} rx="5" fill="#a8d3e0" />
-              <text x={cx - barW / 2 - 3} y={chartH - hv - 8} text-anchor="middle" font-size="12.5" fill="#083c4a" font-weight="700">{visits[i]}</text>
-              <text x={cx + barW / 2 + 3} y={chartH - hr - 8} text-anchor="middle" font-size="12.5" fill="#587680">{reached[i]}</text>
-              <text x={cx} y={chartH + 24} text-anchor="middle" font-size="13" fill="#587680">{m}</text>
+              <rect x={cx - barW - 3} y={chartH - hv} width={barW} height={hv} rx="5" fill="#8b9098" />
+              <rect x={cx + 3} y={chartH - hr} width={barW} height={hr} rx="5" fill="#3f51b5" />
+              <text x={cx - barW / 2 - 3} y={chartH - hv - 8} text-anchor="middle" font-size="12.5" fill="#22262a">{visits[i]}</text>
+              <text x={cx + barW / 2 + 3} y={chartH - hr - 8} text-anchor="middle" font-size="12.5" fill="#3f51b5" font-weight="700">{reached[i]}</text>
+              <text x={cx} y={chartH + 24} text-anchor="middle" font-size="13" fill="#5c6166">{m}</text>
             </g>
           );
         })}
@@ -243,7 +243,7 @@ const catDesc: Record<string, string> = {
   .pt-queue-age { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .pt-queue-age.is-warn { color: #a35f00; }
   .pt-queue-item .pa-btn { text-decoration: none; white-space: nowrap; cursor: pointer; color: #fff; }
-  .pt-queue-item .pa-btn.pa-btn-ghost { color: var(--green-deep); }
+  .pt-queue-item .pa-btn.pa-btn-ghost { color: var(--ink); }
   .pt-queue-item .pa-btn:focus-visible { outline: 3px solid #137792; outline-offset: 2px; }
   .pt-queue-more { margin: 12px 0 0; font-size: 13px; font-weight: 700; }
   @media (max-width: 560px) {

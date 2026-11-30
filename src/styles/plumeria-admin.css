@@ -1,24 +1,29 @@
 /* プルメリア 管理画面モック。公開サイト（plumeria.css）とは独立。
    これは画面イメージであり、実装ではない。 */
 
+/* 配色（2026-12-01 の配色の決め方に合わせた）：
+   面と文字は無彩色。ブランドのターコイズ（--green）は主ボタン・選択中の表示・見出しの差し色だけに使う。
+   グラフ・進み具合の棒はデータの役割色（--data-primary・--data-neutral）、状態の札は意味の色、異常は赤。 */
 .pa {
-  --bg: #eef4f7;
+  --bg: #f3f3f1;
   --surface: #ffffff;
   --mint: #e2f2f6;
   --beige: #fdf4e6;
-  --ink: #083c4a;
+  --ink: #22262a;
   --green: #137792;
   --green-deep: #0d5a6f;
   --green-soft: #e8f3f7;
   --accent: #f2b437;
   --coral: #e8608f;
   --ok: #1c8a52;
-  --muted: #587680;
-  --line: #dde7ea;
+  --muted: #5c6166;
+  --line: #e2e2df;
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(8, 60, 74, .04), 0 8px 24px rgba(8, 60, 74, .06);
+  --shadow: 0 1px 2px rgba(20, 22, 24, .04), 0 8px 24px rgba(20, 22, 24, .06);
   --side: 258px;
+  --data-primary: #3f51b5;
+  --data-neutral: #8b9098;
 
   background: var(--bg);
   color: var(--ink);
@@ -49,22 +54,22 @@
 .pa-brand-name { font-size: 19px; font-weight: 700; letter-spacing: .02em; margin-top: 2px; }
 .pa-demo-badge {
   display: inline-flex; align-items: center; gap: 7px; margin: 14px 0 18px;
-  background: var(--green-soft); color: var(--green-deep);
+  background: #eceeef; color: var(--ink);
   font-size: 11.5px; font-weight: 700; letter-spacing: .1em;
   padding: 6px 12px; border-radius: 999px;
 }
-.pa-demo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.pa-demo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
 
 .pa-nav { display: flex; flex-direction: column; gap: 2px; }
 .pa-nav a {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   border-radius: 12px; text-decoration: none;
 }
-.pa-nav a:hover { background: #f4f9fb; }
+.pa-nav a:hover { background: #f4f4f2; }
 .pa-nav a[aria-current="page"] { background: var(--green-soft); }
 .pa-ico {
   flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
-  background: #f0f5f7; color: var(--muted);
+  background: #efefed; color: var(--muted);
   display: grid; place-items: center; font-size: 14px; font-weight: 700;
 }
 .pa-nav a[aria-current="page"] .pa-ico { background: var(--green); color: #fff; }
@@ -75,25 +80,25 @@
 /* 選択中のメニューを立体的に見せる（見本・お試し版で共通）：
    メニュー全体を薄い灰色の台にし、選択中だけ白い札が影で浮き上がって見えるようにする。
    「いまの状況」のカード（.pt-status / .pa-status-link）は、それぞれのレイアウトの指定のまま。 */
-.pa .pa-nav { padding: 4px; border-radius: 16px; background: #eef3f5; box-shadow: inset 0 1px 2px rgba(8, 60, 74, .06); }
+.pa .pa-nav { padding: 4px; border-radius: 16px; background: #ededeb; box-shadow: inset 0 1px 2px rgba(20, 22, 24, .06); }
 .pa .pa-nav a:not(.pt-status):not(.pa-status-link) {
   gap: 10px; padding: 9px 8px; border: 1px solid transparent;
   transition: background .15s, box-shadow .15s, border-color .15s;
 }
 .pa .pa-nav a:not(.pt-status):not(.pa-status-link):hover { background: rgba(255, 255, 255, .6); }
 .pa .pa-nav a[aria-current="page"]:not(.pt-status):not(.pa-status-link) {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
-  border-color: rgba(8, 60, 74, .08);
+  background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+  border-color: rgba(20, 22, 24, .08);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 1px 2px rgba(8, 60, 74, .10),
-    0 4px 10px -2px rgba(8, 60, 74, .10),
-    0 12px 24px -10px rgba(8, 60, 74, .22);
+    0 1px 2px rgba(20, 22, 24, .10),
+    0 4px 10px -2px rgba(20, 22, 24, .10),
+    0 12px 24px -10px rgba(20, 22, 24, .22);
 }
 .pa .pa-nav a[aria-current="page"] .pa-ico {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 5px rgba(13, 90, 111, .35);
 }
-.pa .pa-nav a:not([aria-current="page"]) .pa-ico { background: #fff; box-shadow: 0 1px 2px rgba(8, 60, 74, .06); }
+.pa .pa-nav a:not([aria-current="page"]) .pa-ico { background: #fff; box-shadow: 0 1px 2px rgba(20, 22, 24, .06); }
 
 .pa-side-sec { margin-top: 26px; padding: 0 10px; }
 .pa-side-h { font-size: 10.5px; letter-spacing: .14em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
@@ -104,9 +109,10 @@
 .pa-stat-v { margin-left: auto; font-weight: 700; font-size: 12.5px; color: var(--muted); }
 
 .pa-side-card {
-  margin-top: 26px; background: linear-gradient(160deg, var(--green), var(--green-deep));
-  color: #fff; border-radius: var(--radius); padding: 18px; font-size: 13px;
+  margin-top: 26px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); border-radius: var(--radius); padding: 18px; font-size: 13px;
 }
+.pa-side-card b { color: var(--green-deep); }
 .pa-side-card b { display: block; font-size: 14.5px; margin-bottom: 6px; }
 .pa-side-card p { margin: 0; opacity: .9; line-height: 1.6; }
 
@@ -124,7 +130,7 @@
 .pa-filter b { font-weight: 700; }
 
 /* 見出し */
-.pa-eyebrow { font-size: 10.5px; letter-spacing: .16em; color: var(--green); font-weight: 700; }
+.pa-eyebrow { font-size: 10.5px; letter-spacing: .16em; color: var(--muted); font-weight: 700; }
 .pa-h2 { font-size: 18px; margin: 3px 0 0; }
 .pa-lead { color: var(--muted); font-size: 13.5px; margin: 5px 0 0; }
 .pa-sec { margin-bottom: 24px; }
@@ -139,12 +145,13 @@
 .pa-kpi-t { font-size: 13px; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
 .pa-kpi-v { font-size: 33px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
 .pa-kpi-u { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 5px; }
+.pa-kpi-sub .pa-delta { white-space: nowrap; flex-shrink: 0; }
 .pa-kpi-sub { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 .pa-delta { font-weight: 700; }
 .pa-delta-up { color: var(--ok); }
 .pa-delta-flat { color: var(--muted); }
-.pa-bar { height: 5px; border-radius: 999px; background: #eef2f4; margin-top: 12px; overflow: hidden; }
-.pa-bar i { display: block; height: 100%; border-radius: 999px; background: var(--green); }
+.pa-bar { height: 5px; border-radius: 999px; background: #ececea; margin-top: 12px; overflow: hidden; }
+.pa-bar i { display: block; height: 100%; border-radius: 999px; background: var(--data-primary); }
 .pa-bar i.is-warn { background: var(--accent); }
 
 /* 2カラム */
@@ -156,14 +163,14 @@
 .pa-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
 
 /* インサイト */
-.pa-insight { background: var(--green-soft); border-radius: var(--radius-sm); padding: 18px; margin-top: 16px; }
-.pa-insight-v { font-size: 30px; font-weight: 700; color: var(--green-deep); line-height: 1.1; }
+.pa-insight { background: #f4f4f2; border-radius: var(--radius-sm); padding: 18px; margin-top: 16px; }
+.pa-insight-v { font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.1; }
 .pa-insight-l { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-left: 8px; }
 .pa-insight p { font-size: 13px; color: var(--ink); margin: 10px 0 0; line-height: 1.65; }
 
 /* 空室 */
 .pa-vac { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 14px; }
-.pa-vac-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; background: #fbfdfe; }
+.pa-vac-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; background: #fafaf9; }
 .pa-vac-name { font-weight: 700; font-size: 15.5px; margin: 0; }
 .pa-vac-sub { color: var(--muted); font-size: 12.5px; margin: 1px 0 13px; }
 .pa-seg { display: flex; gap: 6px; }
@@ -176,7 +183,7 @@
 
 /* バッジ */
 .pa-badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
-.pa-badge-now { background: var(--green-soft); color: var(--green-deep); }
+.pa-badge-now { background: #eceeef; color: var(--ink); }
 .pa-badge-wait { background: var(--beige); color: #8a5a00; }
 .pa-badge-live { background: #e3f4e8; color: #1c6b36; }
 .pa-badge-off { background: #eef1f2; color: var(--muted); }
@@ -195,14 +202,14 @@
   border: 1px solid var(--green); background: var(--green); color: #fff; cursor: default;
   font-family: inherit; text-decoration: none;
 }
-.pa-btn-ghost { background: #fff; color: var(--green-deep); }
+.pa-btn-ghost { background: #fff; color: var(--ink); border-color: #c9cbcc; }
 .pa-btn-warn { background: #fff; color: #a33; border-color: #e0bcbc; }
 .pa-btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
 
 /* 投稿導線 */
 .pa-new { display: grid; grid-template-columns: repeat(auto-fit, minmax(198px, 1fr)); gap: 12px; }
-.pa-new a { display: block; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; text-decoration: none; background: #fbfdfe; }
-.pa-new a:hover { background: var(--green-soft); }
+.pa-new a { display: block; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; text-decoration: none; background: #fafaf9; }
+.pa-new a:hover { background: #f4f4f2; }
 .pa-new-t { font-weight: 700; font-size: 14.5px; display: block; }
 .pa-new-d { color: var(--muted); font-size: 12.5px; display: block; margin-top: 3px; }
 
@@ -216,13 +223,13 @@
 .pa-req { color: var(--coral); font-size: 11.5px; margin-left: 6px; }
 .pa-input, .pa-textarea, .pa-select {
   width: 100%; padding: 10px 13px; font-size: 14px; font-family: inherit;
-  border: 1px solid var(--line); border-radius: 9px; background: #fbfdfe; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 9px; background: #fafaf9; color: var(--ink);
 }
 .pa-textarea { min-height: 145px; resize: vertical; }
 .pa-hint { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
 .pa-checks { display: flex; gap: 15px; flex-wrap: wrap; }
 .pa-check { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
-.pa-drop { border: 2px dashed var(--line); border-radius: 9px; padding: 24px; text-align: center; color: var(--muted); font-size: 13.5px; background: #fbfdfe; }
+.pa-drop { border: 2px dashed var(--line); border-radius: 9px; padding: 24px; text-align: center; color: var(--muted); font-size: 13.5px; background: #fafaf9; }
 .pa-actions { display: flex; gap: 9px; justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 
 /* アシストボタン */
@@ -251,12 +258,12 @@
 }
 .pa-flow-step b { font-weight: 700; }
 .pa-flow-step .pa-n {
-  width: 24px; height: 24px; border-radius: 50%; background: #eef2f4; color: var(--muted);
+  width: 24px; height: 24px; border-radius: 50%; background: #ececea; color: var(--muted);
   display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: 0 0 24px;
 }
 .pa-flow-step[aria-current="step"] { background: var(--green); border-color: var(--green); color: #fff; }
 .pa-flow-step[aria-current="step"] .pa-n { background: rgba(255,255,255,.25); color: #fff; }
-.pa-flow-arrow { color: #b9cbd2; font-size: 15px; }
+.pa-flow-arrow { color: #c2c4c6; font-size: 15px; }
 
 /* ── 入口ページ ── */
 .pa-entry { max-width: 640px; margin: 40px auto 0; text-align: center; }
@@ -266,9 +273,9 @@
 .pa-entry-btns { display: grid; gap: 12px; }
 .pa-entry-btn {
   display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none;
-  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; background: #fbfdfe;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; background: #fafaf9;
 }
-.pa-entry-btn:hover { background: var(--green-soft); }
+.pa-entry-btn:hover { background: #f4f4f2; }
 .pa-entry-btn.is-primary { background: var(--green); border-color: var(--green); color: #fff; }
 .pa-entry-btn .pa-ico { flex: 0 0 40px; width: 40px; height: 40px; font-size: 15px; }
 .pa-entry-btn.is-primary .pa-ico { background: rgba(255,255,255,.2); color: #fff; }
@@ -276,7 +283,7 @@
 .pa-entry-bd { font-size: 12.5px; display: block; margin-top: 2px; opacity: .8; }
 
 /* ── 認証画面（Cloudflare が表示する画面のイメージ） ── */
-.pa-auth-page { background: #f5f8fa; min-height: 78vh; display: grid; place-items: start center; padding: 46px 20px 60px; }
+.pa-auth-page { background: #f5f5f3; min-height: 78vh; display: grid; place-items: start center; padding: 46px 20px 60px; }
 .pa-auth { width: 100%; max-width: 430px; }
 .pa-auth-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; box-shadow: var(--shadow); text-align: center; }
 .pa-auth-brand { font-size: 10.5px; letter-spacing: .16em; color: var(--muted); font-weight: 700; }
@@ -288,7 +295,7 @@
 .pa-auth-note { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
 .pa-pin { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
 .pa-pin span {
-  width: 42px; height: 52px; border: 1px solid var(--line); border-radius: 9px; background: #fbfdfe;
+  width: 42px; height: 52px; border: 1px solid var(--line); border-radius: 9px; background: #fafaf9;
   display: grid; place-items: center; font-size: 21px; font-weight: 700;
 }
 .pa-cf-caption {
@@ -298,10 +305,10 @@
 .pa-cf-caption strong { color: #4a3200; }
 
 /* ── サイドバー常設：空室情報のクイック切替 ── */
-.pa-quick { margin-top: 22px; padding: 14px 12px; background: #f7fbfc; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.pa-quick { margin-top: 22px; padding: 14px 12px; background: #f7f7f5; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .pa-quick-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
 .pa-quick-h .pa-side-h { margin: 0; }
-.pa-quick-h a { font-size: 11px; color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.pa-quick-h a { font-size: 11px; color: var(--ink); text-decoration: underline !important; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .pa-quick-item + .pa-quick-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .pa-quick-name { font-size: 12.5px; font-weight: 700; margin: 0 0 6px; }
 .pa-quick-seg { display: flex; gap: 4px; }
@@ -313,7 +320,7 @@
 .pa-quick-note { font-size: 10.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
 
 /* ── 入口ページ：現在の空室状況（読み取りのみ） ── */
-.pa-entry-vac { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; background: #fbfdfe; margin-bottom: 18px; text-align: left; }
+.pa-entry-vac { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; background: #fafaf9; margin-bottom: 18px; text-align: left; }
 .pa-entry-vac-h { font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin: 0 0 12px; }
 .pa-entry-vac-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; }
 .pa-entry-vac-row + .pa-entry-vac-row { border-top: 1px solid var(--line); }
@@ -328,61 +335,26 @@
 .pt-user-slot { min-height: 86px; padding: 0 8px 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .pt-user { display: grid; gap: 2px; font-size: 13px; }
 .pt-user-name { font-size: 18px; font-weight: 700; letter-spacing: .02em; }
-.pt-user-role { color: #587680; font-size: 12px; }
-.pt-logout { justify-self: start; margin-top: 4px; background: none; border: 1px solid #b9cdd3; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.pt-user-role { color: #5c6166; font-size: 12px; }
+.pt-logout { justify-self: start; margin-top: 4px; background: none; border: 1px solid #c9cbcc; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 
 /* 確認まちがあるときの強調（見本・お試し版の「最終確認まち」とサイドメニューの「いまの状況」で共通）。
-   透明感のある赤い色ガラス：薄い赤の重ね塗り＋上半分の照り返し（::before）＋光の筋（::after）。
-   最初の約5秒だけ、赤くチカチカ点滅し、光の筋がガラスの上を横切る。止まったあとも色ガラスの見た目は残す。
-   5秒で止めるのは、5秒を超えて自動で動き続ける表示には止める手段が要るため。動きを減らす設定の端末では動かさない。 */
+   枠線だけを赤くし、背景や影は通常のカードのまま。
+   最初の約5秒だけ枠線を点滅させる。5秒を超えて自動で動き続ける表示には止める手段が要るため。動きを減らす設定の端末では動かさない。 */
 .pa-kpi.is-alert, .pa-nav a.pt-status.is-alert, .pa-nav a.pa-status-link.is-alert {
-  position: relative; isolation: isolate; overflow: hidden;
-  border-color: rgba(196, 30, 52, .55);
-  background:
-    linear-gradient(160deg, rgba(255, 130, 140, .30) 0%, rgba(230, 50, 70, .16) 48%, rgba(175, 15, 40, .26) 100%),
-    #fff4f5;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .95),
-    inset 0 -12px 22px -6px rgba(190, 20, 45, .20),
-    0 0 0 1px rgba(196, 30, 52, .35),
-    0 10px 24px -10px rgba(196, 30, 52, .55);
-}
-.pa-kpi.is-alert::before, .pa-nav a.pt-status.is-alert::before, .pa-nav a.pa-status-link.is-alert::before {
-  content: ""; position: absolute; inset: 0 0 52% 0; z-index: -1; pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, .18) 70%, rgba(255, 255, 255, 0) 100%);
-}
-.pa-kpi.is-alert::after, .pa-nav a.pt-status.is-alert::after, .pa-nav a.pa-status-link.is-alert::after {
-  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; z-index: -1; pointer-events: none;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: translateX(-160%) skewX(-18deg);
-  opacity: 0;
+  border-color: #c41e34;
+  box-shadow: 0 0 0 1px #c41e34;
 }
 .pa-nav a.pt-status.is-alert .pa-stat:nth-child(2), .pa-nav a.pa-status-link.is-alert .pa-stat:nth-child(2) { color: #a3172b; font-weight: 700; }
 .pa-nav a.pt-status.is-alert .pa-dot-warn, .pa-nav a.pa-status-link.is-alert .pa-dot-warn { background: #d42a45; }
 @media (prefers-reduced-motion: no-preference) {
-  /* チカチカ点滅：0.8秒に1回、明るい赤と通常の色を段差で切り替える（6回＝約4.8秒）。
+  /* 0.8秒に1回、枠線を太く明るい赤と通常の赤で段差に切り替える（6回＝約4.8秒）。
      光の点滅は1秒に3回を超えると発作を起こすおそれがあるため、それより十分遅くする。 */
-  .pa-kpi.is-alert, .pa-nav a.pt-status.is-alert, .pa-nav a.pa-status-link.is-alert { animation: pt-glass-flash .8s steps(1, end) 6; }
-  .pa-kpi.is-alert::after, .pa-nav a.pt-status.is-alert::after, .pa-nav a.pa-status-link.is-alert::after { animation: pt-glass-sheen 1.6s ease-in-out 3; }
+  .pa-kpi.is-alert, .pa-nav a.pt-status.is-alert, .pa-nav a.pa-status-link.is-alert { animation: pt-border-flash .8s steps(1, end) 6; }
 }
-@keyframes pt-glass-flash {
-  0% {
-    background-color: #ffc2cb;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -14px 26px -6px rgba(190, 20, 45, .38),
-      0 0 0 3px rgba(220, 40, 60, .45), 0 0 28px 4px rgba(225, 35, 60, .55);
-  }
-  50%, 100% {
-    background-color: #fff4f5;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -12px 22px -6px rgba(190, 20, 45, .20),
-      0 0 0 1px rgba(196, 30, 52, .35), 0 10px 24px -10px rgba(196, 30, 52, .55);
-  }
-}
-@keyframes pt-glass-sheen {
-  0% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
-  15% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: translateX(330%) skewX(-18deg); opacity: 0; }
+@keyframes pt-border-flash {
+  0% { border-color: #ff3b55; box-shadow: 0 0 0 2px #ff3b55; }
+  50%, 100% { border-color: #c41e34; box-shadow: 0 0 0 1px #c41e34; }
 }
 .pa-kpi.is-alert .pa-kpi-v { color: #a3172b; }
 .pa-kpi.is-alert .pa-bar i.is-warn { background: #d42a45; }
