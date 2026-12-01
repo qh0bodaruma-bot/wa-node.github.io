@@ -59,7 +59,7 @@ const nav = [
         <nav class="pa-nav" aria-label="管理メニュー">
           {nav.map((n, i) => (
             <>
-              <a href={n.href} aria-current={currentPath === n.href && n.s !== 'VACANCY' && n.s !== 'ANALYTICS' ? 'page' : undefined}>
+              <a href={n.href} aria-current={currentPath === n.href && n.s !== 'ANALYTICS' ? 'page' : undefined}>
                 <span class="pa-ico" aria-hidden="true">{n.ico === 'home' ? '⌂' : n.ico}</span>
                 <span>
                   <span class="pa-nav-t">{n.t}</span>
@@ -77,8 +77,8 @@ const nav = [
           ))}
         </nav>
 
-        {/* ホームは本文に空室情報の切替があるため、サイドメニューには出さない（同じ操作を2か所に置かない） */}
-        {currentPath !== base && (
+        {/* ホームと空室の画面は本文に空室情報の切替があるため、サイドメニューには出さない（同じ操作を2か所に置かない） */}
+        {currentPath !== base && currentPath !== `${base}vacancy/` && (
         <div class="pa-quick">
           <div class="pa-quick-h">
             <div class="pa-side-h">空室情報をすぐ変える</div>
