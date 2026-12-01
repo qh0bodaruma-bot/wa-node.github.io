@@ -205,6 +205,8 @@
 .pa-btn-ghost { background: #fff; color: var(--ink); border-color: #c9cbcc; }
 .pa-btn-warn { background: #fff; color: #a33; border-color: #e0bcbc; }
 .pa-btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.pa-table .pa-btn-row { flex-wrap: nowrap; }
+.pa-table .pa-btn { white-space: nowrap; }
 
 /* 投稿導線 */
 .pa-new { display: grid; grid-template-columns: repeat(auto-fit, minmax(198px, 1fr)); gap: 12px; }
@@ -251,6 +253,15 @@
   /* 「いまの状況」は1行を占めて、ほかのメニューの札が縦に伸びないようにする */
   .pa-nav { align-items: flex-start; }
   .pa .pa-nav a.pa-status-link, .pa .pa-nav a.pt-status { flex-basis: 100%; }
+}
+
+/* タブレット幅：2列の段は縦に並べて表の幅を確保し、数字のカードは2枚ずつの2段にそろえる */
+@media (max-width: 1200px) {
+  .pa-grid2 { grid-template-columns: 1fr; }
+  .pa-btn { white-space: nowrap; }
+}
+@media (min-width: 561px) and (max-width: 1200px) {
+  .pa-kpis { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* スマホ幅：メニューを縦1列にし、表は1件ずつのカードとして並べる */
