@@ -248,6 +248,25 @@
   .pa-grid2 { grid-template-columns: 1fr; }
   .pa-main { padding: 22px 18px 70px; }
   .pa-assist { display: none; }
+  /* 「いまの状況」は1行を占めて、ほかのメニューの札が縦に伸びないようにする */
+  .pa-nav { align-items: flex-start; }
+  .pa .pa-nav a.pa-status-link, .pa .pa-nav a.pt-status { flex-basis: 100%; }
+}
+
+/* スマホ幅：メニューを縦1列にし、表は1件ずつのカードとして並べる */
+@media (max-width: 560px) {
+  .pa-nav { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .pa-table thead { display: none; }
+  .pa-table, .pa-table tbody { display: block; }
+  .pa-table tr {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .pa-table tr:last-child { border-bottom: none; }
+  .pa-table th, .pa-table td { display: block; padding: 0; border-bottom: none; }
+  .pa-table td:first-child { flex-basis: 100%; }
+  .pa-table td:last-child:has(.pa-btn-row, .pa-btn) { margin-left: auto; }
+  .pa-table .pa-btn { white-space: nowrap; }
 }
 
 /* ── 流れの表示（モック用の解説帯） ── */
