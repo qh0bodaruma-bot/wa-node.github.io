@@ -255,11 +255,16 @@
   .pa .pa-nav a.pa-status-link, .pa .pa-nav a.pt-status { flex-basis: 100%; }
 }
 
-/* タブレット幅：2列の段は縦に並べて表の幅を確保し、数字のカードは2枚ずつの2段にそろえる */
-@media (max-width: 1200px) {
+/* 幅1360px以下：2列の段は縦に並べて表の幅を確保する（横並びでは表のタイトルや種類が細かく折り返されるため） */
+@media (max-width: 1360px) {
   .pa-grid2 { grid-template-columns: 1fr; }
   .pa-btn { white-space: nowrap; }
 }
+/* 幅1200pxより広いときは、数字のカードを常に4枚横並びにする（3枚と1枚に分かれないように） */
+@media (min-width: 1201px) {
+  .pa-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* タブレット幅：数字のカードは2枚ずつの2段にそろえる */
 @media (min-width: 561px) and (max-width: 1200px) {
   .pa-kpis { grid-template-columns: repeat(2, 1fr); }
   /* 空室情報は3枚が2枚と1枚に分かれないよう、1施設1行にして、左に名前・右に切替を置く */
