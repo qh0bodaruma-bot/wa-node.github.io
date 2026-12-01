@@ -31,31 +31,22 @@ const serviceLink = (id: string) => {
   const s = services.find((item) => item.id === id);
   return s ? { label: s.name, href: s.href } : null;
 };
-// フッターは2列：「サービス」（住まい・在宅サービスの2つの小見出し）と「法人・その他」。
-// 列の高さを近づけるため、住まい（2件）と在宅サービス（4件）を1列にまとめている。
 const footNavGroups = [
-  { title: 'サービス', sections: [
-    { title: '住まい', links: [serviceLink('housing'), serviceLink('short-stay')] },
-    { title: '在宅サービス', links: [serviceLink('home-care'), serviceLink('home-nursing'), serviceLink('care-management'), serviceLink('welfare-equipment')] },
-  ] },
-  { title: '法人・その他', links: [
-    { label: 'サービス一覧', href: routes.services },
+  { title: '入居・短期間のご利用', links: [serviceLink('housing'), serviceLink('short-stay')] },
+  { title: 'ご自宅での介護・看護', links: [serviceLink('home-care'), serviceLink('home-nursing'), serviceLink('care-management'), serviceLink('welfare-equipment')] },
+  { title: '運営法人・採用', links: [
+    { label: '採用情報', href: routes.recruit },
     { label: '会社概要', href: routes.company },
     { label: 'プルメリアだより', href: routes.magazine },
-    { label: '採用情報', href: routes.recruit },
-    { label: 'お問い合わせ・ご相談', href: routes.contact },
-    { label: '重要事項説明について', href: routes.importantMatters },
-    { label: '個人情報の取扱いについて', href: routes.privacy },
-    { label: 'サイトマップ', href: routes.sitemap },
   ] },
-].map((group) => {
-  const onlyLinks = (links: ({ label: string; href: string } | null)[]) => links.filter((link): link is { label: string; href: string } => link !== null);
-  return {
-    title: group.title,
-    links: onlyLinks(group.links ?? []),
-    sections: (group.sections ?? []).map((section) => ({ title: section.title, links: onlyLinks(section.links) })),
-  };
-});
+];
+const footSupportLinks = [
+  { label: 'サービス一覧', href: routes.services },
+  { label: 'お問い合わせ・ご相談', href: routes.contact },
+  { label: '重要事項説明について', href: routes.importantMatters },
+  { label: '個人情報の取扱いについて', href: routes.privacy },
+  { label: 'サイトマップ', href: routes.sitemap },
+];
 ---
 <PlumeriaBaseLayout
   title={title}
@@ -243,7 +234,8 @@ const footNavGroups = [
       {currentPath !== routes.contact && (
         <section class="pl-wrap pl-foot-contact" aria-labelledby="pl-foot-contact-title">
           <div class="pl-foot-contact-head">
-            <h2 id="pl-foot-contact-title" class="pl-foot-contact-title">ご相談・見学のお申し込み</h2>
+            <h2 id="pl-foot-contact-title" class="pl-foot-contact-title">介護や見学のご相談</h2>
+            <p class="pl-note">どのサービスが合うか分からない方も、フォームでご相談いただけます。</p>
             <p class="pl-note">公式お問い合わせページの受付時間：平日10:00〜17:00</p>
           </div>
           <ul class="pl-foot-desks">
@@ -268,8 +260,8 @@ const footNavGroups = [
                 <svg aria-hidden="true"><use href="#pl-i-document" /></svg>
                 <span class="pl-sr">フォーム</span>
               </span>
-              <span class="pl-foot-desk-scope">その他のサービス・見学のご相談<small>訪問介護・訪問看護・居宅介護支援・<br />福祉用具など</small></span>
-              <a class="pl-foot-desk-action pl-btn pl-btn-sm pl-btn-deep" href={contactHref} data-pl-gtag="contact_click" data-pl-service={ctaService} data-pl-cta="footer_contact">フォームで相談する</a>
+              <span class="pl-foot-desk-scope">ご自宅での支援・相談先が分からない方<small>訪問介護・訪問看護・居宅介護支援・<br />福祉用具など</small></span>
+              <a class="pl-foot-desk-action pl-btn pl-btn-sm pl-btn-deep" href={isRecruit ? routes.contact : contactHref} data-pl-gtag="contact_click" data-pl-service={isRecruit ? undefined : ctaService} data-pl-cta="footer_contact">フォームで相談する</a>
             </li>
           </ul>
         </section>
@@ -298,23 +290,18 @@ const footNavGroups = [
           {footNavGroups.map((group) => (
             <div class="pl-foot-group">
               <p class="pl-foot-group-title">{group.title}</p>
-              {group.sections.map((section) => (
-                <div class="pl-foot-section">
-                  <p class="pl-foot-subtitle">{section.title}</p>
-                  <ul class="pl-foot-links">
-                    {section.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-                  </ul>
-                </div>
-              ))}
-              {group.links.length > 0 && (
-                <ul class="pl-foot-links">
-                  {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-                </ul>
-              )}
+              <ul class="pl-foot-links">
+                {group.links.map((link) => link && <li><a href={link.href}>{link.label}</a></li>)}
+              </ul>
             </div>
           ))}
         </nav>
       </div>
+      <nav class="pl-wrap pl-foot-support" aria-label="ご利用案内とサイト情報">
+        <ul>
+          {footSupportLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
       <div class="pl-wrap pl-foot-bottom">
         <button type="button" class="pl-foot-consent" data-pl-open-consent>アクセス解析の設定</button>
         <a class="pl-foot-totop" href="#top">ページの先頭へ</a>
@@ -339,7 +326,7 @@ const footNavGroups = [
   import { initPlumeriaClickTracking } from '../scripts/plumeriaAnalytics';
 
   /*
-    フッターの「ご相談・見学のお申し込み」が画面内に全部見えたら、右下の追従CTAを消す。
+    フッターの相談窓口が画面内に全部見えたら、右下の追従CTAを消す。
     同じ用件の導線が2つ並ぶのを避けるため。
 
     IntersectionObserver の `threshold: 1` では判定できない。窓口ブロックが

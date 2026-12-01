@@ -2164,15 +2164,27 @@
 .pl .pl-foot-brand .pl-foot-badge { margin-bottom: 0; }
 .pl .pl-foot-info { display: grid; gap: 4px; }
 .pl .pl-foot-info p { margin: 0; }
-/* メニューは2列（サービス／法人・その他）。列の幅は広げすぎず、リンクの行が長く伸びないようにする */
-@media (min-width: 1001px) {
-  .pl .pl-foot-nav { grid-template-columns: repeat(2, minmax(0, 480px)); gap: 24px 64px; }
+/* 目的別の案内を横に並べ、狭い画面では上から順に読む。 */
+@media (min-width: 721px) {
+  .pl .pl-foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); }
 }
-@media (min-width: 721px) and (max-width: 1000px) {
-  .pl .pl-foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.pl-foot-support ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
 }
-.pl .pl-foot-subtitle { margin: 14px 0 2px; font-size: calc(13px * var(--pl-fs)); font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
-.pl .pl-foot-section:first-of-type .pl-foot-subtitle { margin-top: 0; }
+.pl-foot-support a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: calc(14px * var(--pl-fs));
+}
+.pl-foot-contact-head .pl-note + .pl-note { margin-top: 8px; }
 
 /* サービス一覧：サービス名の上に、そのサービスの一言（プルメリアⅠ・Ⅱ など）をラベルで添える */
 .pl-hs-tag { margin: 14px 0 0; align-self: flex-start; padding: 1px 10px; background: var(--mint); font-size: calc(13px * var(--pl-fs)); font-weight: 700; color: var(--green-deep); }
