@@ -249,6 +249,11 @@
   box-shadow: 0 10px 30px rgba(13, 90, 111, .3); font-size: 13px; font-weight: 700;
 }
 .pa-assist small { display: block; font-weight: 400; opacity: .8; font-size: 11px; }
+/* ヘルプボタンがある画面（見本）では、ページの一番下の中身がボタン（下から約90px）に隠れないよう、下の余白を広げる。
+   ボタンは幅1000px以下では表示しないため、それより広いときだけ。お試し版にはボタンがないため対象外 */
+@media (min-width: 1001px) {
+  .pa:has(.pa-assist) .pa-main { padding-bottom: 120px; }
+}
 
 @media (max-width: 1000px) {
   .pa-shell { display: block; }
