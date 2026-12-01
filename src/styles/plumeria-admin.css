@@ -117,7 +117,8 @@
 .pa-side-card p { margin: 0; opacity: .9; line-height: 1.6; }
 
 /* ── メイン ── */
-.pa-main { flex: 1; min-width: 0; padding: 26px 30px 70px; }
+/* 本文の最大幅は中身で1400px（左右の余白30pxずつを含めて1460px）。広い画面でグラフの文字が拡大されたり、ボタンや文が横に間延びしたりしないよう、残りの幅の中央に置く */
+.pa-main { flex: 1; min-width: 0; max-width: 1460px; margin-inline: auto; padding: 26px 30px 70px; }
 .pa-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
 .pa-hello { font-size: 22px; font-weight: 700; margin: 0; }
 .pa-date { color: var(--muted); font-size: 13.5px; margin: 2px 0 0; }
@@ -159,7 +160,8 @@
 .pa-grid2 { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; }
 
 /* チャート */
-.pa-chart { width: 100%; height: auto; display: block; }
+/* グラフは横幅に合わせて拡大されるため、高さの上限で文字の拡大を約1.2倍までに抑える（それより広いときは中央に置く） */
+.pa-chart { width: 100%; height: auto; max-height: 330px; display: block; }
 .pa-legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); align-items: center; }
 .pa-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
 
