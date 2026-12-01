@@ -211,8 +211,8 @@
 .pa-table .pa-btn-row { flex-wrap: nowrap; }
 .pa-table .pa-btn { white-space: nowrap; }
 /* 種類・状態・操作などの短い列は折り返さず、残りの幅をタイトルに回す。
-   差し戻しの理由や「まだありません」など、複数列にまたがる長い文の行は対象外。幅1000px以下は1件ずつの表示のため対象外 */
-@media (min-width: 1001px) {
+   差し戻しの理由や「まだありません」など、複数列にまたがる長い文の行は対象外。幅1200px以下は1件ずつの表示のため対象外 */
+@media (min-width: 1201px) {
   .pa-table td:not(.pa-ttl):not([colspan]) { white-space: nowrap; }
 }
 
@@ -282,9 +282,9 @@
   .pa-nav { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 }
 
-/* 幅1000px以下（タブレット縦・スマホ）：表は1件ずつのカードとして並べる。
-   列の多い表（最終確認の「確認まち」など）では、幅768pxでタイトルが3〜4文字ずつ折り返されたため */
-@media (max-width: 1000px) {
+/* 幅1200px以下（タブレット・スマホ）：表は1件ずつのカードとして並べる。
+   列の多い表（最終確認の「確認まち」など）では、幅768px・1024pxでタイトルが3〜4文字ずつ折り返されたため */
+@media (max-width: 1200px) {
   .pa-table thead { display: none; }
   .pa-table, .pa-table tbody { display: block; }
   .pa-table tr {
