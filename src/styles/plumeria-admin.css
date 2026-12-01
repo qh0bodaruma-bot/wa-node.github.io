@@ -242,18 +242,6 @@
 .pa-drop { border: 2px dashed var(--line); border-radius: 9px; padding: 24px; text-align: center; color: var(--muted); font-size: 13.5px; background: #fafaf9; }
 .pa-actions { display: flex; gap: 9px; justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 
-/* アシストボタン */
-.pa-assist {
-  position: fixed; right: 26px; bottom: 26px; display: flex; align-items: center; gap: 10px;
-  background: var(--green-deep); color: #fff; border-radius: 999px; padding: 11px 20px;
-  box-shadow: 0 10px 30px rgba(13, 90, 111, .3); font-size: 13px; font-weight: 700;
-}
-.pa-assist small { display: block; font-weight: 400; opacity: .8; font-size: 11px; }
-/* ヘルプボタンがある画面（見本）では、ページの一番下の中身がボタン（下から約90px）に隠れないよう、下の余白を広げる。
-   ボタンは幅1000px以下では表示しないため、それより広いときだけ。お試し版にはボタンがないため対象外 */
-@media (min-width: 1001px) {
-  .pa:has(.pa-assist) .pa-main { padding-bottom: 120px; }
-}
 
 @media (max-width: 1000px) {
   .pa-shell { display: block; }
@@ -262,7 +250,6 @@
   .pa-nav-s { display: none; }
   .pa-grid2 { grid-template-columns: 1fr; }
   .pa-main { padding: 22px 18px 70px; }
-  .pa-assist { display: none; }
   /* 「いまの状況」は1行を占めて、ほかのメニューの札が縦に伸びないようにする */
   .pa-nav { align-items: flex-start; }
   .pa .pa-nav a.pa-status-link, .pa .pa-nav a.pt-status { flex-basis: 100%; }
