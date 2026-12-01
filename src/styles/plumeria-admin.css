@@ -155,7 +155,8 @@
 .pa-bar i.is-warn { background: var(--accent); }
 
 /* 2カラム */
-.pa-grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+/* 左の列（表・グラフ）に幅を多めに回す。1.55:1 では幅1440pxで表のタイトルが折り返されたため 1.9:1 にした */
+.pa-grid2 { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; }
 
 /* チャート */
 .pa-chart { width: 100%; height: auto; display: block; }
@@ -207,6 +208,11 @@
 .pa-btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
 .pa-table .pa-btn-row { flex-wrap: nowrap; }
 .pa-table .pa-btn { white-space: nowrap; }
+/* 種類・状態・操作などの短い列は折り返さず、残りの幅をタイトルに回す。
+   差し戻しの理由や「まだありません」など、複数列にまたがる長い文の行は対象外。スマホ幅は1件ずつの表示のため対象外 */
+@media (min-width: 561px) {
+  .pa-table td:not(.pa-ttl):not([colspan]) { white-space: nowrap; }
+}
 
 /* 投稿導線 */
 .pa-new { display: grid; grid-template-columns: repeat(auto-fit, minmax(198px, 1fr)); gap: 12px; }
@@ -255,8 +261,8 @@
   .pa .pa-nav a.pa-status-link, .pa .pa-nav a.pt-status { flex-basis: 100%; }
 }
 
-/* 幅1360px以下：2列の段は縦に並べて表の幅を確保する（横並びでは表のタイトルや種類が細かく折り返されるため） */
-@media (max-width: 1360px) {
+/* 幅1440px以下：2列の段は縦に並べて表の幅を確保する（横並びでは表のタイトルや種類が細かく折り返されるため） */
+@media (max-width: 1440px) {
   .pa-grid2 { grid-template-columns: 1fr; }
   .pa-btn { white-space: nowrap; }
 }
