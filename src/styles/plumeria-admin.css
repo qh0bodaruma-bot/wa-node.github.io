@@ -262,6 +262,14 @@
 }
 @media (min-width: 561px) and (max-width: 1200px) {
   .pa-kpis { grid-template-columns: repeat(2, 1fr); }
+  /* 空室情報は3枚が2枚と1枚に分かれないよう、1施設1行にして、左に名前・右に切替を置く */
+  .pa-vac { grid-template-columns: 1fr; gap: 10px; }
+  .pa-vac-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: center; }
+  .pa-vac-name { grid-column: 1; grid-row: 1; }
+  .pa-vac-sub { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  .pa-vac-meta { grid-column: 1; grid-row: 3; margin-top: 6px; }
+  .pa-vac-card .pa-seg { grid-column: 2; grid-row: 1 / 4; }
+  .pa-vac-card .pa-seg button { min-width: 84px; }
 }
 
 /* スマホ幅：メニューを縦1列にし、表は1件ずつのカードとして並べる */
