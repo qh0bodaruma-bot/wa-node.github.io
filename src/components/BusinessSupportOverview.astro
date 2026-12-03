@@ -1,7 +1,7 @@
 ---
 import { localizedPath, type SiteLanguage } from '../data/services';
-interface Props { lang?: SiteLanguage; contactPage?: boolean; variant?: 'summary' | 'detail' }
-const { lang = 'ja', contactPage = false, variant = 'detail' } = Astro.props;
+interface Props { lang?: SiteLanguage; contactPage?: boolean; variant?: 'summary' | 'detail'; chapter?: string }
+const { lang = 'ja', contactPage = false, variant = 'detail', chapter } = Astro.props;
 const copy = {
  ja: {title:'業務改善のための支援', lead:'困りごとの整理・改善策の提案・仕組みの構築から、すでに決まった改善案の開発・実装までご相談いただけます。', items:[['AX・DXによる業務改善支援','AIやデジタル技術の活用を検討し、業務の流れや手作業を見直します。'],['ICT活用支援','ツール選定・情報共有・データ管理の進め方を整理します。'],['LINE連携・アプリ開発','LINEと業務システムの連携や、業務に合わせたアプリを設計・実装します。']], note:'基本はフルリモートです。現地でのPC・ネットワーク・端末の環境整備は対応範囲に含みません。具体的な作業・納品内容・費用・保守範囲は、ご依頼前に確認します。', action:'業務の困りごとを相談する'},
  en: {title:'Support for improving your operations',lead:'We help clarify problems, propose improvements and build solutions. We also develop and implement improvement plans you have already defined.',items:[['AI and digital transformation','Review workflows and manual tasks, considering AI and digital tools.'],['ICT support','Clarify tool selection, information sharing and data management.'],['LINE integration and app development','Design and implement LINE connections to business systems and apps for your workflows.']],note:'Work is primarily fully remote. On-site PC, network and device setup is outside our scope. Tasks, deliverables, costs and maintenance scope are agreed before an order.',action:'Discuss your workflow'},
@@ -20,6 +20,7 @@ const examples = {
 }[lang];
 ---
 <section class="s-section" id="business-support"><div class="s-shell">
+ {chapter && <p class="axis-label" aria-hidden="true"><span>{chapter}</span> / Support</p>}
  <h2>{copy.title}</h2>{variant === 'detail' && <p class="s-intro">{copy.lead}</p>}
  {variant === 'detail' ? <div class="support-comparison">{copy.items.map(([title,text],i) => <article id={['business-improvement','ict-support','line-app-development'][i]}><h3>{title}</h3><dl><div><dt>{comparison.labels[0]}</dt><dd>{comparison.needs[i]}</dd></div><div><dt>{comparison.labels[1]}</dt><dd>{text}</dd></div><div><dt>{comparison.labels[2]}</dt><dd>{comparison.fees[i]}</dd></div></dl>{i < 2 ? <a href="#support-terms">{comparison.labels[3]}：{comparison.links[i]} →</a> : <div class="support-detail-links"><a href="#line">{lang === 'ja' ? 'LINE連携' : lang === 'en' ? 'LINE integration' : 'Intégration LINE'} →</a><a href="#app">{lang === 'ja' ? 'アプリ開発' : lang === 'en' ? 'App development' : 'Applications'} →</a></div>}</article>)}</div> :
  <div class="support-list">{copy.items.map(([title, text], i) => <article id={['business-improvement', 'ict-support', 'line-app-development'][i]}><div class="support-title"><span aria-hidden="true">0{i+1}</span><h3>{title}</h3></div><div><p>{examples[i]}</p></div></article>)}</div>}
