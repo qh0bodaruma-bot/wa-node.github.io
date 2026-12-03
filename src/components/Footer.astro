@@ -38,14 +38,15 @@ function getLocalizedLink(path: string) {
 
 const copy = {
   ja: {
+    consultationTitle: '何から始めるか、まだ決まっていなくてもご相談ください。',
     ctaPrimary: '無料相談を予約する',
     ctaLine: 'LINEで相談する',
     tagline: '技術と人をつなぐ、つなぎ手。',
     about: 'AX・DXとICTで、業務の困りごとの整理から仕組みの構築まで。LINE連携・アプリ開発にも対応します。',
     areaLabel: '対応エリア',
     area: '全国・リモート中心（現地の機器・ネットワーク整備は対象外）',
-    services: 'サービス',
-    resources: 'ご参考',
+    services: '支援内容を知る',
+    resources: '制作例・読みもの',
     policies: '運営・規約',
     connectLabel: '和-Nodeがつなぐもの',
     systems: '業務システム',
@@ -53,6 +54,7 @@ const copy = {
     securityNote: 'IPA「SECURITY ACTION」一つ星を宣言しています',
   },
   en: {
+    consultationTitle: 'Talk to us even if you’re unsure where to start.',
     ctaPrimary: 'Book a free consultation',
     ctaLine: 'Contact us on LINE',
     tagline: 'Connecting technology and people.',
@@ -68,6 +70,7 @@ const copy = {
     securityNote: 'Declared IPA "SECURITY ACTION" (one star)',
   },
   fr: {
+    consultationTitle: 'Parlons-en, même si vous ne savez pas encore par où commencer.',
     ctaPrimary: 'Réserver un échange gratuit',
     ctaLine: 'Nous contacter sur LINE',
     tagline: 'Relier la technologie et les personnes.',
@@ -87,18 +90,13 @@ const copy = {
 <footer class="footer">
   <div class="footer-pattern" aria-hidden="true"></div>
   <div class="section-inner">
-    <figure class="footer-connect" aria-label={copy.connectLabel}>
-      <div class="connect-track" aria-hidden="true"><span class="connect-signal"></span></div>
-      <ol>
-        <li class="node node-line"><span class="node-dot"></span>{lang === 'ja' ? '業務の困りごと' : lang === 'en' ? 'Your workflow' : 'Vos besoins'}</li>
-        <li class="node node-hub"><span class="node-dot"></span>和-Node</li>
-        <li class="node node-sys"><span class="node-dot"></span>{lang === 'ja' ? '業務改善' : lang === 'en' ? 'Improvement' : 'Amélioration'}</li>
-        <li class="node node-sys"><span class="node-dot"></span>ICT</li>
-        <li class="node node-sys"><span class="node-dot"></span>LINE</li>
-        <li class="node node-sys"><span class="node-dot"></span>{lang === 'ja' ? 'アプリ' : 'Applications'}</li>
-        <li class="node node-sys-summary"><span class="node-dot"></span>{copy.systems}</li>
-      </ol>
-    </figure>
+    <section class="footer-consultation" aria-labelledby="footer-consultation-title">
+      <h2 id="footer-consultation-title">{copy.consultationTitle}</h2>
+      <div class="footer-actions">
+        <a class="footer-btn footer-btn-primary" href={getLocalizedLink('/contact')}>{copy.ctaPrimary}<span aria-hidden="true">→</span></a>
+        <a class="footer-btn footer-btn-line" href="https://lin.ee/o5QFPwc" target="_blank" rel="noopener">{copy.ctaLine}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <div class="footer-grid">
       <div class="footer-brand">
@@ -109,16 +107,12 @@ const copy = {
           <dt>{copy.areaLabel}</dt>
           <dd>{copy.area}</dd>
         </dl>
-        <div class="footer-actions">
-          <a class="footer-btn footer-btn-primary" href={getLocalizedLink('/contact')}>{copy.ctaPrimary}<span aria-hidden="true">→</span></a>
-          <a class="footer-btn footer-btn-line" href="https://lin.ee/o5QFPwc" target="_blank" rel="noopener">{copy.ctaLine}<span aria-hidden="true">↗</span></a>
-        </div>
       </div>
 
       <nav class="footer-col" aria-labelledby="footer-services">
         <h3 id="footer-services">{copy.services}</h3>
         <ul>
-          <li><a href={getLocalizedLink('/pricing')}>{lang === 'ja' ? '支援内容・料金' : lang === 'en' ? 'Support & Pricing' : 'Services et tarifs'}</a></li>
+          <li><a href={getLocalizedLink('/pricing')}>{lang === 'ja' ? '支援内容・料金を見る' : lang === 'en' ? 'Support & Pricing' : 'Services et tarifs'}</a></li>
           <li><a href={getLocalizedLink('/contact')}>{lang === 'ja' ? '無料相談（30分）' : lang === 'en' ? 'Free Consultation' : 'Consultation gratuite'}</a></li>
         </ul>
       </nav>
@@ -126,9 +120,9 @@ const copy = {
       <nav class="footer-col" aria-labelledby="footer-resources">
         <h3 id="footer-resources">{copy.resources}</h3>
         <ul>
+          <li><a href={getLocalizedLink('/works')}>{lang === 'ja' ? '制作例・デモを見る' : lang === 'en' ? 'Projects & Demos' : 'Créations et démos'}</a></li>
           <li><a href={getLocalizedLink('/blog')}>{lang === 'ja' ? 'コラム' : 'Column (Japanese)'}</a></li>
           <li><a href={getLocalizedLink('/about')}>{lang === 'ja' ? '和-Nodeについて' : lang === 'en' ? 'About Us' : 'À propos'}</a></li>
-          <li><a href={getLocalizedLink('/works')}>{lang === 'ja' ? '制作例・デモ' : lang === 'en' ? 'Projects & Demos' : 'Créations et démos'}</a></li>
         </ul>
       </nav>
 
@@ -145,6 +139,19 @@ const copy = {
         </ul>
       </nav>
     </div>
+
+    <figure class="footer-connect" aria-label={copy.connectLabel}>
+      <div class="connect-track" aria-hidden="true"><span class="connect-signal"></span></div>
+      <ol>
+        <li class="node node-line"><span class="node-dot"></span>{lang === 'ja' ? '業務の困りごと' : lang === 'en' ? 'Your workflow' : 'Vos besoins'}</li>
+        <li class="node node-hub"><span class="node-dot"></span>和-Node</li>
+        <li class="node node-sys"><span class="node-dot"></span>{lang === 'ja' ? '業務改善' : lang === 'en' ? 'Improvement' : 'Amélioration'}</li>
+        <li class="node node-sys"><span class="node-dot"></span>ICT</li>
+        <li class="node node-sys"><span class="node-dot"></span>LINE</li>
+        <li class="node node-sys"><span class="node-dot"></span>{lang === 'ja' ? 'アプリ' : 'Applications'}</li>
+        <li class="node node-sys-summary"><span class="node-dot"></span>{copy.systems}</li>
+      </ol>
+    </figure>
 
     <div class="footer-bottom">
       <a class="footer-badge" href={getLocalizedLink('/security-policy')}>
@@ -196,9 +203,22 @@ const copy = {
     padding: 0 20px;
   }
 
+  .footer-consultation {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--footer-rule);
+    text-align: center;
+  }
+  .footer-consultation h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    line-height: 1.5;
+  }
   .footer-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     margin-top: 22px;
   }
@@ -227,9 +247,7 @@ const copy = {
   /* 「つなぐ」を表す接続図。点が線の上を流れる */
   .footer-connect {
     position: relative;
-    margin: 0 0 56px;
-    padding: 0 0 32px;
-    border-bottom: 1px solid var(--footer-rule);
+    margin: 0 0 28px;
   }
   .connect-track {
     position: absolute;
