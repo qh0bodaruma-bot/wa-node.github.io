@@ -68,10 +68,12 @@ const copy = {
     </div>
   </div>
 </section>
+<div class="analytics-consent-space" aria-hidden="true"></div>
 
 <style>
   .analytics-consent { position: fixed; inset: auto 16px 16px; z-index: 10000; max-width: 920px; margin: 0 auto; padding: 20px; color: #1d211d; background: #fffefa; border: 1px solid #abb5a8; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
   .analytics-consent[hidden] { display: none; }
+  .analytics-consent[hidden] + .analytics-consent-space { display: none; }
   .analytics-consent { max-height: calc(100svh - 24px); overflow-y: auto; }
   .analytics-consent :is(a, button):focus-visible { outline: 3px solid #315f48; outline-offset: 3px; }
   .analytics-consent-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; }
@@ -190,6 +192,16 @@ const copy = {
       if (choice === 'granted' || choice === 'denied') applyChoice(root, choice);
       else root.hidden = false;
 
+      const space = root.nextElementSibling;
+      const updateSpace = () => {
+        if (root.hidden) return;
+        const bottom = Number.parseFloat(getComputedStyle(root).bottom);
+        space.style.height = `${Math.ceil(root.getBoundingClientRect().height + bottom) + 12}px`;
+      };
+      const resizeObserver = new ResizeObserver(updateSpace);
+      resizeObserver.observe(root);
+      updateSpace();
+
       root.querySelectorAll('[data-consent]').forEach((button) => {
         button.addEventListener('click', () => {
           const next = button.dataset.consent;
@@ -208,10 +220,14 @@ const copy = {
       const openSettings = () => {
         returnFocus = document.activeElement;
         root.hidden = false;
+        updateSpace();
         root.querySelector('[data-consent="denied"]').focus({ preventScroll: true });
       };
       document.addEventListener('wa-node:open-consent', openSettings);
-      document.addEventListener('astro:before-swap', () => document.removeEventListener('wa-node:open-consent', openSettings), { once: true });
+      document.addEventListener('astro:before-swap', () => {
+        document.removeEventListener('wa-node:open-consent', openSettings);
+        resizeObserver.disconnect();
+      }, { once: true });
     }
 
     initAnalyticsConsent();
