@@ -1303,7 +1303,8 @@
    の2つでアイコンの間隔をそろえる。将来ラベルが伸びても中心はずれず、はみ出し分だけが省略される。 */
 .pl-nav a { width: 112px; color: inherit; grid-template-columns: 100%; overflow: hidden; }
 .pl-nav-label { overflow: hidden; text-overflow: ellipsis; }
-.pl-nav a:last-child { display: none; }
+/* 採用情報はヘッダー右の専用ボタンがあるので、ナビでは出さない（2026-12-06 末尾に重要事項説明を足したため、位置でなく項目で指定） */
+.pl-nav a[data-pl-service="recruit"] { display: none; }
 /* アイランドの中では白抜きのまま、背面より一段濃いピルで今いるページを示す（iOSのタブバーと同じ見せ方）。
    ミントの地にすると、アイコンの丸を外した後は項目だけが浮いて見えるため使わない。 */
 .pl-nav a { border-radius: 0; padding: 7px 4px 6px; gap: 3px; }
@@ -2880,4 +2881,14 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
    追従ボタンを隠す（2026-12-05 ボス指示）。窓口がスクロールで流れたら追従ボタンは戻る。 */
 @media (max-width: 720px) and (max-height: 700px) {
   :root[data-pl-text='large'] .pl.is-fv-desks .pl-float-cta { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* PCヘッダーのナビに重要事項説明を足して7項目になったため（2026-12-06）、
+   1300px以下はナビの代わりにメニューボタンを出し、1301〜1439pxは項目の幅を少し詰めて横にはみ出さないようにする。 */
+@media (max-width: 1300px) {
+  .pl-nav, .pl-head.is-js.is-condensed .pl-nav { display: none; }
+  .pl-menu { display: block; }
+}
+@media (min-width: 1301px) and (max-width: 1439px) {
+  .pl-nav a { width: 100px; }
 }

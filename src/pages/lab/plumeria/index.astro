@@ -2,39 +2,7 @@
 import PlumeriaLayout from '../../../layouts/PlumeriaLayout.astro';
 import PlumeriaTrialPublic from '../../../components/plumeria/PlumeriaTrialPublic.astro';
 import { PLUMERIA_TRIAL_ENABLED } from '../../../data/plumeriaTrial';
-import { services, recruitEntry, routes, corp, shortStayTel, news, newsListUrl, brandOrigin, plImg, careManagementFlow, housingUnits } from '../../../data/plumeria';
-
-// 重要事項説明は「サービス」でも「ヘッダーの常設メニュー」でもないため、
-// services配列やヘッダーのnavEntriesには追加せず、FVの入口タイルにだけ足す。
-const entrances = [
-  ...services,
-  recruitEntry,
-  { id: 'important-matters', name: '重要事項説明', icon: 'document', href: routes.importantMatters },
-];
-const menuHints: Record<string, string> = {
-  housing: '見守りのある住まい',
-  'short-stay': '短期間の宿泊',
-  'home-care': '食事・入浴などの生活支援',
-  'home-nursing': '自宅での看護',
-  'care-management': '介護の相談・計画',
-  'welfare-equipment': '歩行器・介護ベッドなど',
-  recruit: '介護職・看護職の募集',
-  'important-matters': '契約前に確認する書類',
-};
-
-// 入口タイルの分類の札。フッターの区分（住まい／在宅サービス）に合わせ、「住まいは2つ、在宅は4つ」が
-// タイルだけで分かるようにする（決定会議 2026-11-29 案B：「6つのサービス」のカードをやめる代わりに、
-// カードにあった区分をタイルへ移す）。
-const tileKinds: Record<string, string> = {
-  housing: '住まい',
-  'short-stay': '住まい',
-  'home-care': '在宅',
-  'home-nursing': '在宅',
-  'care-management': '在宅',
-  'welfare-equipment': '在宅',
-  recruit: '採用',
-  'important-matters': '書類',
-};
+import { routes, corp, shortStayTel, news, newsListUrl, brandOrigin, plImg, careManagementFlow, housingUnits } from '../../../data/plumeria';
 
 // はじめての方へ。介護サービスの利用手順は居宅介護支援ページの5手順をそのまま使い、3つのまとまりで見せる。
 // 手順名は変えず、まとまりの切れ目は（認定／プラン／サービス）。
@@ -65,13 +33,6 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
   currentPath={routes.top}
 >
   <section class="pl-hero">
-    <a class="pl-hero-brand-card" href={routes.top} aria-label={`${corp.name} トップへ戻る`}>
-      <span class="pl-brand-mark" aria-hidden="true"><img src={plImg('favicon.svg')} alt="" width="34" height="34" /></span>
-      <span class="pl-brand-text">
-        <span class="pl-brand-name">{corp.name}</span>
-        <span class="pl-brand-en">{corp.nameEn}</span>
-      </span>
-    </a>
     {/* 最初の画面（2026-12-05 ボス承認のV02案）：写真1枚・具体的な見出し・相談先への主ボタンを置き、
         その直下に電話窓口2件と受付時間を出す。スマホでも番号がスクロールなしで読めるよう写真の高さを抑える。
         番号・受付時間は公式サイトの記載。 */}
@@ -108,25 +69,9 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
         </div>
       </div>
     </div>
-    <div class="pl-wrap pl-fv-entries">
-      <nav class="pl-hero-tiles" data-pl-tiles aria-label="サービス・採用・重要事項説明">
-        <h2 class="pl-tiles-heading">お探しの内容から選ぶ</h2>
-        <ul class="pl-tiles">
-          {entrances.map((s) => (
-            <li><a class="pl-tile" href={s.href}
-                 data-pl-gtag={s.id === 'recruit' ? 'recruit_click' : 'service_select'}
-                 data-pl-service={s.id} data-pl-cta="hero_tile">
-              <span class="pl-tile-kind">{tileKinds[s.id]}</span>
-              <span class="pl-tile-label">{s.id === 'housing' ? <>サービス付き<br />高齢者向け住宅</> : s.name}</span>
-              <span class="pl-tile-sub">{menuHints[s.id]}</span>
-            </a></li>
-          ))}
-        </ul>
-      </nav>
-    </div>
   </section>
 
-  {/* 並び（決定会議 2026-11-29 案B）：入口のタイル → はじめての方へ → 空室・お知らせ → アクセス → プルメリアについて */}
+  {/* 並び（決定会議 2026-11-29 案B、2026-12-06 入口のタイルを外す）：最初の画面 → はじめての方へ → 空室・お知らせ → アクセス → プルメリアについて */}
   <section class="pl-sec pl-sec-beige" id="first">
     <div class="pl-wrap">
       <h2 class="pl-h2">はじめての方へ：介護サービスは、認定・ケアプラン・サービス開始の順に進みます</h2>
@@ -224,44 +169,6 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
   </section>
 </PlumeriaLayout>
 <script>
-  /*
-    PCのみ：FVのタイル（サービス入口）が画面内にある間は、ヘッダーの重複ナビを隠し、
-    代わりにFV左上のブランドカードを表示する。タイルが隠れたら（スクロール通過）ヘッダーの
-    ナビ・ブランドを通常どおり表示する。View Transitions でこのページに戻ってくるたびに
-    astro:page-load が発火するので、名前付き関数として束ね、毎回作り直す。
-  */
-  let plHeroHeaderObserver: IntersectionObserver | null = null;
-  function initPlumeriaHeroHeaderSync() {
-    const header = document.querySelector('.pl-head');
-    const tiles = document.querySelector('[data-pl-tiles]');
-    const heroBrandCard = document.querySelector('.pl-hero-brand-card');
-
-    plHeroHeaderObserver?.disconnect();
-    plHeroHeaderObserver = null;
-
-    if (!header || !tiles) return;
-    header.classList.remove('is-condensed');
-    header.classList.add('is-js');
-    heroBrandCard?.classList.add('is-hero-visible');
-
-    if (!('IntersectionObserver' in window)) {
-      header.classList.remove('is-js');
-      heroBrandCard?.classList.remove('is-hero-visible');
-      return;
-    }
-    plHeroHeaderObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          header.classList.toggle('is-condensed', !entry.isIntersecting);
-          heroBrandCard?.classList.toggle('is-hero-visible', entry.isIntersecting);
-        });
-      },
-      { root: null, rootMargin: '-77px 0px 0px 0px', threshold: 0 }
-    );
-    plHeroHeaderObserver.observe(tiles);
-  }
-  document.addEventListener('astro:page-load', initPlumeriaHeroHeaderSync);
-  document.addEventListener('astro:before-swap', () => plHeroHeaderObserver?.disconnect());
   /*
     最初の画面の電話窓口が見えている間は、.pl に is-fv-desks を付ける。
     文字サイズ「大」の高さの低いスマホでは、この間だけ追従ボタンを隠す（CSS側で条件を限定）。

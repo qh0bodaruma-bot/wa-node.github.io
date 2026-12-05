@@ -12,7 +12,12 @@ interface Props {
 }
 const { title, description, currentPath = '' } = Astro.props;
 
-const navEntries = [...services, recruitEntry];
+// PCヘッダーのナビ。2026-12-06 トップの入口タイルを外したため、重要事項説明をここに足す（ボス指示）。
+const navEntries = [
+  ...services,
+  recruitEntry,
+  { id: 'important-matters', name: '重要事項説明', short: '重要事項説明', href: routes.importantMatters },
+];
 const activeService = services.find((s) => currentPath.startsWith(s.href));
 const isRecruit = currentPath === routes.recruit;
 const phone = activeService?.id === 'short-stay' ? shortStayTel : activeService?.id === 'housing' || isRecruit ? corp.tel : null;
