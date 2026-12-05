@@ -2931,3 +2931,12 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-menu-list a { padding-block: 10px; }
 .pl .pl-menu[open] .pl-menu-list { max-height: calc(100dvh - 150px); }
 .pl .pl-menu-list .pl-textsize-menu { margin-block: 6px; }
+
+/* 高さの低いスマホ（375×667・360×740 など）でもメニューの一覧をスクロールなしで見せる（2026-12-06 ボス指示）。
+   項目の上下余白をさらに詰め、押せる高さは44px（指で押せる最小の目安）を下回らないようにする。 */
+@media (max-width: 720px) and (max-height: 760px) {
+  .pl .pl-menu-list a { padding-block: 6px; min-height: 44px; line-height: 1.5; }
+  .pl .pl-menu[open] .pl-menu-list { max-height: calc(100dvh - 140px); }
+  .pl .pl-menu-list .pl-textsize-menu { margin-block: 4px; }
+  :root[data-pl-text='large'] .pl .pl-menu-list a { padding-block: 3px; }
+}
