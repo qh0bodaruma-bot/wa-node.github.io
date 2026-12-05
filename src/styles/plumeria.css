@@ -2916,3 +2916,12 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-head .pl-textsize { color: #fff; }
 .pl .pl-head .pl-textsize > :not(button),
 .pl .pl-head .pl-textsize button[aria-pressed="false"] { color: #fff; }
+
+/* PCヘッダーのナビの間隔をそろえる（2026-12-06 ボス指示）。
+   同じ幅の枠に中央寄せで並べると、短い項目の前後だけ間が広く見えたため、
+   枠の幅を文字に合わせ、左右の余白と項目の間を一定にする。 */
+.pl .pl-head .pl-nav { gap: 4px; }
+.pl .pl-head .pl-nav a { width: auto; padding-inline: 12px; }
+@media (min-width: 1301px) and (max-width: 1439px) {
+  .pl .pl-head .pl-nav a { padding-inline: 9px; }
+}
