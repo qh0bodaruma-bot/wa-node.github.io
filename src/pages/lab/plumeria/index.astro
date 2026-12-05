@@ -262,4 +262,26 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
   }
   document.addEventListener('astro:page-load', initPlumeriaHeroHeaderSync);
   document.addEventListener('astro:before-swap', () => plHeroHeaderObserver?.disconnect());
+  /*
+    最初の画面の電話窓口が見えている間は、.pl に is-fv-desks を付ける。
+    文字サイズ「大」の高さの低いスマホでは、この間だけ追従ボタンを隠す（CSS側で条件を限定）。
+  */
+  let plFvDesksObserver: IntersectionObserver | null = null;
+  function initPlumeriaFvDesks() {
+    plFvDesksObserver?.disconnect();
+    plFvDesksObserver = null;
+    const root = document.querySelector('.pl');
+    const desks = document.querySelector('.pl-fv-desks');
+    root?.classList.remove('is-fv-desks');
+    if (!root || !desks || !('IntersectionObserver' in window)) return;
+    plFvDesksObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => root.classList.toggle('is-fv-desks', entry.isIntersecting));
+    });
+    plFvDesksObserver.observe(desks);
+  }
+  document.addEventListener('astro:page-load', initPlumeriaFvDesks);
+  document.addEventListener('astro:before-swap', () => {
+    plFvDesksObserver?.disconnect();
+    document.querySelector('.pl')?.classList.remove('is-fv-desks');
+  });
 </script>

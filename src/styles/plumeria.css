@@ -2875,3 +2875,9 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 @media (max-width: 720px) and (max-height: 800px) {
   :root[data-pl-text='large'] .pl .pl-fv-shot { display: none; }
 }
+
+/* 文字サイズ「大」でさらに高さの低いスマホ（375×667 など）は、最初の画面の電話窓口が見えている間だけ
+   追従ボタンを隠す（2026-12-05 ボス指示）。窓口がスクロールで流れたら追従ボタンは戻る。 */
+@media (max-width: 720px) and (max-height: 700px) {
+  :root[data-pl-text='large'] .pl.is-fv-desks .pl-float-cta { opacity: 0; visibility: hidden; pointer-events: none; }
+}
