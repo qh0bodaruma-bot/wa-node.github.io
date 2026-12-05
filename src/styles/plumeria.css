@@ -2892,3 +2892,21 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 @media (min-width: 1301px) and (max-width: 1439px) {
   .pl-nav a { width: 100px; }
 }
+
+/* ヘッダーの文字を読みやすくする（2026-12-06 ボス指示）。
+   素通しの台紙に白文字＋縁取りでは、白い背面・明るい写真の上で文字がにじんで読みにくかった。
+   台紙を白いすりガラス（白78%・ぼかし10px）にし、ナビの文字を濃いティール（ink）にする。
+   背面が真っ黒でも台紙は白78%以上になり、ink の文字は 7:1 前後を保つ。ガラスの縁の光・照りはそのまま残す。 */
+.pl .pl-head-inner {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+.pl .pl-head.is-lens .pl-head-inner { backdrop-filter: url(#pl-glass-lens) blur(10px) saturate(1.4); }
+.pl .pl-head .pl-nav a { color: var(--ink); text-shadow: none; }
+.pl .pl-head .pl-nav a:hover { background: var(--mint); color: var(--green-deep); }
+.pl .pl-head .pl-nav:has(a[aria-current="page"]) a:not([aria-current="page"]) { color: var(--ink); }
+.pl .pl-head .pl-nav:has(a[aria-current="page"]) a:not([aria-current="page"]):is(:hover, :focus-visible) { color: var(--green-deep); }
+.pl .pl-head .pl-nav a[aria-current="page"],
+.pl .pl-head .pl-nav a[aria-current="page"]:hover { background: var(--ink); color: #fff; }
+.pl .pl-head-inner .pl-brand-en { color: #e4f4f8; }
