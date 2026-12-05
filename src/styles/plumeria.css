@@ -2926,8 +2926,8 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-head .pl-nav a { padding-inline: 9px; }
 }
 
-/* 文字サイズ「大」でもメニューの一覧をスクロールなしで見せる（2026-12-06 ボス指示）。
+/* メニューの一覧をスクロールなしで見せる（2026-12-06 ボス指示。最初は文字サイズ「大」、続けて標準にも適用）。
    1項目の上下余白を詰め（押せる高さは44px以上を保つ）、一覧の上限を画面の高さ−150pxに広げる。 */
-:root[data-pl-text='large'] .pl .pl-menu-list a { padding-block: 10px; }
-:root[data-pl-text='large'] .pl .pl-menu[open] .pl-menu-list { max-height: calc(100dvh - 150px); }
-:root[data-pl-text='large'] .pl .pl-menu-list .pl-textsize-menu { margin-block: 6px; }
+.pl .pl-menu-list a { padding-block: 10px; }
+.pl .pl-menu[open] .pl-menu-list { max-height: calc(100dvh - 150px); }
+.pl .pl-menu-list .pl-textsize-menu { margin-block: 6px; }
