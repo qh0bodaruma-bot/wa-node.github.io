@@ -2910,3 +2910,9 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-head .pl-nav a[aria-current="page"],
 .pl .pl-head .pl-nav a[aria-current="page"]:hover { background: var(--ink); color: #fff; }
 .pl .pl-head-inner .pl-brand-en { color: #e4f4f8; }
+
+/* ヘッダー・メニュー内の文字サイズ切替：濃い地（ink 70%）の上の「文字」と、選んでいない方の項目を白にする（2026-12-06 ボス指示）。
+   メニュー内では濃いティールの文字が地に沈んで読めなかった。選んでいる項目の色は従来どおり。 */
+.pl .pl-head .pl-textsize { color: #fff; }
+.pl .pl-head .pl-textsize > :not(button),
+.pl .pl-head .pl-textsize button[aria-pressed="false"] { color: #fff; }
