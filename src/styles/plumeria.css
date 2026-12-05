@@ -2786,3 +2786,52 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl-hs-photos figcaption, .pl-hs-entrance figcaption { margin-top: 6px; font-size: calc(14px * var(--pl-fs, 1)); color: var(--pl-ink-sub, #555); }
 .pl .pl-hs-entrance { max-width: 560px; margin: 16px auto 24px; }
 @media (max-width: 760px) { .pl-hs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── トップの最初の画面（2026-12-05 V02案）。写真1枚＋見出しカード、主ボタンの直下に電話窓口2件 ──
+   PC：写真の上、右側にカードを重ねる。スマホ：写真を低くし、その下にカードを続けて番号を初期表示に入れる。 */
+.pl .pl-fv { position: relative; margin-top: 22px; }
+.pl .pl-fv-shot { position: relative; margin: 0; }
+.pl .pl-fv-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.pl .pl-fv-note {
+  position: absolute; left: 12px; bottom: 12px;
+  padding: 3px 10px; background: #fff; color: var(--ink);
+  font-size: calc(13px * var(--pl-fs)); line-height: 1.6;
+}
+.pl .pl-fv-card { background: var(--beige); padding: 32px; }
+.pl .pl-fv-card .pl-eyebrow { margin: 0; }
+.pl .pl-fv-title {
+  margin: 10px 0 0; color: var(--ink);
+  font-size: calc(clamp(23px, 2.3vw, 33px) * var(--pl-fs));
+  font-weight: 700; line-height: 1.4; letter-spacing: 0.02em;
+}
+.pl .pl-fv-lead { margin: 12px 0 0; color: var(--muted); font-size: calc(16px * var(--pl-fs)); line-height: 1.8; }
+.pl .pl-fv-main { display: flex; width: 100%; min-width: 0; margin-top: 18px; }
+.pl .pl-fv-desks { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pl .pl-fv-desks .pl-hero-desk-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 8px; }
+.pl .pl-fv-desks .pl-hero-desk { min-width: 0; }
+.pl .pl-fv-entries { margin-top: 28px; }
+.pl .pl-fv-entries .pl-hero-tiles { max-width: none; }
+
+@media (min-width: 1001px) {
+  .pl .pl-fv-shot { height: 550px; }
+  .pl .pl-fv-card {
+    position: absolute; top: 50%; right: 48px; transform: translateY(-50%);
+    width: min(500px, 45%); padding: 28px 30px; box-shadow: var(--shadow-md);
+  }
+}
+@media (max-width: 1000px) {
+  .pl .pl-fv-shot { height: 320px; }
+}
+@media (max-width: 720px) {
+  .pl .pl-fv { margin-top: 12px; }
+  .pl .pl-fv-shot { height: 190px; }
+  .pl .pl-fv-card { padding: 18px 14px 20px; }
+  .pl .pl-fv-title { font-size: calc(23px * var(--pl-fs)); }
+  .pl .pl-fv-lead { margin-top: 8px; font-size: calc(15px * var(--pl-fs)); line-height: 1.7; }
+  .pl .pl-fv-main { margin-top: 14px; min-height: 52px; }
+  .pl .pl-fv-desks { margin-top: 12px; padding-top: 10px; }
+  .pl .pl-fv-desks .pl-hero-desk { padding: 6px 7px; }
+  .pl .pl-fv-desks .pl-hero-desk-name { font-size: calc(13px * var(--pl-fs)); letter-spacing: 0; }
+  .pl .pl-fv-desks .pl-hero-desk strong { font-size: calc(17px * var(--pl-fs)); }
+  .pl .pl-fv-entries { margin-top: 22px; }
+}

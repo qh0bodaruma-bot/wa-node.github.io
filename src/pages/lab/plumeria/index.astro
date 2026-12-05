@@ -56,12 +56,8 @@ const accessSpots = [
   },
 ];
 
-const heroSlides = [
-  { img: plImg('hero-01.webp'), label: '入居者とスタッフ', alt: '入居者とスタッフが穏やかに話す様子（イメージ）' },
-  { img: plImg('hero-02.webp'), label: '建物の外観', alt: '入口側から見たプルメリアの建物' },
-  { img: plImg('hero-03.webp'), label: '共用リビング', alt: 'テーブルとソファが並ぶ共用リビング' },
-  { img: plImg('hero-04.webp'), label: 'スタッフ', alt: 'スタッフが会話する様子（イメージ）' },
-];
+// 最初の画面の写真。切替式（スライダー）をやめ、既存の1枚目だけを使う。
+const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフが穏やかに話す様子（イメージ）' };
 ---
 <PlumeriaLayout
   title="プルメリア｜可児市の住まい・介護・看護のご案内（デモ）"
@@ -76,44 +72,20 @@ const heroSlides = [
         <span class="pl-brand-en">{corp.nameEn}</span>
       </span>
     </a>
-    <div class="pl-hero-media">
-      <div class="pl-slider" data-pl-slider>
-        {heroSlides.map((s, i) => (
-          <img class={i === 0 ? 'pl-hero-photo is-on' : 'pl-hero-photo'}
-            src={i === 0 ? s.img : undefined} data-src={i === 0 ? undefined : s.img}
-            alt={s.alt} width="1600" height="900" fetchpriority={i === 0 ? 'high' : undefined}
-            decoding="async" aria-hidden={i === 0 ? undefined : 'true'} />
-        ))}
-        <div class="pl-slider-ui">
-          <ul class="pl-dots">
-            {heroSlides.map((s, i) => (
-              <li><button type="button" class={i === 0 ? 'pl-dot is-on' : 'pl-dot'}
-                data-pl-dot={String(i)} aria-current={i === 0 ? 'true' : 'false'}>
-                <span class="pl-sr">{s.label}を表示</span>
-              </button></li>
-            ))}
-          </ul>
-          <button type="button" class="pl-slider-toggle" data-pl-toggle data-playing="false">
-            <span class="pl-slider-toggle-icon" aria-hidden="true"></span>
-            <span class="pl-sr" data-pl-toggle-label>スライドショーを再生</span>
-          </button>
-        </div>
-      </div>
-      <svg class="pl-hero-frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="pl-hero-frame-top" vector-effect="non-scaling-stroke" transform="translate(0,0.05)"
-              d="M0,0.075 C0.22,0.004 0.58,0.004 1,0.042" />
-        <path class="pl-hero-frame-bottom" vector-effect="non-scaling-stroke" transform="translate(0,0.028)"
-              d="M1,0.80 C0.74,0.99 0.44,0.85 0.20,0.94 C0.11,0.975 0.05,0.995 0,1" />
-      </svg>
-    </div>
-    <div class="pl-wrap pl-hero-inner">
-      <div class="pl-hero-copy">
-        <p class="pl-eyebrow">岐阜県可児市｜介護事業部の総合案内</p>
-        <h1 class="pl-h1">これからの暮らしに、<br />必要な支えを。</h1>
-        <p class="pl-hero-lead">住まいを探す方も、ご自宅での介護を考える方も。<br />知りたいサービスからご覧ください。</p>
-        <a class="pl-more" href={`${routes.services}#guide`}>どこに相談するか迷ったら →</a>
-        {/* 高さをそろえた分の余白は装飾ではなく実用情報で埋める。番号・受付時間は公式サイトの記載。 */}
-        <div class="pl-hero-desks">
+    {/* 最初の画面（2026-12-05 ボス承認のV02案）：写真1枚・具体的な見出し・相談先への主ボタンを置き、
+        その直下に電話窓口2件と受付時間を出す。スマホでも番号がスクロールなしで読めるよう写真の高さを抑える。
+        番号・受付時間は公式サイトの記載。 */}
+    <div class="pl-wrap pl-fv">
+      <figure class="pl-fv-shot">
+        <img src={heroPhoto.img} alt={heroPhoto.alt} width="1600" height="900" fetchpriority="high" decoding="async" />
+        <figcaption class="pl-fv-note">写真はイメージです</figcaption>
+      </figure>
+      <div class="pl-fv-card">
+        <p class="pl-eyebrow">プルメリアの介護サービス</p>
+        <h1 class="pl-fv-title">可児市で探す、介護の<br />住まいと在宅サービス</h1>
+        <p class="pl-fv-lead">見守りのある住まいから、ご自宅での介護・看護まで。</p>
+        <a class="pl-btn pl-btn-main pl-fv-main" href={`${routes.services}#guide`}>相談先を探す</a>
+        <div class="pl-hero-desks pl-fv-desks">
           <p class="pl-hero-desks-head">
             お電話でのご相談<span class="pl-hero-desks-hours">受付：平日 10:00〜17:00</span>
           </p>
@@ -135,6 +107,8 @@ const heroSlides = [
           </ul>
         </div>
       </div>
+    </div>
+    <div class="pl-wrap pl-fv-entries">
       <nav class="pl-hero-tiles" data-pl-tiles aria-label="サービス・採用・重要事項説明">
         <h2 class="pl-tiles-heading">お探しの内容から選ぶ</h2>
         <ul class="pl-tiles">
@@ -250,11 +224,6 @@ const heroSlides = [
   </section>
 </PlumeriaLayout>
 <script>
-  import { initPlumeriaSlider, disposePlumeriaSlider } from '../../../scripts/plumeriaSlider';
-  initPlumeriaSlider();
-  document.addEventListener('astro:page-load', initPlumeriaSlider);
-  document.addEventListener('astro:before-swap', disposePlumeriaSlider);
-
   /*
     PCのみ：FVのタイル（サービス入口）が画面内にある間は、ヘッダーの重複ナビを隠し、
     代わりにFV左上のブランドカードを表示する。タイルが隠れたら（スクロール通過）ヘッダーの
