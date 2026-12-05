@@ -2940,3 +2940,11 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-menu-list .pl-textsize-menu { margin-block: 4px; }
   :root[data-pl-text='large'] .pl .pl-menu-list a { padding-block: 3px; }
 }
+
+/* 文字サイズ「大」の幅の狭いスマホ（360px 前後）で、ヘッダーのメニューボタンが帯からはみ出し、
+   開いた一覧が画面の右端にくっついていたため、帯の中の間隔とロゴ・採用情報を少し詰める（2026-12-06 ボス指示）。 */
+@media (max-width: 400px) {
+  :root[data-pl-text='large'] .pl .pl-head .pl-head-inner { gap: 6px; padding-left: 10px; }
+  :root[data-pl-text='large'] .pl .pl-head .pl-brand { padding-inline: 8px; gap: 6px; }
+  :root[data-pl-text='large'] .pl .pl-head .pl-head-recruit { padding-inline: 10px; }
+}
