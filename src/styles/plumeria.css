@@ -2869,3 +2869,9 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-fv-desks .pl-hero-desk { padding: 4px 6px; }
   .pl .pl-fv-desks .pl-hero-desk-name { letter-spacing: -0.03em; }
 }
+
+/* 文字サイズ「大」の高さの低いスマホは、電話窓口を初期表示に入れるため写真を出さない（2026-12-05 ボス指示）。
+   写真がないので「写真はイメージです」の表示も一緒に消える。 */
+@media (max-width: 720px) and (max-height: 800px) {
+  :root[data-pl-text='large'] .pl .pl-fv-shot { display: none; }
+}
