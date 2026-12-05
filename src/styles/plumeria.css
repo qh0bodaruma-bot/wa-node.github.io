@@ -2835,3 +2835,23 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl .pl-fv-desks .pl-hero-desk strong { font-size: calc(17px * var(--pl-fs)); }
   .pl .pl-fv-entries { margin-top: 22px; }
 }
+
+/* 最初の画面で電話窓口を初期表示に入れるための調整（2026-12-05）
+   ・タブレット幅で画面の高さが低いとき（横向きのタブレット・小さいノートPC）は、写真を画面の高さに合わせて低くする。
+   ・文字サイズ「大」のスマホ幅は、文字が大きい分だけ写真を低くする。 */
+@media (min-width: 721px) and (max-width: 1000px) and (max-height: 960px) {
+  .pl .pl-fv-shot { height: clamp(120px, calc(100svh - 640px), 320px); }
+  :root[data-pl-text='large'] .pl .pl-fv-shot { height: clamp(110px, calc(100svh - 720px), 320px); }
+}
+@media (max-width: 720px) {
+  :root[data-pl-text='large'] .pl .pl-fv-shot { height: 84px; }
+  :root[data-pl-text='large'] .pl .pl-fv-card { padding-inline: 12px; }
+  :root[data-pl-text='large'] .pl .pl-fv-desks .pl-hero-desk { padding-inline: 6px; }
+  :root[data-pl-text='large'] .pl .pl-fv-desks .pl-hero-desk-name { letter-spacing: -0.03em; }
+  :root[data-pl-text='large'] .pl .pl-fv { margin-top: 8px; }
+  :root[data-pl-text='large'] .pl .pl-fv-card { padding-top: 14px; }
+  :root[data-pl-text='large'] .pl .pl-fv-lead { margin-top: 6px; line-height: 1.6; }
+  :root[data-pl-text='large'] .pl .pl-fv-main { margin-top: 10px; min-height: 50px; padding-block: 6px; }
+  :root[data-pl-text='large'] .pl .pl-fv-desks { margin-top: 10px; padding-top: 8px; }
+  :root[data-pl-text='large'] .pl .pl-fv-desks .pl-hero-desk { padding-block: 4px; }
+}
