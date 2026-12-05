@@ -2855,3 +2855,17 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   :root[data-pl-text='large'] .pl .pl-fv-desks { margin-top: 10px; padding-top: 8px; }
   :root[data-pl-text='large'] .pl .pl-fv-desks .pl-hero-desk { padding-block: 4px; }
 }
+
+/* 高さの低いスマホ（360×740 など）でも電話窓口を初期表示に入れる（2026-12-05）。
+   文字サイズ「大」と同じ詰め方を使い、写真を低くする。 */
+@media (max-width: 720px) and (max-height: 800px) {
+  .pl .pl-fv { margin-top: 8px; }
+  .pl .pl-fv-shot { height: 80px; }
+  .pl .pl-fv-card { padding: 12px 12px 16px; }
+  .pl .pl-fv-title { margin-top: 6px; font-size: calc(21px * var(--pl-fs)); }
+  .pl .pl-fv-lead { margin-top: 6px; line-height: 1.6; }
+  .pl .pl-fv-main { margin-top: 10px; min-height: 48px; padding-block: 6px; }
+  .pl .pl-fv-desks { margin-top: 10px; padding-top: 8px; }
+  .pl .pl-fv-desks .pl-hero-desk { padding: 4px 6px; }
+  .pl .pl-fv-desks .pl-hero-desk-name { letter-spacing: -0.03em; }
+}
