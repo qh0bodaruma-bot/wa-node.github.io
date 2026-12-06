@@ -2059,7 +2059,7 @@
 .pl-hs-st[data-st="ask"] { border: 2px dashed var(--ink); color: var(--ink); background: var(--surface); }
 .pl-hs-st[data-st="no"] { border: 1px solid var(--line); color: var(--muted); background: rgba(8, 60, 74, 0.06); font-weight: 400; }
 .pl-hs-med .pl-hs-med-note { font-size: calc(14px * var(--pl-fs)); color: var(--muted); }
-.pl-hs-med .pl-hs-med-note.is-empty { color: rgba(76, 106, 115, 0.5); }
+.pl-hs-med .pl-hs-med-note.is-empty { color: var(--muted); }  /* 2026-12-06 薄すぎて読めなかった（2.5:1）ため、補足文と同じ色（白地で約5.9:1）にする */
 
 /* ── トップ：サービスを「住まい」「在宅サービス」に分け、項目名と説明の強弱をそろえる ───────────── */
 .pl-hs-group { margin-top: 36px; }
@@ -2594,7 +2594,7 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl-med-list > div { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(8, 60, 74, 0.1); }
 .pl-med-list dt { font-size: calc(16px * var(--pl-fs)); font-weight: 700; color: var(--ink); }
 .pl-med-list dd { margin: 0; font-size: calc(14px * var(--pl-fs)); line-height: 1.7; color: var(--muted); }
-.pl-med-list dd.is-empty { color: rgba(76, 106, 115, 0.6); }
+.pl-med-list dd.is-empty { color: var(--muted); }  /* 2026-12-06 同上 */
 .pl-med-group:not([data-st="ok"]) .pl-med-list { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 720px) { .pl-med-list { grid-template-columns: minmax(0, 1fr); } }
 
