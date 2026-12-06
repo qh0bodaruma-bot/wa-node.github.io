@@ -121,10 +121,10 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
         ))}
       </ul>
       <p class="pl-note" style="margin-top:14px">
-        <a href={routes.magazine}>プルメリアだよりのバックナンバーを見る</a>
+        <a class="pl-more" href={routes.magazine}>プルメリアだよりのバックナンバーを見る</a>
       </p>
       <p class="pl-note">
-        <a href={newsListUrl} data-astro-reload>お知らせ一覧を見る（現在の公式サイト）</a>
+        <a class="pl-more" href={newsListUrl} data-astro-reload>お知らせ一覧を見る（現在の公式サイト）</a>
       </p>
       <p class="pl-note">掲載元：公式サイトのお知らせ一覧（2026年9月9日確認）。本文はPDFで公開されています。</p>
       {PLUMERIA_TRIAL_ENABLED && (
@@ -171,7 +171,7 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
         <a class="pl-btn pl-btn-outline" href={routes.company}>会社概要を見る</a>
         <a class="pl-btn pl-btn-outline" href={routes.magazine}>プルメリアだより</a>
       </div>
-      <a class="pl-more" style="display:inline-block;margin-top:14px" href={corp.currentSiteUrl} data-astro-reload>現在の公式サイトを見る</a>
+      <a class="pl-more" style="margin-top:14px" href={corp.currentSiteUrl} data-astro-reload>現在の公式サイトを見る</a>
     </div>
   </section>
 </PlumeriaLayout>

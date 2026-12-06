@@ -3066,3 +3066,33 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   40% { transform: translateY(-4px); box-shadow: 0 7px 0 #0b4f61, 0 12px 20px rgba(8, 60, 74, 0.18); }
   70% { transform: translateY(1px); box-shadow: 0 2px 0 #0b4f61; }
 }
+/* 押せる物の主張の追加（2026-12-06 ボス指示）：
+   ①狭い画面では「くわしく見る」等を横幅いっぱいにし、文字と「›」を両端に置いて「見る」だけ次の行に落ちるのを防ぐ
+   ②お知らせ欄の文字リンクも2段目のボタンにする ③採用の帯を3段目のカードにし、「採用情報を見る」を2段目のボタンの見た目にする */
+@media (max-width: 480px) {
+  .pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
+  .pl:has(.pl-fv) #first .pl-more {
+    display: flex; width: 100%; justify-content: space-between; padding-inline: 14px; text-align: left;
+  }
+}
+.pl:has(.pl-fv) #news .pl-note .pl-more { margin-top: 0; font-size: calc(14px * var(--pl-fs)); }
+.pl:has(.pl-fv) #news .pl-note:has(.pl-more) { margin-bottom: 10px; }
+.pl:has(.pl-fv) .pl-recruit-strip {
+  background: #fff; border: 1px solid rgba(8, 60, 74, 0.16); border-top: 4px solid var(--accent); border-radius: 16px;
+  box-shadow: 0 2px 0 rgba(8, 60, 74, 0.08), 0 8px 18px rgba(8, 60, 74, 0.06);
+}
+.pl:has(.pl-fv) .pl-recruit-strip > span:last-child {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
+  background: #fff; color: var(--green-deep); border: 2px solid var(--green); border-radius: 12px;
+  box-shadow: 0 3px 0 var(--green); transition: transform 0.08s, box-shadow 0.08s;
+}
+.pl:has(.pl-fv) .pl-recruit-strip > span:last-child::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl:has(.pl-fv) .pl-recruit-strip:active > span:last-child { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
+.pl:has(.pl-fv) .pl-hero-desk:hover { outline: none; }
+.pl:has(.pl-fv) .pl-recruit-strip:hover { background: #fff; }
+/* 狭い画面では字間と文字を少し詰め、「〜をくわしく見る」を1行に収める */
+@media (max-width: 480px) {
+  .pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
+  .pl:has(.pl-fv) #first .pl-more,
+  .pl:has(.pl-fv) #news .pl-note .pl-more { font-size: calc(13px * var(--pl-fs)); letter-spacing: 0.02em; padding-inline: 12px; }
+}
