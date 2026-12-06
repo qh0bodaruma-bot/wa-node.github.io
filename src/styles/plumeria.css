@@ -3024,3 +3024,45 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 文字サイズ「大」のスマホ幅は見出しが右端まで届き花と重なるため、花を出さない */
 @media (max-width: 720px) { :root[data-pl-text='large'] .pl .pl-fv-card > .pl-fv-flower { display: none; } }
 /* 線画の花に、付け根から内側へ淡い黄色を入れ、線を少し明るいティールにした（SVG側）。色が見えるよう不透明度を0.7に上げた（2026-12-06 ボス指示のB案） */
+/* ── 押せる物の主張（2026-12-06 ボス指示。まずトップだけで試す） ──
+   部品がそろいすぎて押せる所が見分けにくかったため、押せる物を角丸＋下の厚みの立体にし、強さを3段階に分ける。
+   1：電話・相談＝ターコイズ塗り／2：くわしく見る等＝白地＋ターコイズ枠／3：カード＝細い枠と浮き上がりだけ。
+   影は厚みで見せ、ぼかしの影はうっすらにとどめる。トップ以外へ広げるかは、この結果を見て決める。 */
+.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn) {
+  background: var(--green); color: #fff; border: 0; border-radius: 12px;
+  box-shadow: 0 3px 0 #0b4f61, 0 6px 14px rgba(8, 60, 74, 0.12);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.pl:has(.pl-fv) .pl-hero-desk * { color: #fff; }
+.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):hover { background: var(--green-deep); color: #fff; }
+.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):active {
+  transform: translateY(2px); box-shadow: 0 1px 0 #0b4f61;
+}
+.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
+.pl:has(.pl-fv) #first .pl-more,
+.pl:has(.pl-fv) .pl-hs-spec-sm .pl-more {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  margin-inline-start: 0; padding: 8px 18px;
+  background: #fff; background-image: none; color: var(--green-deep);
+  border: 2px solid var(--green); border-radius: 12px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 3px 0 var(--green);
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.2s;
+}
+.pl:has(.pl-fv) .pl-more::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline):hover { background-color: color-mix(in srgb, var(--mint) 60%, #fff); background-image: none; }
+.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
+.pl:has(.pl-fv) :is(.pl-hs-line, #access .pl-grid-2 > *, .pt-public-vac > li) {
+  background: #fff; border: 1px solid rgba(8, 60, 74, 0.16); border-radius: 16px;
+  box-shadow: 0 2px 0 rgba(8, 60, 74, 0.08), 0 8px 18px rgba(8, 60, 74, 0.06);
+  padding: 20px;
+}
+/* 最初の合図：「相談先を探す」をページを開いて0.8秒後に1回だけ軽く浮かせる。
+   同じタブで2回目以降に開いたときは出さない（スクリプトで .is-nudge を付けたときだけ動く）。動きを減らす設定では出さない */
+@media (prefers-reduced-motion: no-preference) {
+  .pl .pl-fv-main.is-nudge { animation: pl-nudge 0.7s cubic-bezier(0.3, 0.7, 0.3, 1) 0.8s 1; }
+}
+@keyframes pl-nudge {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-4px); box-shadow: 0 7px 0 #0b4f61, 0 12px 20px rgba(8, 60, 74, 0.18); }
+  70% { transform: translateY(1px); box-shadow: 0 2px 0 #0b4f61; }
+}

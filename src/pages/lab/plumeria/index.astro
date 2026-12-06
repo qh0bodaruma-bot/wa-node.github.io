@@ -194,6 +194,16 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
     plFvDesksObserver.observe(desks);
   }
   document.addEventListener('astro:page-load', initPlumeriaFvDesks);
+
+  /* 「相談先を探す」の最初の合図：同じタブで初めてトップを開いたときだけ、1回軽く浮かせる（2026-12-06 ボス指示のY案） */
+  function initPlumeriaFvNudge() {
+    const main = document.querySelector('.pl-fv-main');
+    if (!main) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem('pl-fv-nudged') === '1'; sessionStorage.setItem('pl-fv-nudged', '1'); } catch { /* 保存できない環境では毎回出す */ }
+    if (!seen) main.classList.add('is-nudge');
+  }
+  document.addEventListener('astro:page-load', initPlumeriaFvNudge);
   document.addEventListener('astro:before-swap', () => {
     plFvDesksObserver?.disconnect();
     document.querySelector('.pl')?.classList.remove('is-fv-desks');
