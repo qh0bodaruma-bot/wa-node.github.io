@@ -2998,3 +2998,28 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 }
 /* 区切りの帯の白い花：広い画面ほど大きくなり、1920px幅で目立っていたため、大きさの上限を480pxから360pxに下げる（2026-12-06 ボス指示） */
 .pl .pl-sec-beige:not(.pl-sec-palm):not(.pl-sec-beige ~ .pl-sec-beige)::before { width: clamp(240px, 26vw, 360px); }
+/* 最初の画面のカード：右上の白い花の写真の飾りを、線画の花（plumeria-flower-line.svg）に置き換え、
+   花びら5枚が少しずつずれて開く動きを3回だけ付ける。見出しに重ならないよう小さめ・線は薄め。
+   動きを減らす設定では止まった絵だけを出す（2026-12-06 ボス指示のD案） */
+.pl .pl-fv-card::before { content: none; }
+.pl .pl-fv-card > .pl-fv-flower {
+  position: absolute; right: -22px; top: -26px; width: 132px; height: 132px;
+  opacity: 0.55; pointer-events: none;
+}
+.pl .pl-fv-flower #petal-1 { transform-origin: 100px 98px; }
+.pl .pl-fv-flower #petal-2 { transform-origin: 101.9px 99.4px; }
+.pl .pl-fv-flower #petal-3 { transform-origin: 101.1px 101.6px; }
+.pl .pl-fv-flower #petal-4 { transform-origin: 98.8px 101.7px; }
+.pl .pl-fv-flower #petal-5 { transform-origin: 98.2px 99.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pl .pl-fv-flower [id^='petal-'] { animation: pl-petal-open 2.4s ease-in-out 3; }
+  .pl .pl-fv-flower #petal-2 { animation-delay: 0.08s; }
+  .pl .pl-fv-flower #petal-3 { animation-delay: 0.16s; }
+  .pl .pl-fv-flower #petal-4 { animation-delay: 0.24s; }
+  .pl .pl-fv-flower #petal-5 { animation-delay: 0.32s; }
+}
+@keyframes pl-petal-open { 0%, 100% { transform: rotate(-7deg) scale(0.9); } 50% { transform: none; } }
+@media (max-width: 720px) { .pl .pl-fv-card > .pl-fv-flower { width: 96px; height: 96px; right: -18px; top: -20px; } }
+@media print { .pl .pl-fv-flower { display: none; } }
+/* 文字サイズ「大」のスマホ幅は見出しが右端まで届き花と重なるため、花を出さない */
+@media (max-width: 720px) { :root[data-pl-text='large'] .pl .pl-fv-card > .pl-fv-flower { display: none; } }

@@ -1,6 +1,7 @@
 ---
 import PlumeriaLayout from '../../../layouts/PlumeriaLayout.astro';
 import PlumeriaTrialPublic from '../../../components/plumeria/PlumeriaTrialPublic.astro';
+import flowerSvgRaw from '../../../../public/images/plumeria/plumeria-flower-line.svg?raw';
 import { PLUMERIA_TRIAL_ENABLED } from '../../../data/plumeriaTrial';
 import { routes, corp, shortStayTel, news, newsListUrl, brandOrigin, plImg, careManagementFlow, housingUnits } from '../../../data/plumeria';
 
@@ -25,6 +26,11 @@ const accessSpots = [
 ];
 
 // 最初の画面の写真。切替式（スライダー）をやめ、既存の1枚目だけを使う。
+// 最初の画面のカードの隅に置く線画の花。花びらを1枚ずつ動かすため、画像ではなくSVGをそのまま埋め込む。
+// 飾りなので読み上げ対象から外す（2026-12-06 ボス指示のD案）。
+const fvFlower = flowerSvgRaw
+  .replace(/<title[\s\S]*?<\/title>\s*/, '')
+  .replace('role="img" aria-labelledby="flower-title"', 'class="pl-fv-flower" aria-hidden="true" focusable="false"');
 const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフが穏やかに話す様子（イメージ）' };
 ---
 <PlumeriaLayout
@@ -42,6 +48,7 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
         <figcaption class="pl-fv-note">写真はイメージです</figcaption>
       </figure>
       <div class="pl-fv-card">
+        <Fragment set:html={fvFlower} />
         <p class="pl-eyebrow">プルメリアの介護サービス</p>
         <h1 class="pl-fv-title">可児市で探す、介護の<br />住まいと在宅サービス</h1>
         <p class="pl-fv-lead">見守りのある住まいから、ご自宅での介護・看護まで。</p>
