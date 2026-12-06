@@ -2385,10 +2385,12 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
    ══════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: no-preference) {
 
-  /* ① 手順が順に点灯する：スクロールで画面に入るとき、手順（番号と矢印）が淡い状態から濃くなる。
-        対応していないブラウザでは animation-timeline が効かず、最初から濃い状態で見える */
+  /* ① 手順が順に点灯する：スクロールで画面に入るとき、手順の上の線が淡い色から濃くなる。
+        対応していないブラウザでは animation-timeline が効かず、最初から濃い状態で見える。
+        2026-12-06：以前は手順全体の不透明度を 0.38 から上げていたが、画面の下端で止めると文字が薄いまま
+        （1.7〜2.5:1）読みにくかったため、文字は常に濃いまま、上の線の色だけを変える（ボス指示）。 */
   @supports (animation-timeline: view()) {
-    @keyframes pl-hs-lit { from { opacity: 0.38; } to { opacity: 1; } }
+    @keyframes pl-hs-lit { from { border-top-color: color-mix(in srgb, var(--green) 22%, transparent); } to { border-top-color: var(--green); } }
     .pl-hs-stage {
       animation: pl-hs-lit linear both;
       animation-timeline: view();
