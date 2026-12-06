@@ -2988,7 +2988,8 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-fv-desks .pl-hero-desk { background: #fff; }
 .pl .pl-eyebrow { color: var(--green); }
 .pl .pl-recruit-strip { background: #fff; }
-.pl .pl-sec-beige { position: relative; overflow: hidden; }
+/* 2026-11-25 の方針（区切りの色の帯を減らす：background-color: transparent）より、2026-12-06 のC案の採用を優先して、区切りの帯を淡いターコイズにする */
+.pl .pl-sec-beige { position: relative; overflow: hidden; background-color: var(--beige); }
 .pl .pl-sec-beige:not(.pl-sec-palm)::before {
   content: ''; position: absolute; z-index: 0; pointer-events: none;
   top: -90px; right: -110px; width: clamp(260px, 34vw, 480px); aspect-ratio: 900 / 684;
