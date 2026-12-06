@@ -3024,23 +3024,23 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 文字サイズ「大」のスマホ幅は見出しが右端まで届き花と重なるため、花を出さない */
 @media (max-width: 720px) { :root[data-pl-text='large'] .pl .pl-fv-card > .pl-fv-flower { display: none; } }
 /* 線画の花に、付け根から内側へ淡い黄色を入れ、線を少し明るいティールにした（SVG側）。色が見えるよう不透明度を0.7に上げた（2026-12-06 ボス指示のB案） */
-/* ── 押せる物の主張（2026-12-06 ボス指示。まずトップだけで試す） ──
+/* ── 押せる物の主張（2026-12-06 ボス指示。2026-12-06 に全ページへ広げた） ──
    部品がそろいすぎて押せる所が見分けにくかったため、押せる物を角丸＋下の厚みの立体にし、強さを3段階に分ける。
    1：電話・相談＝ターコイズ塗り／2：くわしく見る等＝白地＋ターコイズ枠／3：カード＝細い枠と浮き上がりだけ。
-   影は厚みで見せ、ぼかしの影はうっすらにとどめる。トップ以外へ広げるかは、この結果を見て決める。 */
-.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn) {
+   影は厚みで見せ、ぼかしの影はうっすらにとどめる。 */
+.pl :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn) {
   background: var(--green); color: #fff; border: 0; border-radius: 12px;
   box-shadow: 0 3px 0 #0b4f61, 0 6px 14px rgba(8, 60, 74, 0.12);
   transition: transform 0.08s, box-shadow 0.08s;
 }
-.pl:has(.pl-fv) .pl-hero-desk * { color: #fff; }
-.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):hover { background: var(--green-deep); color: #fff; }
-.pl:has(.pl-fv) :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):active {
+.pl .pl-hero-desk * { color: #fff; }
+.pl :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):hover { background: var(--green-deep); color: #fff; }
+.pl :is(.pl-btn-main, .pl-hero-desk, .pl-foot-desk-action.pl-btn):active {
   transform: translateY(2px); box-shadow: 0 1px 0 #0b4f61;
 }
-.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
-.pl:has(.pl-fv) #first .pl-more,
-.pl:has(.pl-fv) .pl-hs-spec-sm .pl-more {
+.pl :is(.pl-more, .pl-btn-outline),
+.pl #first .pl-more,
+.pl .pl-hs-spec-sm .pl-more {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   margin-inline-start: 0; padding: 8px 18px;
   background: #fff; background-image: none; color: var(--green-deep);
@@ -3048,10 +3048,10 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   box-shadow: 0 3px 0 var(--green);
   transition: transform 0.08s, box-shadow 0.08s, background-color 0.2s;
 }
-.pl:has(.pl-fv) .pl-more::after { content: '›'; font-size: 1.2em; line-height: 1; }
-.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline):hover { background-color: color-mix(in srgb, var(--mint) 60%, #fff); background-image: none; }
-.pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
-.pl:has(.pl-fv) :is(.pl-hs-line, #access .pl-grid-2 > *, .pt-public-vac > li) {
+.pl .pl-more::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl :is(.pl-more, .pl-btn-outline):hover { background-color: color-mix(in srgb, var(--mint) 60%, #fff); background-image: none; }
+.pl :is(.pl-more, .pl-btn-outline):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
+.pl :is(.pl-hs-line, #access .pl-grid-2 > *, .pt-public-vac > li) {
   background: #fff; border: 1px solid rgba(8, 60, 74, 0.16); border-radius: 16px;
   box-shadow: 0 2px 0 rgba(8, 60, 74, 0.08), 0 8px 18px rgba(8, 60, 74, 0.06);
   padding: 20px;
@@ -3070,31 +3070,31 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
    ①狭い画面では「くわしく見る」等を横幅いっぱいにし、文字と「›」を両端に置いて「見る」だけ次の行に落ちるのを防ぐ
    ②お知らせ欄の文字リンクも2段目のボタンにする ③採用の帯を3段目のカードにし、「採用情報を見る」を2段目のボタンの見た目にする */
 @media (max-width: 480px) {
-  .pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
-  .pl:has(.pl-fv) #first .pl-more {
+  .pl :is(.pl-more, .pl-btn-outline),
+  .pl #first .pl-more {
     display: flex; width: 100%; justify-content: space-between; padding-inline: 14px; text-align: left;
   }
 }
-.pl:has(.pl-fv) #news .pl-note .pl-more { margin-top: 0; font-size: calc(14px * var(--pl-fs)); }
-.pl:has(.pl-fv) #news .pl-note:has(.pl-more) { margin-bottom: 10px; }
-.pl:has(.pl-fv) .pl-recruit-strip {
+.pl #news .pl-note .pl-more { margin-top: 0; font-size: calc(14px * var(--pl-fs)); }
+.pl #news .pl-note:has(.pl-more) { margin-bottom: 10px; }
+.pl .pl-recruit-strip {
   background: #fff; border: 1px solid rgba(8, 60, 74, 0.16); border-top: 4px solid var(--accent); border-radius: 16px;
   box-shadow: 0 2px 0 rgba(8, 60, 74, 0.08), 0 8px 18px rgba(8, 60, 74, 0.06);
 }
-.pl:has(.pl-fv) .pl-recruit-strip > span:last-child {
+.pl .pl-recruit-strip > span:last-child {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
   background: #fff; color: var(--green-deep); border: 2px solid var(--green); border-radius: 12px;
   box-shadow: 0 3px 0 var(--green); transition: transform 0.08s, box-shadow 0.08s;
 }
-.pl:has(.pl-fv) .pl-recruit-strip > span:last-child::after { content: '›'; font-size: 1.2em; line-height: 1; }
-.pl:has(.pl-fv) .pl-recruit-strip:active > span:last-child { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
-.pl:has(.pl-fv) .pl-hero-desk:hover { outline: none; }
-.pl:has(.pl-fv) .pl-recruit-strip:hover { background: #fff; }
+.pl .pl-recruit-strip > span:last-child::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl .pl-recruit-strip:active > span:last-child { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
+.pl .pl-hero-desk:hover { outline: none; }
+.pl .pl-recruit-strip:hover { background: #fff; }
 /* 狭い画面では字間と文字を少し詰め、「〜をくわしく見る」を1行に収める */
 @media (max-width: 480px) {
-  .pl:has(.pl-fv) :is(.pl-more, .pl-btn-outline),
-  .pl:has(.pl-fv) #first .pl-more,
-  .pl:has(.pl-fv) #news .pl-note .pl-more { font-size: calc(13px * var(--pl-fs)); letter-spacing: 0.02em; padding-inline: 12px; }
+  .pl :is(.pl-more, .pl-btn-outline),
+  .pl #first .pl-more,
+  .pl #news .pl-note .pl-more { font-size: calc(13px * var(--pl-fs)); letter-spacing: 0.02em; padding-inline: 12px; }
 }
 /* タブレット幅の確認で挙げた4点（2026-12-06 ボス指示） */
 /* ①最初の画面の電話2件：片方の窓口名が折り返しても、2つの枠の高さと番号の位置をそろえる */
@@ -3114,12 +3114,37 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   .pl.is-fv-desks .pl-float-cta { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(18px); }
 }
 /* ②住まいⅠ・Ⅱのカード：説明の行数が違っても「くわしく見る」をカードの下端にそろえる */
-.pl:has(.pl-fv) #first .pl-hs-line { display: flex; flex-direction: column; }
-.pl:has(.pl-fv) #first .pl-hs-line .pl-more { margin-top: auto; align-self: flex-start; }
-.pl:has(.pl-fv) #first .pl-hs-line .pl-hs-line-body { margin-bottom: 16px; }
+.pl #first .pl-hs-line { display: flex; flex-direction: column; }
+.pl #first .pl-hs-line .pl-more { margin-top: auto; align-self: flex-start; }
+.pl #first .pl-hs-line .pl-hs-line-body { margin-bottom: 16px; }
 /* ③「プルメリアについて」の3つのボタンを同じ形・「›」付きで横に並べる */
-.pl:has(.pl-fv) .pl-btn-outline::after { content: '›'; font-size: 1.2em; line-height: 1; }
-.pl:has(.pl-fv) .pl-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 480px) { .pl:has(.pl-fv) .pl-btn-row { flex-direction: column; } }
-.pl:has(.pl-fv) .pl-btn-row .pl-btn-outline { display: inline-flex; flex-direction: row; flex-wrap: nowrap; width: auto; min-width: 0; justify-content: center; white-space: nowrap; }
-@media (max-width: 480px) { .pl:has(.pl-fv) .pl-btn-row .pl-btn-outline { justify-content: space-between; } }
+.pl .pl-btn-outline::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl .pl-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 480px) { .pl .pl-btn-row { flex-direction: column; } }
+.pl .pl-btn-row .pl-btn-outline { display: inline-flex; flex-direction: row; flex-wrap: nowrap; width: auto; min-width: 0; justify-content: center; white-space: nowrap; }
+@media (max-width: 480px) { .pl .pl-btn-row .pl-btn-outline { justify-content: space-between; } }
+/* 全ページへ広げる際の追加：お問い合わせ・採用の電話窓口（.pl-desk）も1段目（電話）の立体にする */
+.pl .pl-desk {
+  background: var(--green); color: #fff; border: 0; border-radius: 12px;
+  box-shadow: 0 3px 0 #0b4f61, 0 6px 14px rgba(8, 60, 74, 0.12);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.pl .pl-desk * { color: #fff; }
+.pl .pl-desk:hover { background: var(--green-deep); color: #fff; outline: none; }
+.pl .pl-desk:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b4f61; }
+/* サービス一覧のカード（カード全体がリンク）：3段目のカードにし、中の「くわしく見る」を2段目のボタンの見た目にする */
+.pl .pl-service-intro-card {
+  background: #fff; border: 1px solid rgba(8, 60, 74, 0.16); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 2px 0 rgba(8, 60, 74, 0.08), 0 8px 18px rgba(8, 60, 74, 0.06);
+}
+.pl .pl-service-intro-card:hover { outline: none; }
+.pl .pl-service-intro-more {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 8px 18px;
+  background: #fff; color: var(--green-deep); border: 2px solid var(--green); border-radius: 12px;
+  box-shadow: 0 3px 0 var(--green); transition: transform 0.08s, box-shadow 0.08s;
+}
+.pl .pl-service-intro-more::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl .pl-service-intro-card:hover .pl-service-intro-more { text-decoration: none; background: color-mix(in srgb, var(--mint) 60%, #fff); }
+.pl .pl-service-intro-card:active .pl-service-intro-more { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
+.pl .pl-desk-grid .pl-desk > span { color: #fff; opacity: 0.92; }
+.pl .pl-desk.pl-desk.pl-desk { border-radius: 12px; }
