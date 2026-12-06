@@ -2991,3 +2991,8 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-eyebrow { color: var(--green); }
 .pl .pl-recruit-strip { background: #fff; }
 @media print { .pl .pl-fv-card::before { display: none; } }
+/* タブレット幅（721〜1000px）は写真の下にカードが続き、白地のカードがページの白い背景にまぎれて境目が見えなかったため、
+   細い枠線を付ける（上辺のターコイズの線はそのまま。2026-12-06 ボス指示） */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .pl .pl-fv-card { border: 1px solid var(--line); border-top: 4px solid var(--green); }
+}
