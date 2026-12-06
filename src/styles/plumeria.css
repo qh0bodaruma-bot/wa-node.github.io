@@ -3004,7 +3004,7 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-fv-card::before { content: none; }
 .pl .pl-fv-card > .pl-fv-flower {
   position: absolute; right: -22px; top: -26px; width: 132px; height: 132px;
-  opacity: 0.55; pointer-events: none;
+  opacity: 0.7; pointer-events: none;
 }
 .pl .pl-fv-flower #petal-1 { transform-origin: 100px 98px; }
 .pl .pl-fv-flower #petal-2 { transform-origin: 101.9px 99.4px; }
@@ -3023,3 +3023,4 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 @media print { .pl .pl-fv-flower { display: none; } }
 /* 文字サイズ「大」のスマホ幅は見出しが右端まで届き花と重なるため、花を出さない */
 @media (max-width: 720px) { :root[data-pl-text='large'] .pl .pl-fv-card > .pl-fv-flower { display: none; } }
+/* 線画の花に、付け根から内側へ淡い黄色を入れ、線を少し明るいティールにした（SVG側）。色が見えるよう不透明度を0.7に上げた（2026-12-06 ボス指示のB案） */
