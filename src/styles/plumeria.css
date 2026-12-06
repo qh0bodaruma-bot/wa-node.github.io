@@ -110,7 +110,7 @@
     -webkit-backdrop-filter: blur(6px) brightness(0.4) saturate(1.25);
     color: var(--bg);
     box-shadow: var(--shadow-md);
-    transition: padding 0.3s ease, gap 0.3s ease;
+    /* 2026-12-06：帯が縮む動き（is-condensed）はトップの入口タイル撤去で使われなくなったため、余白の遷移を削除 */
   }
   /* `backdrop-filter` 未対応の環境では透けた分だけ地色が明るくなり文字が読めなくなる。
      その環境だけ従来どおり不透明に近い地色へ戻す。 */
@@ -253,9 +253,9 @@
     inset: 0;
     height: 100%;
   }
+  /* 2026-12-06：写真の切り替え（スライダー）はトップの写真を1枚にして使われなくなったため、切り替えの遷移を削除 */
   .pl-slider .pl-hero-photo {
     opacity: 0;
-    transition: opacity 0.7s ease;
   }
   .pl-slider .pl-hero-photo.is-on { opacity: 1; }
 
