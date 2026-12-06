@@ -2996,3 +2996,5 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 @media (min-width: 721px) and (max-width: 1000px) {
   .pl .pl-fv-card { border: 1px solid var(--line); border-top: 4px solid var(--green); }
 }
+/* 区切りの帯の白い花：広い画面ほど大きくなり、1920px幅で目立っていたため、大きさの上限を480pxから360pxに下げる（2026-12-06 ボス指示） */
+.pl .pl-sec-beige:not(.pl-sec-palm):not(.pl-sec-beige ~ .pl-sec-beige)::before { width: clamp(240px, 26vw, 360px); }
