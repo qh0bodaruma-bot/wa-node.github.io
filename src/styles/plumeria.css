@@ -3102,7 +3102,7 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-fv-desks .pl-hero-desk { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 /* ②空室のカード：日時を札の下に1行で置き、「11/14」と「17:45 時点」が別の行に割れないようにする */
 .pl .pt-public-vac li > small:last-child { display: block; margin: 6px 0 0 !important; white-space: nowrap; }
-/* ③追従ボタン：タブレット幅以上のトップでは、下へ読み進めている間はしまい、上へ戻ると出す（カードの右下にかぶったままにしない） */
+/* ③追従ボタン：タブレット幅以上の全ページ（2026-12-06 に広げた）では、下へ読み進めている間はしまい、上へ戻ると出す（カードの右下にかぶったままにしない） */
 @media (min-width: 721px) {
   .pl.is-cta-tucked .pl-float-cta { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(18px); }
 }

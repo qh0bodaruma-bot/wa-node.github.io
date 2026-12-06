@@ -204,25 +204,6 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
     if (!seen) main.classList.add('is-nudge');
   }
   document.addEventListener('astro:page-load', initPlumeriaFvNudge);
-
-  /* 追従ボタン：タブレット幅以上では、下へ読み進めている間は .is-cta-tucked でしまい、上へ戻ると出す（CSSで幅を限定） */
-  let plCtaTuckCleanup: (() => void) | null = null;
-  function initPlumeriaCtaTuck() {
-    plCtaTuckCleanup?.();
-    const root = document.querySelector('.pl');
-    if (!root || !document.querySelector('.pl-fv')) return;
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y > last + 6) root.classList.add('is-cta-tucked');
-      else if (y < last - 6 || y < 200) root.classList.remove('is-cta-tucked');
-      if (Math.abs(y - last) > 6) last = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    plCtaTuckCleanup = () => { window.removeEventListener('scroll', onScroll); root.classList.remove('is-cta-tucked'); plCtaTuckCleanup = null; };
-  }
-  document.addEventListener('astro:page-load', initPlumeriaCtaTuck);
-  document.addEventListener('astro:before-swap', () => plCtaTuckCleanup?.());
   document.addEventListener('astro:before-swap', () => {
     plFvDesksObserver?.disconnect();
     document.querySelector('.pl')?.classList.remove('is-fv-desks');

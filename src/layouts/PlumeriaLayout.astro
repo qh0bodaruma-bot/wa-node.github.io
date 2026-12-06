@@ -480,4 +480,23 @@ const footSupportLinks = [
   run();
   document.addEventListener('DOMContentLoaded', run);
   document.addEventListener('astro:page-load', run);
+
+  /* 追従ボタン（全ページ。2026-12-06 にトップから広げた）：タブレット幅以上では、下へ読み進めている間は .is-cta-tucked でしまい、上へ戻ると出す（CSSで幅を限定） */
+  let plCtaTuckCleanup: (() => void) | null = null;
+  function initPlumeriaCtaTuck() {
+    plCtaTuckCleanup?.();
+    const root = document.querySelector('.pl');
+    if (!root) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > last + 6) root.classList.add('is-cta-tucked');
+      else if (y < last - 6 || y < 200) root.classList.remove('is-cta-tucked');
+      if (Math.abs(y - last) > 6) last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    plCtaTuckCleanup = () => { window.removeEventListener('scroll', onScroll); root.classList.remove('is-cta-tucked'); plCtaTuckCleanup = null; };
+  }
+  document.addEventListener('astro:page-load', initPlumeriaCtaTuck);
+  document.addEventListener('astro:before-swap', () => plCtaTuckCleanup?.());
 </script>
