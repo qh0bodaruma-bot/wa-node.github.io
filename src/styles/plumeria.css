@@ -1875,7 +1875,8 @@
   70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, #1c6b43 0%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pl .pl-vacancy-available::before { animation: pl-vacancy-pulse 2.8s ease-out infinite; }
+  /* 2026-12-06：ずっと繰り返すと気が散るため、3回で止める（ボス指示）。止まった後は点だけが残る */
+  .pl .pl-vacancy-available::before { animation: pl-vacancy-pulse 2.8s ease-out 3 both; }
 }
 
 /* ── ショートステイ（Ⅲ）：ヤシの葉の影 ──
