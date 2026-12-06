@@ -87,12 +87,12 @@ const visitSteps = [
         {unit.roomTypes.map((room) => (
           <div class="pl-hs-line">
             <h3 class="pl-hs-line-name">{room.heading}</h3>
-            <dl class="pl-hs-facts" style="margin:8px 0 0 17px">
+            <dl class="pl-hs-facts" style="margin:8px 0 0">
               <div><dt>居室タイプ</dt><dd>{room.roomLabel}</dd></div>
               <div><dt>間取り</dt><dd>{room.layout}</dd></div>
             </dl>
             {!sharedEquipment && (
-              <ul class="pl-hs-line-body pl-check-list" style="margin-left:17px">
+              <ul class="pl-hs-line-body pl-check-list">
                 {room.equipment.map((e) => <li>{e}</li>)}
               </ul>
             )}

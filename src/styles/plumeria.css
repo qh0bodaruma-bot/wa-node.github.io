@@ -2950,3 +2950,29 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
   :root[data-pl-text='large'] .pl .pl-head .pl-brand { padding-inline: 8px; gap: 6px; }
   :root[data-pl-text='large'] .pl .pl-head .pl-head-recruit { padding-inline: 10px; }
 }
+
+/* ── カードの左の色の縦帯をやめる（2026-12-06 ボス指示。AIっぽいデザインの検出 V01 の B-2） ──
+   色の縦帯はAIで作った画面に多い見た目のため、色の意味は「上の線」と地の色・札で伝える。
+   ・数字のカード（スマホ幅）：PC幅と同じ上の線に戻す
+   ・受け入れ可否のまとまり：左の帯を上の線にする（可＝実線、要相談＝点線、不可＝実線。色は従来どおり）
+   ・できることのまとまり：左の帯を上の線にする
+   ・小見出しの左の黄色い帯：帯をやめ、文字の下半分に淡いマーカーを引く */
+@media (max-width: 600px) {
+  .pl .pl-stats > li { border-left: 1px solid var(--line); border-top: 4px solid var(--accent); }
+}
+.pl .pl-med-group { border-left: 1px solid var(--line); border-top: 6px solid var(--ink); }
+.pl .pl-med-group[data-st="ok"] { border-left: 1px solid var(--line); border-top: 6px solid var(--green); }
+.pl .pl-med-group[data-st="ask"] { border-left: 1px solid var(--line); border-top: 6px dashed #d9971a; }
+.pl .pl-med-group[data-st="no"] { border-left: 1px solid var(--line); border-top: 6px solid #c2406f; }
+.pl .pl-taskgroup { border-left: 1px solid var(--line); border-top: 6px solid var(--green); }
+.pl .pl-hs-line-name {
+  --pl-mark: color-mix(in srgb, var(--accent) 45%, transparent);
+  width: fit-content; padding-left: 0; border-left: 0;
+  background: linear-gradient(transparent 62%, var(--pl-mark) 62%, var(--pl-mark) 92%, transparent 92%);
+}
+.pl .pl-hs-unit[data-tone="a"] .pl-hs-line-name { --pl-mark: color-mix(in srgb, var(--hs-a) 22%, transparent); }
+.pl .pl-hs-unit[data-tone="b"] .pl-hs-line-name { --pl-mark: color-mix(in srgb, var(--hs-b) 45%, transparent); }
+.pl .pl-hs-lines-value .pl-hs-line-name { background: none; }
+/* 縦帯の分だけ下げていた本文の字下げも外す（帯がなくなったため、見出しと左をそろえる） */
+.pl .pl-hs-line-body { padding-left: 0; }
+.pl .pl-hs-cost-body { margin-left: 0; }

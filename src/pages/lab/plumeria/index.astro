@@ -92,7 +92,7 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
           <div class="pl-hs-line">
             <h4 class="pl-hs-line-name">{u.name}</h4>
             <p class="pl-hs-line-body">{u.kind}（対象：{u.target}）</p>
-            <a class="pl-more" style="margin-left:17px" href={routes.housingUnit(u.id)} data-pl-gtag="service_select" data-pl-service="housing" data-pl-cta="first_guide">{u.name}をくわしく見る →</a>
+            <a class="pl-more" href={routes.housingUnit(u.id)} data-pl-gtag="service_select" data-pl-service="housing" data-pl-cta="first_guide">{u.name}をくわしく見る →</a>
           </div>
         ))}
       </div>
