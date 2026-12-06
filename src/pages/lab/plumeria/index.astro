@@ -169,9 +169,9 @@ const heroPhoto = { img: plImg('hero-01.webp'), alt: '入居者とスタッフ�
       <p class="pl-note">運営：{corp.groupName}</p>
       <div class="pl-btn-row" style="margin-top:14px">
         <a class="pl-btn pl-btn-outline" href={routes.company}>会社概要を見る</a>
-        <a class="pl-btn pl-btn-outline" href={routes.magazine}>プルメリアだより</a>
+        <a class="pl-btn pl-btn-outline" href={routes.magazine}>プルメリアだよりを見る</a>
+        <a class="pl-btn pl-btn-outline" href={corp.currentSiteUrl} data-astro-reload>現在の公式サイトを見る</a>
       </div>
-      <a class="pl-more" style="margin-top:14px" href={corp.currentSiteUrl} data-astro-reload>現在の公式サイトを見る</a>
     </div>
   </section>
 </PlumeriaLayout>

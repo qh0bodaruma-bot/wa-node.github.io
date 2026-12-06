@@ -3108,3 +3108,18 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 }
 /* ④「空室状況（お試し表示）」の見出しを、上の「お試し表示」の帯から離す */
 .pl .pt-public .pl-h2 { margin-top: 28px; }
+/* PC幅の確認で挙げた3点（2026-12-06 ボス指示） */
+/* ①タブレット幅以上では、最初の画面の電話2件が見えている間は追従ボタンを出さない（同じ電話がすぐそこにあり、開いた直後に本文へかぶるため） */
+@media (min-width: 721px) {
+  .pl.is-fv-desks .pl-float-cta { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(18px); }
+}
+/* ②住まいⅠ・Ⅱのカード：説明の行数が違っても「くわしく見る」をカードの下端にそろえる */
+.pl:has(.pl-fv) #first .pl-hs-line { display: flex; flex-direction: column; }
+.pl:has(.pl-fv) #first .pl-hs-line .pl-more { margin-top: auto; align-self: flex-start; }
+.pl:has(.pl-fv) #first .pl-hs-line .pl-hs-line-body { margin-bottom: 16px; }
+/* ③「プルメリアについて」の3つのボタンを同じ形・「›」付きで横に並べる */
+.pl:has(.pl-fv) .pl-btn-outline::after { content: '›'; font-size: 1.2em; line-height: 1; }
+.pl:has(.pl-fv) .pl-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 480px) { .pl:has(.pl-fv) .pl-btn-row { flex-direction: column; } }
+.pl:has(.pl-fv) .pl-btn-row .pl-btn-outline { display: inline-flex; flex-direction: row; flex-wrap: nowrap; width: auto; min-width: 0; justify-content: center; white-space: nowrap; }
+@media (max-width: 480px) { .pl:has(.pl-fv) .pl-btn-row .pl-btn-outline { justify-content: space-between; } }
