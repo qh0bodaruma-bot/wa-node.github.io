@@ -2976,3 +2976,13 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 縦帯の分だけ下げていた本文の字下げも外す（帯がなくなったため、見出しと左をそろえる） */
 .pl .pl-hs-line-body { padding-left: 0; }
 .pl .pl-hs-cost-body { margin-left: 0; }
+
+/* お知らせ・プルメリアだよりの一覧（.pl-news > li）は、スクロールでの立ち上がりで文字が薄いまま残らないようにする（2026-12-06 ボス指示）。
+   画面の下のほうで止めると不透明度が 0〜0.4 のままになり、PDFのリンクが読めなかった（1.1〜3.2:1）。
+   動きは「下から少し上がる」だけ残し、文字の濃さは最初から変えない。 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes pl-rise-move { from { transform: translateY(16px); } to { transform: none; } }
+    .pl .pl-news > li { animation-name: pl-rise-move; }
+  }
+}
