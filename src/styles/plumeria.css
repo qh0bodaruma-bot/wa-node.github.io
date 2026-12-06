@@ -2978,3 +2978,7 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 縦帯の分だけ下げていた本文の字下げも外す（帯がなくなったため、見出しと左をそろえる） */
 .pl .pl-hs-line-body { padding-left: 0; }
 .pl .pl-hs-cost-body { margin-left: 0; }
+
+/* 住宅の「月々の内訳」：料金の枠（.pl-hs-feecard）の中でグラフにも枠があり、二重の枠に見えていたため、
+   グラフの枠を外し、下の表との区切り線だけ残す（2026-12-06 ボス指示）。 */
+.pl .pl-hs-feecard .pl-feechart { margin: 0; border: 0; border-bottom: 1px solid var(--line); }
