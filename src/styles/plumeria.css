@@ -722,7 +722,8 @@
     z-index: -1;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .pl-day-sun::after { animation: pl-day-sun-glow 2.6s ease-in-out infinite; }
+    /* 2026-12-06：ずっと繰り返すと気が散るため、3回で止める（ボス指示）。止まった後は最初と同じ淡い光の輪が残る */
+    .pl-day-sun::after { animation: pl-day-sun-glow 2.6s ease-in-out 3 both; }
   }
   @keyframes pl-day-sun-glow {
     0%, 100% { transform: scale(1); opacity: 0.6; }
@@ -1085,21 +1086,7 @@
      ── 初期状態を透明にしないのはこのため。消えたまま戻らない事故を防ぐ。
      ══════════════════════════════════════════════════════════ */
 
-  /* ① 木漏れ日：ヒーローの光がゆっくり移ろう */
-  .pl-hero-media { position: relative; }
-  .pl-hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    clip-path: url(#pl-hero-clip);
-    background:
-      radial-gradient(38% 46% at 22% 16%, rgba(255, 255, 255, 0.34), transparent 62%),
-      radial-gradient(26% 34% at 70% 6%, rgba(255, 251, 232, 0.3), transparent 66%),
-      radial-gradient(20% 26% at 46% 30%, rgba(255, 255, 255, 0.2), transparent 70%);
-    mix-blend-mode: soft-light;
-    pointer-events: none;
-    opacity: 0.7;
-  }
+  /* ① 木漏れ日（.pl-hero-media の放射状の光）は、2026-12-06 にトップの写真の作りを変えて使われなくなったため削除した */
 
   /* ② 葉と花のゆらぎ：風がわずかに触れる程度 */
   /* ③ スクロールでの立ち上がり：下から静かに現れる */
@@ -1167,7 +1154,6 @@
   @media (prefers-reduced-motion: reduce) {
     .pl * { transition: none !important; animation: none !important; }
     .pl-btn:hover, .pl-tile:hover { transform: none; }
-    .pl-hero-media::after { opacity: 0.6; }
   }
 
 /* 修正版ラフ追加分：電話番号未確定時のプレースホルダ、確認待ち表示、共通レイアウト部品 */
@@ -2982,3 +2968,6 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 /* 住宅の「月々の内訳」：料金の枠（.pl-hs-feecard）の中でグラフにも枠があり、二重の枠に見えていたため、
    グラフの枠を外し、下の表との区切り線だけ残す（2026-12-06 ボス指示）。 */
 .pl .pl-hs-feecard .pl-feechart { margin: 0; border: 0; border-bottom: 1px solid var(--line); }
+
+/* トップの「プルメリアで働く」の帯：左の黄色い縦帯（内側の影で描いていた）をやめ、ほかのカードと同じ上の線にする（2026-12-06 ボス指示） */
+.pl .pl-recruit-strip { box-shadow: inset 0 4px 0 var(--accent), inset 0 0 0 1px var(--line); }
