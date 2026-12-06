@@ -3148,3 +3148,12 @@ html:not([data-pl-text="large"]) { --pl-fs: 1.0625; }
 .pl .pl-service-intro-card:active .pl-service-intro-more { transform: translateY(2px); box-shadow: 0 1px 0 var(--green); }
 .pl .pl-desk-grid .pl-desk > span { color: #fff; opacity: 0.92; }
 .pl .pl-desk.pl-desk.pl-desk { border-radius: 12px; }
+/* スマホ幅の確認（全ページ、2026-12-06 ボス指示）：各サービスのページの相談ボタンとフォームのチェックボタンが2行に折れ、
+   「確認する」「相談する」だけが次の行に落ちていたため、480px以下では文字と字間を詰めて1行に収める */
+@media (max-width: 480px) {
+  .pl .pl-btn-row .pl-btn-main,
+  .pl [data-pl-check] {
+    width: 100%; padding-inline: 10px; letter-spacing: 0.01em; white-space: nowrap;
+    font-size: min(calc(15px * var(--pl-fs)), 4.4vw);
+  }
+}
