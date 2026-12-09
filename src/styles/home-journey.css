@@ -1,0 +1,50 @@
+/* トップ：FVの山吹の面と、ページ全体を通す「問い合わせの札」（2026-12-09 ボス承認、案C） */
+
+/* FV：山吹の明るい面に大きな円。デモの枠が円に乗る */
+#main.home-refresh .home-hero { position: relative; overflow: hidden; background: #fdf3d6; }
+#main.home-refresh .home-hero::after { content: ""; position: absolute; width: 760px; height: 760px; border-radius: 50%; background: #f6d77f; right: -180px; top: -140px; z-index: 0; }
+#main.home-refresh .home-hero .hero-layout > * { position: relative; z-index: 1; }
+#main.home-refresh .home-hero .hero-demo { box-shadow: 0 30px 60px -30px rgba(120,80,0,.45); }
+#main.home-refresh .home-hero .s-eyebrow { color: #9b4c12; }
+@media (max-width: 820px) { #main.home-refresh .home-hero::after { width: 520px; height: 520px; right: -200px; top: -80px; } }
+
+/* 問い合わせの札：背骨を下り、章ごとに文字が変わる（文字は fv-journey.ts が入れる） */
+#main.home-refresh .fv-token {
+  display: flex; align-items: center; gap: 6px; position: absolute; z-index: 5; left: 0; top: 0;
+  transform: translate(-50%, -50%); padding: 6px 12px; border-radius: 999px;
+  background: #f6d77f; color: #4a3a0a; font-size: .75rem; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(120,80,0,.6); pointer-events: none; transition: top .25s ease-out;
+}
+#main.home-refresh .fv-token::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #b9322d; }
+#main.home-refresh .fv-token.is-swap { animation: fv-swap .35s ease-out; }
+@keyframes fv-swap { from { opacity: .3; transform: translate(-50%, -50%) scale(.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+#main.home-refresh .axis-label::after { transition: background-color .3s, transform .3s; }
+#main.home-refresh .axis-label.is-passed::after { background: #e0a526; transform: translate(-50%, -50%) rotate(45deg); }
+/* スマホ：背骨が画面の端にあるため、札は文字を消して点だけにする */
+@media (max-width: 560px) { #main.home-refresh .fv-token { font-size: 0; gap: 0; padding: 5px; } }
+
+/* 見出しのマーカー：文字の行ごとに引く */
+#main.home-refresh .fv-mark-text {
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent 66%, #f6d77f 66%, #f6d77f 90%, transparent 90%) no-repeat 0 0 / 0% 100%;
+  transition: background-size .9s cubic-bezier(.2,.7,.2,1);
+}
+#main.home-refresh .fv-mark.is-marked .fv-mark-text { background-size: 100% 100%; }
+
+/* 納品前の確認：スクロールに合わせてチェックが付く */
+#main.home-refresh .why-checks .check-num { display: inline-flex; align-items: center; gap: 8px; }
+#main.home-refresh .why-checks .check-num::before {
+  content: ""; width: 18px; height: 18px; border-radius: 5px; border: 2px solid #c9c4b0; background: #fff center/12px no-repeat;
+  transition: background-color .3s, border-color .3s;
+}
+#main.home-refresh .why-checks li.is-checked .check-num::before {
+  border-color: #164f4d; background-color: #164f4d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main.home-refresh .fv-token { transition: none; animation: none !important; }
+  #main.home-refresh .fv-mark-text, #main.home-refresh .axis-label::after { transition: none; }
+}
+html[data-motion="reduce"] #main.home-refresh .fv-token { transition: none; animation: none !important; }
+html[data-motion="reduce"] #main.home-refresh .fv-mark-text { transition: none; }
