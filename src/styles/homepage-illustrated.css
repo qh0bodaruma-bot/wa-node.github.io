@@ -154,3 +154,13 @@ html[data-motion="reduce"] .illustrated-card { position: relative; top: auto; }
   #main.home-illustrated .illustrated-hero-art { grid-area: 3 / 1; }
   #main.home-illustrated .home-hero .hero-reading { grid-area: 4 / 1; }
 }
+
+/* スマホ幅では、相談ボタンを絵より上に置き、最初の画面と同意の帯の上に収める。 */
+@media (max-width: 820px) {
+  #main.home-illustrated .home-hero .hero-reading { display: contents; }
+  #main.home-illustrated .home-hero .hero-copy > h1 { grid-area: 2 / 1; margin-bottom: 12px; }
+  #main.home-illustrated .home-hero .hero-lead { grid-area: 3 / 1; margin: 0 0 16px; }
+  #main.home-illustrated .home-hero .s-actions { grid-area: 4 / 1; margin: 0; }
+  #main.home-illustrated .illustrated-hero-art { grid-area: 5 / 1; margin-top: 20px; }
+  #main.home-illustrated .home-hero .s-note { grid-area: 6 / 1; }
+}
