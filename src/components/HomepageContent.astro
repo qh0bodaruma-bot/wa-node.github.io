@@ -170,7 +170,17 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
 
       </div>
       {lang === 'ja' ? <figure class="illustrated-hero-art">
-        <img src="/images/home/workflow-consultation.webp" width="1536" height="1024" fetchpriority="high" alt="現場担当者と相談役が点検票を一緒に確認し、同じ項目をパソコンとスマートフォンで共有できる形に整える様子" />
+        <div class="hero-art-stage" data-hero-art-stage>
+          <img src="/images/home/workflow-consultation.webp" width="1536" height="1024" fetchpriority="high" alt="現場担当者と相談役が点検票を一緒に確認し、同じ項目をパソコンとスマートフォンで共有できる形に整える様子" />
+          <div class="hero-art-layers" aria-hidden="true">
+            <span class="hero-art-paperwork"></span>
+            <span class="hero-art-consultation"></span>
+            <span class="hero-art-arrow-top hero-art-pop"></span>
+            <span class="hero-art-arrow-bottom hero-art-pop"></span>
+            <span class="hero-art-presenter hero-art-pop"></span>
+            <span class="hero-art-laptop hero-art-pop"></span>
+          </div>
+        </div>
         <figcaption>業務改善のイメージ</figcaption>
       </figure> : <>
       <div class="hero-demo" data-home-demo data-clarity-mask="true" data-analytics-system="kintone" data-analytics-surface="home" data-rules={JSON.stringify(c.rules)} data-targets={JSON.stringify(targetData)} data-target-switched={demoTargets.switched}>
@@ -362,6 +372,35 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
 </script>
 <script>
 import { isReducedMotion, onReducedMotionChange } from '../scripts/motion-pref';
+
+async function initHeroArt() {
+  const stage = document.querySelector<HTMLElement>('[data-hero-art-stage]');
+  if (!stage || stage.dataset.sequence || isReducedMotion() || !('IntersectionObserver' in window)) return;
+  const image = stage.querySelector('img');
+  if (!image) return;
+  try { await image.decode(); } catch { return; }
+  if (!stage.isConnected || stage.dataset.sequence || isReducedMotion()) return;
+
+  stage.dataset.sequence = 'ready';
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry?.isIntersecting) return;
+    observer.disconnect();
+    stage.dataset.sequence = 'playing';
+  }, { threshold: 0.2 });
+
+  const finish = () => {
+    observer.disconnect();
+    unsubscribe();
+    document.removeEventListener('astro:before-swap', finish);
+    stage.dataset.sequence = 'done';
+  };
+  const unsubscribe = onReducedMotionChange((reduced) => { if (reduced) finish(); });
+  document.addEventListener('astro:before-swap', finish, { once: true });
+  stage.querySelector('.hero-art-laptop')?.addEventListener('animationend', finish, { once: true });
+  observer.observe(stage);
+}
+
+document.addEventListener('astro:page-load', initHeroArt);
 
 function initHomeDemo() {
   const demo = document.querySelector<HTMLElement>('[data-home-demo]');

@@ -44,6 +44,46 @@
   mix-blend-mode: multiply;
 }
 .illustrated-hero-art figcaption { text-align: right; font-size: .8rem; }
+.hero-art-stage { position: relative; mix-blend-mode: multiply; }
+.illustrated-hero-art .hero-art-stage > img { mix-blend-mode: normal; }
+.hero-art-layers { display: none; position: absolute; inset: 0; }
+.hero-art-layers span {
+  position: absolute;
+  inset: 0;
+  background: url('/images/home/workflow-consultation.webp') center / 100% 100% no-repeat;
+}
+
+/* 同じ原画を領域ごとに表示し、再生後は一枚絵に戻す。 */
+.hero-art-paperwork { clip-path: polygon(41% 0, 58% 0, 58% 17%, 55.7% 17%, 55.7% 20%, 59% 22%, 59% 34%, 41% 34%); }
+.hero-art-consultation { clip-path: polygon(77% 12%, 100% 12%, 100% 84%, 70% 84%, 65% 75%, 62.5% 67%, 65.7% 56%, 64.6% 56%, 61.3% 63%, 58.5% 59%, 59% 37%, 69% 26%, 70% 19%, 77% 19%); }
+.hero-art-layers::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, #f9c9c7 62%, #efb8b6 63%, #dca39d 65%);
+  clip-path: polygon(64.4% 55.8%, 65.9% 55.8%, 62.7% 66.9%, 61.4% 65.5%, 60.9% 64.4%);
+}
+.hero-art-arrow-top { clip-path: polygon(56% 17%, 67.4% 17%, 67.4% 27%, 59% 27%, 59% 22%, 56% 20%); }
+.hero-art-arrow-bottom { clip-path: polygon(47% 68%, 55% 68%, 61.3% 63%, 64.6% 56%, 65.7% 56%, 62.5% 67%, 60% 72%, 49% 77%, 48% 75%); }
+.hero-art-presenter { clip-path: polygon(0 0, 40% 0, 40% 32%, 28% 40%, 27% 60%, 26.5% 70%, 26.5% 100%, 0 100%); --pop-delay: 340ms; }
+.hero-art-laptop { clip-path: polygon(27% 63%, 45.5% 62%, 47% 70%, 49% 79%, 60% 86%, 60% 100%, 26.5% 100%, 26.5% 70%); --pop-delay: 590ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .hero-art-stage:is([data-sequence="ready"], [data-sequence="playing"]) > img { opacity: 0; }
+  html:not([data-motion="reduce"]) .hero-art-stage:is([data-sequence="ready"], [data-sequence="playing"]) .hero-art-layers { display: block; }
+  .hero-art-pop { opacity: 0; }
+  html:not([data-motion="reduce"]) [data-sequence="playing"] .hero-art-pop {
+    animation: hero-art-pop 460ms ease-out var(--pop-delay, 120ms) both;
+  }
+}
+
+@keyframes hero-art-pop {
+  0% { opacity: 0; transform: translateY(10px); }
+  40% { opacity: 1; transform: translateY(-8px); }
+  68% { transform: translateY(3px); }
+  86% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
 @media (min-width: 821px) {
   #main.home-illustrated .home-hero .hero-layout {
     grid-template-areas: none;
