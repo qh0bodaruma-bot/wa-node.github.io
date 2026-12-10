@@ -35,7 +35,11 @@ const unavailable = lang === 'fr'
  : { title:'Form temporarily unavailable', body:'We are preparing English and French versions of our legal notices. To avoid collecting consent based only on Japanese documents, this form is temporarily disabled.' };
 ---
 <main id="main" class="service-page contact-refresh" data-glossary-skip data-reveal="off">
- <header class="contact-heading s-shell"><h1>{c.title}</h1><p class="s-intro">{c.lead}</p></header>
+ {lang === 'ja' ? (
+  <header class="wa-page-intro"><div class="s-shell"><h1>{c.title}</h1><p class="s-intro">{c.lead}</p></div></header>
+ ) : (
+  <header class="contact-heading s-shell"><h1>{c.title}</h1><p class="s-intro">{c.lead}</p></header>
+ )}
  <div class="s-shell contact-layout">
   <section class="contact-form-panel" aria-labelledby="form-title"><div class="contact-form-heading"><h2 id="form-title">{c.formTitle}</h2><span>{labels.consultation}</span><div class="contact-before-input"><p><strong>{c.steps[0][0]}</strong></p><p>{c.reassurance}</p></div></div>
     {formAvailable ? <form action="https://formspree.io/f/xojrldrq" method="POST" class="contact-form" data-clarity-mask="true" data-lang={lang} data-thanks={href('/thanks/')} data-error={c.error}>

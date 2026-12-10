@@ -71,9 +71,9 @@ const overview = {
 }[lang];
 ---
 <main id="main" class="service-page pricing-refresh" data-glossary-skip data-reveal="off">
- <section class="pricing-hero"><div class="s-shell"><h1>{c.title}</h1><div class="pricing-intro-copy"><p class="s-intro">{c.lead}</p><p class="s-note">{labels.tax}</p>
+ <section class:list={['pricing-hero', { 'wa-page-intro': lang === 'ja' }]}><div class:list={['s-shell', { 'wa-intro-grid': lang === 'ja' }]}><div><h1>{c.title}</h1><div class="pricing-intro-copy"><p class="s-intro">{c.lead}</p><p class="s-note">{labels.tax}</p>
   <nav class="pricing-links" aria-label={c.detail}>{[ {id:'business-support',label:{ja:'支援内容',en:'Support',fr:'Services'}[lang]}, ...sections, {id:'support-aftercare',label:{ja:'納品後の対応',en:'Aftercare',fr:'Suivi'}[lang]} ].map(section=><a href={`#${section.id}`}>{section.label}<MaterialIcon name="south"/></a>)}</nav>
- </div></div></section>
+ </div></div>{lang === 'ja' && <img class="wa-intro-art" src="/images/home/support-business-improvement.webp" width="724" height="724" alt="" />}</div></section>
  <BusinessSupportOverview lang={lang} />
  <BusinessSupportTerms lang={lang} />
  {sections.map((section,i)=><section class="s-section pricing-service" id={section.id}><div class="s-shell">

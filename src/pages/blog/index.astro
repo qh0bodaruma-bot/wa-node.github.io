@@ -4,6 +4,7 @@ import { getBlogs } from '../../library/microcms';
 import { presentBlog } from '../../library/blogPresentation';
 import { blogTopics, blogStartPoints } from '../../data/blogReadingGuides';
 import '../../styles/fonts/shippori-mincho-site.css';
+import '../../styles/japanese-page-intros.css';
 
 // microCMSから記事一覧を取得（公開日の降順）
 const response = await getBlogs({ 
@@ -16,7 +17,7 @@ const startPoints = blogStartPoints.filter(point => posts.some(post => post.id =
 
 <BaseLayout title="コラム｜LINE連携を考えるための読みもの｜和-Node" description="LINE連携を検討する方に向けて、業務の整理、受付の記録、権限と引き継ぎの確認点をまとめています。目的に合う記事からお読みいただけます。">
   <main id="main" class="blog-index" data-reveal="off">
-    <header class="blog-header">
+    <header class="blog-header wa-page-intro">
       <div class="container">
 
         <h1>コラム<br/><span class="accent-text"><span>LINE連携を</span><span>考えるために。</span></span></h1>

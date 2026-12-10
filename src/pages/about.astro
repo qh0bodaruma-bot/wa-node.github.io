@@ -5,6 +5,7 @@ import StepTimeline from '../components/StepTimeline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 // 見出し用の明朝体（Shippori Mincho）を他ページと同じく読み込む
 import '../styles/service-pages.css';
+import '../styles/japanese-page-intros.css';
 import BrandMovie from '../components/BrandMovie.astro';
 import {
   createBreadcrumbSchema,
@@ -28,7 +29,7 @@ const structuredData = [
 
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <main id="main" data-reveal="off">
-    <section class="section about-hero">
+    <section class="section about-hero wa-page-intro">
       <div class="section-inner">
         <h1>和-Nodeについて</h1>
         <dl class="about-summary">
@@ -51,7 +52,7 @@ const structuredData = [
           </div>
           <div class="content-right">
             <div class="profile-image-wrap">
-              <img src="/images/avatar.webp" alt="和-Node 代表 高野紘純" />
+              <img src="/images/representative-cut-paper.webp" width="660" height="660" alt="和-Node代表 高野紘純の切り紙調の似顔絵" />
               <p class="name-jp">高野 紘純</p>
               <p class="name-en">Hirozumi Takano</p>
             </div>
@@ -296,7 +297,7 @@ const structuredData = [
   .profile-image-wrap img {
     width: 220px;
     height: 220px;
-    border-radius: 50%;
+    border-radius: 12px;
     object-fit: cover;
     margin-bottom: 24px;
     background: var(--soft);

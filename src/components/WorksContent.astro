@@ -52,7 +52,8 @@ const usecaseCaptures = [
 const usecaseTitle = { ja: '困っている業務から選ぶ', en: 'Demos by business workflow', fr: 'Démos par usage métier' }[lang];
 ---
 <main id="main" class="service-page works-refresh" data-glossary-skip data-reveal="off" data-works-page>
- <section class="works-heading"><div class="s-shell"><h1>{isMain?c.title:c.otherTitle}</h1><p class="s-intro">{isMain?c.lead:c.otherLead}</p><p class="s-note">{isMain?c.note:c.otherNote}</p>
+ <section class:list={['works-heading', { 'wa-page-intro': lang === 'ja' && isMain }]}><div class="s-shell"><div class:list={{ 'wa-intro-grid': lang === 'ja' && isMain }}><div><h1>{isMain?c.title:c.otherTitle}</h1><p class="s-intro">{isMain?c.lead:c.otherLead}</p><p class="s-note">{isMain?c.note:c.otherNote}</p></div>
+  {lang === 'ja' && isMain && <img class="wa-intro-art" src="/images/home/demo-field-report.webp" width="724" height="724" alt="" />}</div>
   <div class="works-filters" role="group" aria-label={c.filter}>{categories.map(category=><button type="button" class:list={{active:category==='all'}} data-filter={category} aria-pressed={category==='all'}>{c[category]}<span>{category==='all'?items.length:items.filter(work=>work.category===category).length}</span></button>)}</div>
   <p class="works-count" aria-live="polite" data-result-count data-unit={c.count}>{items.length} {c.count}</p>
  </div></section>
