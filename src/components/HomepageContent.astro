@@ -175,9 +175,14 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
           <div class="hero-art-layers" aria-hidden="true">
             <span class="hero-art-paperwork"></span>
             <span class="hero-art-consultation"></span>
+            <span class="hero-art-paperwork-marks hero-art-pop"></span>
+            <span class="hero-art-loose-paper hero-art-pop"></span>
             <span class="hero-art-arrow-top hero-art-pop"></span>
+            <span class="hero-art-consultation-marks hero-art-pop"></span>
             <span class="hero-art-arrow-bottom hero-art-pop"></span>
             <span class="hero-art-presenter hero-art-pop"></span>
+            <span class="hero-art-presenter-ray hero-art-pop"></span>
+            <span class="hero-art-sparkles hero-art-pop"></span>
             <span class="hero-art-laptop hero-art-pop"></span>
           </div>
         </div>
@@ -396,7 +401,7 @@ async function initHeroArt() {
   };
   const unsubscribe = onReducedMotionChange((reduced) => { if (reduced) finish(); });
   document.addEventListener('astro:before-swap', finish, { once: true });
-  stage.querySelector('.hero-art-laptop')?.addEventListener('animationend', finish, { once: true });
+  stage.querySelector('.hero-art-sparkles')?.addEventListener('animationend', finish, { once: true });
   observer.observe(stage);
 }
 

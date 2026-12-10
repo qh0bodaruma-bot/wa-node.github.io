@@ -5,7 +5,7 @@
 }
 
 #main.home-illustrated::before { display: none; }
-#main.home-illustrated .axis-label { display: none; }
+#main.home-illustrated :is(.axis-label, .fv-token) { display: none; }
 #main.home-illustrated .home-hero {
   background: #ffcf29;
   padding-block: clamp(24px, 3vw, 44px);
@@ -54,8 +54,11 @@
 }
 
 /* 同じ原画を領域ごとに表示し、再生後は一枚絵に戻す。 */
-.hero-art-paperwork { clip-path: polygon(41% 0, 58% 0, 58% 17%, 55.7% 17%, 55.7% 20%, 59% 22%, 59% 34%, 41% 34%); }
-.hero-art-consultation { clip-path: polygon(77% 12%, 100% 12%, 100% 84%, 70% 84%, 65% 75%, 62.5% 67%, 65.7% 56%, 64.6% 56%, 61.3% 63%, 58.5% 59%, 59% 37%, 69% 26%, 70% 19%, 77% 19%); }
+.hero-art-paperwork { clip-path: polygon(47% 4.5%, 53.5% 4.5%, 53.5% 7%, 58% 7%, 58% 17%, 55.7% 17%, 55.7% 20%, 59% 22%, 59% 34%, 41% 34%, 41% 12%, 44.5% 12%, 45.5% 6%, 47% 6%); }
+.hero-art-consultation { clip-path: polygon(69% 20.5%, 77% 20.5%, 77% 21.5%, 84% 21.5%, 84% 20.5%, 100% 20.5%, 100% 84%, 70% 84%, 65% 75%, 62.5% 67%, 65.7% 56%, 64.6% 56%, 61.3% 63%, 58.5% 59%, 59% 37%, 69% 26%); }
+.hero-art-paperwork-marks { clip-path: polygon(41% 0, 47% 0, 47% 4.5%, 47% 6%, 45.5% 6%, 44.5% 12%, 41% 12%); --pop-delay: 200ms; }
+.hero-art-loose-paper { clip-path: polygon(50% 0, 56% 0, 56% 7%, 53.5% 7%, 50% 4.5%); --pop-delay: 450ms; }
+.hero-art-consultation-marks { clip-path: inset(13% 16% 78.5% 77%); --pop-delay: 1100ms; }
 .hero-art-layers::before {
   content: '';
   position: absolute;
@@ -63,17 +66,19 @@
   background: linear-gradient(140deg, #f9c9c7 62%, #efb8b6 63%, #dca39d 65%);
   clip-path: polygon(64.4% 55.8%, 65.9% 55.8%, 62.7% 66.9%, 61.4% 65.5%, 60.9% 64.4%);
 }
-.hero-art-arrow-top { clip-path: polygon(56% 17%, 67.4% 17%, 67.4% 27%, 59% 27%, 59% 22%, 56% 20%); }
-.hero-art-arrow-bottom { clip-path: polygon(47% 68%, 55% 68%, 61.3% 63%, 64.6% 56%, 65.7% 56%, 62.5% 67%, 60% 72%, 49% 77%, 48% 75%); }
-.hero-art-presenter { clip-path: polygon(0 0, 40% 0, 40% 32%, 28% 40%, 27% 60%, 26.5% 70%, 26.5% 100%, 0 100%); --pop-delay: 340ms; }
-.hero-art-laptop { clip-path: polygon(27% 63%, 45.5% 62%, 47% 70%, 49% 79%, 60% 86%, 60% 100%, 26.5% 100%, 26.5% 70%); --pop-delay: 590ms; }
+.hero-art-arrow-top { clip-path: polygon(56% 17%, 67.4% 17%, 67.4% 27%, 59% 27%, 59% 22%, 56% 20%); --pop-delay: 750ms; }
+.hero-art-arrow-bottom { clip-path: polygon(47% 68%, 55% 68%, 61.3% 63%, 64.6% 56%, 65.7% 56%, 62.5% 67%, 60% 72%, 49% 77%, 48% 75%); --pop-delay: 1450ms; }
+.hero-art-presenter { clip-path: polygon(13% 0, 27.5% 0, 27.5% 18.5%, 40% 18.5%, 40% 32%, 28% 40%, 27% 60%, 26.5% 70%, 26.5% 100%, 0 100%, 0 14.5%, 9% 14.5%, 13% 8%); --pop-delay: 1850ms; }
+.hero-art-presenter-ray { clip-path: polygon(0 0, 13% 0, 13% 8%, 9% 14.5%, 0 14.5%); --pop-delay: 2250ms; }
+.hero-art-laptop { clip-path: polygon(27% 63%, 45.5% 62%, 47% 70%, 49% 79%, 60% 86%, 60% 100%, 26.5% 100%, 26.5% 70%); --pop-delay: 2500ms; }
+.hero-art-sparkles { clip-path: inset(4% 65% 81.5% 27.5%); --pop-delay: 2850ms; }
 
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="reduce"]) .hero-art-stage:is([data-sequence="ready"], [data-sequence="playing"]) > img { opacity: 0; }
   html:not([data-motion="reduce"]) .hero-art-stage:is([data-sequence="ready"], [data-sequence="playing"]) .hero-art-layers { display: block; }
   .hero-art-pop { opacity: 0; }
   html:not([data-motion="reduce"]) [data-sequence="playing"] .hero-art-pop {
-    animation: hero-art-pop 460ms ease-out var(--pop-delay, 120ms) both;
+    animation: hero-art-pop 640ms ease-out var(--pop-delay) both;
   }
 }
 
