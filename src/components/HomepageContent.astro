@@ -6,6 +6,7 @@ import { localizedPath, serviceLabels, type SiteLanguage } from '../data/service
 import '../styles/service-pages.css';
 import '../styles/homepage-polish.css';
 import '../styles/home-journey.css';
+import '../styles/homepage-illustrated.css';
 interface Props { lang?: SiteLanguage }
 const { lang = 'ja' } = Astro.props;
 const href = (path: string) => localizedPath(path, lang);
@@ -24,7 +25,7 @@ const c = {
     samples: [['見積りの相談', 'サンプル工業株式会社です。見積りについて相談したいです。お電話でご連絡ください。'], ['予約の変更', '来週の予約を変更したいです。'], ['資料の請求', '資料をメールで送ってほしいです。サンプル商事'] ],
     rules: { company: '[^\\s、。,.！？!?]{1,20}?(?:株式会社|有限会社|合同会社)|(?:株式会社|有限会社|合同会社)\\s*[^\\s、。,.！？!?]{1,20}|[^\\s、。,.！？!?]{1,20}?(?:商事|工業|製作所)', companyTrim: '(?:です|と申します|の)$', purposes: [['見積', '見積りの相談'], ['予約', '予約の変更・確認'], ['資料', '資料の請求'], ['解約|キャンセル', '解約・キャンセル'], ['不具合|エラー|動かない', '不具合の報告']], defaultPurpose: 'その他のお問い合わせ', replies: [['電話', '電話で返信'], ['メール', 'メールで返信']], defaultReply: 'LINEで返信', missing: '未記入（担当者が確認）', doneMissing: '登録完了・会社名の確認を担当に通知', live: '登録しました。' },
     scope: '費用と対応範囲を見る',
-    worksTitle: 'あなたの業務に近いデモを試す', worksLead: '自主制作デモを操作した画面です。データは架空で、実在のお客様の導入実績や成果数値ではありません。', allWorks: 'すべての制作例', demo: '自主制作デモ', tryDemo: 'このデモを試す', demoLanguage: '',
+    worksTitle: 'あなたの業務に近いデモを試す', worksLead: 'イラストは、各デモで扱う業務のイメージです。自主制作デモでは架空のデータを使って操作を試せます。', allWorks: 'すべての制作例', demo: '自主制作デモ', tryDemo: 'このデモを試す', demoLanguage: '',
     works: [['協力会社の現場報告', '点検結果を一覧にまとめ、未提出と要対応を確認。送信失敗からの再送も試せます。'], ['代理店の訪問報告', '訪問内容と次の予定を共有。商談の段階を変える前に、自社の担当者が確認する流れを試せます。'], ['セミナー予約', '申込みと参加状況を顧客情報につなげます。満席・重複への対応や、参加後のフォローを試せます。']],
     connectorsTitle: "LINE連携・アプリ開発の料金例", appNote: '連携の先に、現場で使う専用アプリが必要な場合もご相談いただけます（アプリ開発',
     whyEyebrow: '納品前に確認すること',
@@ -108,6 +109,7 @@ const audience = {
   fr: 'Accompagnement principalement à distance : choix des outils, partage d’informations et gestion des données.',
 }[lang];
 const workLinks = ['/case-studies/line-field-report-demo/', '/case-studies/line-partner-visit-demo/', '/case-studies/line-seminar-booking-demo/'];
+const workIllustrations = ['demo-field-report', 'demo-partner-visit', 'demo-seminar'];
 const workImages = ['usecase-field-report.webp', 'usecase-partner-visit.webp', 'usecase-seminar-booking.webp'];
 const workImageHeights = [597, 569, 796];
 const workTargets = ['kintone', 'Salesforce', 'HubSpot'];
@@ -150,23 +152,27 @@ const pageSections = ['business-support', 'selected-works', 'why-wa-node'];
 const chapter = (n: number, label: string) => `<p class="axis-label" aria-hidden="true"><span>0${n}</span> / ${label}</p>`;
 const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA / EN / FR', fr: 'Remote first — JA / EN / FR' }[lang];
 ---
-<main id="main" class="service-page home-refresh" data-glossary-skip data-reveal="off">
+<main id="main" class:list={['service-page', 'home-refresh', { 'home-illustrated': lang === 'ja' }]} data-glossary-skip data-reveal="off">
 
   <section class="home-hero">
     <div class="s-shell hero-layout">
       <div class="hero-copy">
         <Fragment set:html={chapter(1, 'Start')} />
         <p class="s-eyebrow">{c.eyebrow}</p>
-        <h1 class:list={{ 'is-ja': lang === 'ja' }}>{c.title.map((line, i) => <>{i > 0 && lang !== 'ja' && ' '}<span>{line.split('|').map((phrase) => <span class="phrase">{phrase}</span>)}</span></>)}</h1>
+        <h1 class:list={{ 'is-ja': lang === 'ja' }}>{lang === 'ja' ? <>仕事のからまりを、<br />すっきりと。</> : c.title.map((line, i) => <>{i > 0 && ' '}<span>{line.split('|').map((phrase) => <span class="phrase">{phrase}</span>)}</span></>)}</h1>
         <div class="hero-reading">
-        <p class="s-intro hero-lead">{c.leadShort}</p>
-        <p class="s-intro hero-lead-short">{c.leadShort}</p>
+        <p class="s-intro hero-lead">{lang === 'ja' ? '手作業や情報の分散を一緒に整理し、業務に合う仕組みを開発・実装します。' : c.leadShort}</p>
+        {lang !== 'ja' && <p class="s-intro hero-lead-short">{c.leadShort}</p>}
 
         <div class="s-actions"><a class="s-button" href={href('/contact/')} data-consult-cta data-analytics-system="general" data-analytics-surface="home">{labels.consultation}<MaterialIcon name="arrow_forward" /></a><a class="s-link hero-secondary" href="#selected-works">{c.view}<MaterialIcon name="arrow_forward" /></a></div>
         <p class="s-note">{c.assurance}</p>
         </div>
 
       </div>
+      {lang === 'ja' ? <figure class="illustrated-hero-art">
+        <img src="/images/home/workflow-cut-paper.webp" width="1536" height="1024" fetchpriority="high" alt="散らばった書類を相談しながら仕分け、パソコンとスマートフォンで共有できる形に整える様子" />
+        <figcaption>業務改善のイメージ</figcaption>
+      </figure> : <>
       <div class="hero-demo" data-home-demo data-clarity-mask="true" data-analytics-system="kintone" data-analytics-surface="home" data-rules={JSON.stringify(c.rules)} data-targets={JSON.stringify(targetData)} data-target-switched={demoTargets.switched}>
         <div class="demo-title"><span>{c.preview}</span><button type="button" class="demo-toggle" data-demo-toggle aria-pressed="false" data-pause={c.pause} data-play={c.play} data-replay={replayLabel} hidden><MaterialIcon name="pause" /><span data-demo-toggle-label>{c.pause}</span></button></div>
         <p class="demo-scope">{c.demoScope}</p>
@@ -199,14 +205,37 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
         <p class="demo-live" aria-live="polite" data-demo-live></p>
         <p class="demo-disclosure">{c.sample}</p>
       </div>
-      <ConsultingPaths lang={lang} />
+      </>}
+      {lang !== 'ja' && <ConsultingPaths lang={lang} />}
       <p class="hero-meta" aria-hidden="true"><span class="hero-meta-dot"></span>{metaLine}</p>
     </div>
   </section>
   <nav class="home-guide s-shell" aria-label={pageGuide.label}>
     {pageGuide.links.map((label, i) => <a href={`#${pageSections[i]}`}>{label}<MaterialIcon name="south" /></a>)}
   </nav>
-  <BusinessSupportOverview lang={lang} variant="summary" chapter="02" />
+  {lang === 'ja' ? <section class="s-section illustrated-support" id="business-support">
+    <div class="s-shell">
+      <h2>どこから、仕事を変えたいですか。</h2>
+      <div class="illustrated-cards">
+        {[
+          ['AX・DXによる業務改善', '同じ情報を、何度も入力している。', '仕事の流れを整理し、AIや自動化を使う場所を一緒に考えます。', 'business-improvement'],
+          ['ICT活用支援', '必要な情報が、あちこちにある。', 'ツールの選び方と共有の流れを整理し、探せる・使える状態にします。', 'ict-support'],
+          ['LINE連携・アプリ開発', '決めた改善案を、動くかたちに。', 'LINE連携や業務アプリなど、必要な機能を設計・実装します。', 'line-app-development'],
+        ].map(([label, title, description, anchor], index) => <article class="illustrated-card">
+          <div class="illustrated-card-art" aria-hidden="true" data-motion-enter="art" data-motion-id={`support-art-${index}`}>
+            <img src={`/images/home/support-${anchor}.webp`} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <span class="illustrated-card-tab">{label}</span>
+            <h3 class="home-mask-heading" data-motion-enter="heading" data-motion-id={`support-title-${index}`}><span>{title}</span></h3>
+            <p>{description}</p>
+            <a href={href(`/pricing/#${anchor}`)} aria-label={`支援内容を詳しく見る（${label}）`}>支援内容を詳しく見る</a>
+          </div>
+        </article>)}
+      </div>
+      <ConsultingPaths lang={lang} />
+    </div>
+  </section> : <BusinessSupportOverview lang={lang} variant="summary" chapter="02" />}
   <section class="s-section scope-section" id="scope"><div class="s-shell">
     <Fragment set:html={chapter(3, 'Scope')} />
     <div class="s-section-head"><div><h2 class="home-mask-heading" data-motion-enter="heading" data-motion-group="home-mask" data-motion-id="scope-heading"><span>{c.scopeTitle}</span></h2><p class="s-intro">{c.scopeLead}</p></div></div>
@@ -215,21 +244,63 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
       <div class="scope-col scope-col-no"><h3><MaterialIcon name="do_not_disturb_on"/>{c.scopeNo}</h3><ul>{c.scopeNot.map(t => <li>{t}</li>)}</ul></div>
     </div>
   </div></section>
+  {lang === 'ja' && <>
+  <section class="s-section integration-example" id="flow"><div class="s-shell"><Fragment set:html={chapter(4, 'Example')} /></div><div class="s-shell integration-example-layout"><div><h2>{lang === 'ja' ? '仕組みにすると、どう変わる？' : lang === 'en' ? 'See a workflow take shape.' : 'Voir un processus prendre forme.'}</h2><p class="s-intro">{lang === 'ja' ? 'LINEで受けた情報を業務システムへつなぐ、実装の一例です。転記する作業を仕組みに置き換える流れを、画面で試せます。' : lang === 'en' ? 'An implementation example: connect information received on LINE to a business system. Try the registration flow on screen.' : 'Un exemple de réalisation : transmettre les informations reçues sur LINE à un outil métier. Essayez le parcours à l’écran.'}</p><a class="s-link" href={href('/pricing/')}>{c.scope}<MaterialIcon name="arrow_forward" /></a></div>      <div class="hero-demo" data-home-demo data-clarity-mask="true" data-analytics-system="kintone" data-analytics-surface="home" data-rules={JSON.stringify(c.rules)} data-targets={JSON.stringify(targetData)} data-target-switched={demoTargets.switched}>
+        <div class="demo-title"><span>{c.preview}</span><button type="button" class="demo-toggle" data-demo-toggle aria-pressed="false" data-pause={c.pause} data-play={c.play} data-replay={replayLabel} hidden><MaterialIcon name="pause" /><span data-demo-toggle-label>{c.pause}</span></button></div>
+        <p class="demo-scope">{c.demoScope}</p>
+        <div class="demo-targets" role="group" aria-label={demoTargets.label} data-demo-targets hidden>{demoTargets.items.map((t, i) => <button type="button" class="demo-target" data-target={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>)}</div>
+        <div class="preview-panel" data-clarity-mask="true">
+          <div class="connection-source"><span class="source-icon"><img src="/images/brand/line/LINE_Brand_icon.png" alt="LINE" width="40" height="40" /></span><div class="line-bubble"><strong>{c.received}</strong><p>{c.message}</p></div></div>
+          <div class="connection-track" aria-hidden="true"><MaterialIcon name="south" /><span data-demo-track>{firstTarget.track}</span></div>
+          <div class="connection-target">
+            <div class="target-head"><span class="target-icon"><MaterialIcon name="inventory_2" /></span><strong data-demo-record>{firstTarget.record}</strong></div>
+            <dl class="record-fields">{c.fields.map(([, value], i) => <div class:list={['record-field', `record-field-${i + 1}`]}><dt>{firstTarget.fields[i]}</dt><dd>{value}</dd></div>)}</dl>
+            <p class="record-status"><span class="status-wait" aria-hidden="true">{c.waiting}</span><span class="status-done"><MaterialIcon name="check_circle" /><span data-demo-done>{firstTarget.done}</span></span></p>
+          </div>
+          <a class="preview-detail" href={href(firstTarget.path)} data-demo-detail><span data-demo-detail-label>{firstTarget.link}</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="demo-try" data-demo-try hidden>
+          <button type="button" class="demo-try-open" data-demo-try-open aria-expanded="false" aria-controls={`demo-try-body-${lang}`}><MaterialIcon name="touch_app" /><span>{c.tryOpen}</span><MaterialIcon name="keyboard_arrow_down" class="demo-try-caret" /></button>
+          <div class="demo-try-body" id={`demo-try-body-${lang}`} data-demo-try-body hidden>
+          <p class="demo-try-label" id={`demo-try-label-${lang}`}>{c.tryLabel}</p>
+          <div class="demo-try-samples" role="group" aria-labelledby={`demo-try-label-${lang}`}>
+            {c.samples.map(([label, text]) => <button type="button" class="demo-chip" data-sample={text}>{label}</button>)}
+            <button type="button" class="demo-chip demo-chip-own" data-demo-own aria-expanded="false" aria-controls={`demo-try-form-${lang}`}><MaterialIcon name="edit_note" />{c.tryOwn}</button>
+          </div>
+          <form class="demo-try-form" id={`demo-try-form-${lang}`} data-demo-form data-clarity-mask="true" hidden>
+            <label for={`demo-try-input-${lang}`}>{c.inputLabel}</label>
+            <div class="demo-try-row"><input id={`demo-try-input-${lang}`} type="text" maxlength="120" autocomplete="off" placeholder={c.placeholder} required /><button type="submit" class="demo-send">{c.send}</button></div>
+          </form>
+          <p class="demo-try-note">{c.tryNote}</p>
+          </div>
+        </div>
+        <p class="demo-live" aria-live="polite" data-demo-live></p>
+        <p class="demo-disclosure">{c.sample}</p>
+      </div>
+</div></section>
+  </>}
   <section class="s-section works-section" id="selected-works"><div class="s-shell">
     <Fragment set:html={chapter(4, 'Works')} />
     <div class="s-section-head"><div><h2 class="home-mask-heading" data-motion-enter="heading" data-motion-group="home-mask" data-motion-id="works-heading"><span>{c.worksTitle}</span></h2></div><a class="s-link" href={href('/works/')}>{c.allWorks}<span aria-hidden="true">→</span></a></div>
     <p class="s-note usecase-disclosure">{c.worksLead}</p>
     <div class="usecase-showcase">{c.works.map(([title,desc],i) => <a class="selected-work" href={href(workLinks[i])}>
-      <div class="work-preview" transition:name={`case-${workSlugs[i]}-visual`}><img src={`/images/works/captures/${workImages[i]}`} alt="" width="736" height={workImageHeights[i]} loading="lazy" decoding="async" /></div>
+      <div class="work-preview" transition:name={`case-${workSlugs[i]}-visual`}>
+        {lang === 'ja'
+          ? <img src={`/images/home/${workIllustrations[i]}.webp`} alt="" loading="lazy" decoding="async" />
+          : <img src={`/images/works/captures/${workImages[i]}`} alt="" width="736" height={workImageHeights[i]} loading="lazy" decoding="async" />}
+      </div>
       <div class="work-caption"><span>{c.demo}</span><h3 transition:name={`case-${workSlugs[i]}-title`}>{title}</h3><p class="work-system">LINE × {workTargets[i]}</p><p>{desc}</p><span class="work-action">{c.tryDemo}<span aria-hidden="true">→</span></span>{c.demoLanguage && <small class="work-language">{c.demoLanguage}</small>}</div>
     </a>)}</div>
   </div></section>
   <section class="s-section why-section" id="why-wa-node" aria-labelledby="why-title"><div class="s-shell">
     <Fragment set:html={chapter(5, 'Checks')} />
     <div class="why-head">
+      <div>
       <p class="s-eyebrow">{c.whyEyebrow}</p>
       <h2 id="why-title">{c.whyTitle.map((line, i) => <>{i > 0 && lang !== 'ja' && ' '}<span>{line}</span></>)}</h2>
       <p class="s-intro">{c.whyLead}</p>
+      </div>
+      {lang === 'ja' && <img class="illustrated-worktable" src="/images/home/workflow-delivery-checks.webp" alt="登録内容の点検、アクセス権限の確認、運用手順の引き継ぎをする様子" width="1344" height="756" loading="lazy" decoding="async" />}
     </div>
     <div class="why-panel">
     <h3 class="why-list-title">{c.whyListTitle}</h3>
