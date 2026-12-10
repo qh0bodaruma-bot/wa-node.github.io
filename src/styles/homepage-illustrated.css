@@ -102,6 +102,94 @@
   #main.home-illustrated .illustrated-hero-art { grid-area: 1 / 2; }
 }
 #main.home-illustrated .hero-meta { display: none; }
+
+#main.home-illustrated .consulting-paths-illustrated {
+  display: grid;
+  gap: 18px;
+}
+
+#main.home-illustrated .consulting-paths-illustrated > h2 { margin-bottom: 4px; }
+
+#main.home-illustrated .consulting-paths-illustrated .consulting-path {
+  grid-template-columns: clamp(150px, 21vw, 248px) minmax(0, 1fr);
+  grid-template-areas: "art copy";
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  padding: 20px clamp(20px, 4vw, 56px);
+  background: #d2ece7;
+  border: 0;
+  border-radius: 24px;
+}
+
+#main.home-illustrated .consulting-paths-illustrated .consulting-path:nth-of-type(2) {
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 21vw, 248px);
+  grid-template-areas: "copy art";
+  background: #ffe481;
+}
+
+.consulting-paths-illustrated .path-art {
+  display: block;
+  grid-area: art;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.consulting-paths-illustrated .path-copy { grid-area: copy; }
+#main.home-illustrated .consulting-paths-illustrated h3 {
+  font-size: clamp(1.2rem, 2.1vw, 1.85rem);
+  line-height: 1.45;
+}
+#main.home-illustrated .consulting-paths-illustrated p { color: var(--ink); }
+#main.home-illustrated .consulting-paths-illustrated a {
+  display: inline-flex;
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 821px) {
+  #main.home-illustrated .consulting-paths-illustrated {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  #main.home-illustrated .consulting-paths-illustrated > h2 { grid-column: 1 / -1; }
+
+  #main.home-illustrated .consulting-paths-illustrated .consulting-path,
+  #main.home-illustrated .consulting-paths-illustrated .consulting-path:nth-of-type(2) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "art" "copy";
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px clamp(24px, 3vw, 40px);
+  }
+
+  .consulting-paths-illustrated .path-art {
+    justify-self: center;
+    width: min(100%, 248px);
+  }
+
+  .consulting-paths-illustrated .path-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .consulting-paths-illustrated .path-copy a { margin-top: auto; }
+}
+
+@media (max-width: 560px) {
+  #main.home-illustrated .consulting-paths-illustrated .consulting-path,
+  #main.home-illustrated .consulting-paths-illustrated .consulting-path:nth-of-type(2) {
+    grid-template-columns: minmax(0, 1fr) clamp(72px, 23vw, 112px);
+    grid-template-areas: "copy art";
+    gap: 8px;
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+  #main.home-illustrated .consulting-paths-illustrated a { gap: 6px; font-size: .875rem; }
+}
+
 .illustrated-cards { display: grid; gap: 64px; margin: 72px 0 48px; }
 .illustrated-card {
   --sheet: #ffe376;

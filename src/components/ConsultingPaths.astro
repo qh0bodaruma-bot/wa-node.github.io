@@ -7,10 +7,27 @@ const copy = {
  en: { title:'Start from where you are.', paths:[['Help me work out what to change','Clarify the current workflow and consider the improvements and tools that fit.','Discuss a workflow problem'],['I already have a plan to build','Review your improvement plan and features, then agree on the implementation scope.','Discuss development']], note:'You can consult us before choosing a tool.' },
  fr: { title:'Partons de votre situation.', paths:[['Je souhaite clarifier mes besoins','Comprendre le processus actuel et réfléchir aux améliorations et outils adaptés.','Discuter de mes besoins'],['Mon projet est déjà défini','Examiner les fonctions souhaitées et préciser le périmètre de réalisation.','Discuter du développement']], note:'Vous pouvez nous consulter avant de choisir un outil.' },
 }[lang];
+const illustrations = [
+  '/images/home/consulting-discovery.webp',
+  '/images/home/consulting-implementation.webp',
+];
 ---
-<aside class="consulting-paths" aria-labelledby="consulting-paths-title">
+<aside class:list={['consulting-paths', { 'consulting-paths-illustrated': lang === 'ja' }]} aria-labelledby="consulting-paths-title">
  <h2 id="consulting-paths-title">{copy.title}</h2>
- {copy.paths.map(([title, text, action], i) => <div class="consulting-path"><span class="path-index" aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p><a href={localizedPath(`/contact/?category=${i === 0 ? 'business_improvement' : 'consultation'}`, lang)}>{action}<span aria-hidden="true">→</span></a></div></div>)}
+ {copy.paths.map(([title, text, action], i) => (
+   <div class="consulting-path">
+     {lang === 'ja' ? (
+       <img class="path-art" src={illustrations[i]} width="724" height="724" alt="" loading="lazy" decoding="async" />
+     ) : (
+       <span class="path-index" aria-hidden="true">0{i+1}</span>
+     )}
+     <div class="path-copy">
+       <h3>{title}</h3>
+       <p>{text}</p>
+       <a href={localizedPath(`/contact/?category=${i === 0 ? 'business_improvement' : 'consultation'}`, lang)}>{action}<span aria-hidden="true">→</span></a>
+     </div>
+   </div>
+ ))}
 
 </aside>
 <style>
