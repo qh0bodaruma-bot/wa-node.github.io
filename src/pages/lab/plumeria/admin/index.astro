@@ -58,7 +58,6 @@ const mine = [
             <span>{k.sub}</span>
             <span class={`pa-delta ${k.up ? 'pa-delta-up' : 'pa-delta-flat'}`}>{k.delta}</span>
           </div>
-          <div class="pa-bar"><i class={k.warn ? 'is-warn' : ''} style={`width:${k.bar}%`}></i></div>
         </div>
       ))}
     </div>
@@ -166,9 +165,9 @@ const mine = [
             <g>
               <rect x={cx - barW - 3} y={chartH - hv} width={barW} height={hv} rx="5" fill="#8b9098" />
               <rect x={cx + 3} y={chartH - hr} width={barW} height={hr} rx="5" fill="#3f51b5" />
-              <text x={cx - barW / 2 - 3} y={chartH - hv - 8} text-anchor="middle" font-size="12.5" fill="#22262a" >{visits[i]}</text>
-              <text x={cx + barW / 2 + 3} y={chartH - hr - 8} text-anchor="middle" font-size="12.5" fill="#3f51b5" font-weight="700">{reached[i]}</text>
-              <text x={cx} y={chartH + 24} text-anchor="middle" font-size="13" fill="#5c6166">{m}</text>
+              <text x={cx - barW / 2 - 3} y={chartH - hv - 8} text-anchor="middle" font-size="14" fill="#22262a" >{visits[i]}</text>
+              <text x={cx + barW / 2 + 3} y={chartH - hr - 8} text-anchor="middle" font-size="14" fill="#3f51b5" font-weight="700">{reached[i]}</text>
+              <text x={cx} y={chartH + 24} text-anchor="middle" font-size="14" fill="#5c6166">{m}</text>
             </g>
           );
         })}
@@ -177,9 +176,10 @@ const mine = [
 
     <div class="pa-card">
       <h2 class="pa-h2">今月の見どころ</h2>
+      <p class="pa-lead">上の数字から読み取れることです。</p>
 
       <div class="pa-insight">
-        <div><span class="pa-insight-v">47.7%</span><span class="pa-insight-l">空室情報まで進んだ割合</span></div>
+        <p class="pa-insight-l"><strong>空室情報まで進んだ割合</strong></p>
         <p>
           訪問された方の約半数が、空室情報のページまで進んでいます。
           最も見られている情報のため、更新が止まると影響が大きい項目です。
@@ -187,7 +187,7 @@ const mine = [
       </div>
 
       <div class="pa-insight" style="background:#fdf4e6">
-        <div><span class="pa-insight-v" style="color:#8a5a00">68%</span><span class="pa-insight-l">スマートフォンからの閲覧</span></div>
+        <p class="pa-insight-l"><strong>スマートフォンからの閲覧</strong></p>
         <p>
           ご家族の多くはスマートフォンでご覧になっています。
           写真は横向きより縦向きのほうが見やすく表示されます。
