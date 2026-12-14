@@ -2212,6 +2212,9 @@
    auto-phrase は文節の切れ目で折り返す（対応しないブラウザでは従来どおり）。 */
 .pl { word-break: auto-phrase; }
 .pl :is(h1, h2, h3, h4, .pl-sec-lead, .pl-tile-sub, .pl-hs-tag, .pl-hs-line-name) { text-wrap: balance; }
+/* 見出しの下の説明文で、改行位置をゼロ幅スペースで指定した物は、その位置だけで改行する（2026-12-14。ショートステイが「大」の390pxで「外出の／間、」と折れていたため）。
+   一つの区切りが行に収まらないときは overflow-wrap で途中でも折る。 */
+.pl .pl-sec-lead.is-phrased { word-break: keep-all; overflow-wrap: anywhere; }
 .pl :is(p, li, dd) { text-wrap: pretty; }
 
 /* ショートステイの医療行為の表：スマホ幅では横にスクロールさせず、項目と可否を1行目、条件を2行目に積む */

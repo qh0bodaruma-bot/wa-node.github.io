@@ -56,7 +56,7 @@ const flowClass = flowSteps.length <= 4 ? `pl-hs-flow pl-hs-flow-${flowSteps.len
   <section class="pl-sec pl-sec-tight">
     <div class="pl-wrap">
       <h1 class="pl-h1" style="font-size:calc(clamp(1.7rem,4vw,2.4rem) * var(--pl-fs))">{heroTitle}</h1>
-      <p class="pl-sec-lead">{heroLead}</p>
+      <p class={heroLead.includes("​") ? "pl-sec-lead is-phrased" : "pl-sec-lead"}>{heroLead}</p>
       {/* 要点の数字・図など、ページ固有の差し込み。指定がなければ何も出ない */}
       <slot name="hero-facts" />
       <nav class="pl-hs-jump" aria-label="このページの内容">
