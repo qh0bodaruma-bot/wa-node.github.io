@@ -14,18 +14,36 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
       <a href="/case-studies/reservation-operations/">設計意図を見る →</a>
     </div>
 
-    <section class="ops-head">
+    <section class="ops-head" aria-labelledby="ops-title">
       <div class="ops-shell ops-head__grid">
-        <div>
+        <h1 id="ops-title" class="ops-head__copy"><span>からだの声を、</span><span>ゆっくり聞く。</span></h1>
+        <div class="ops-head__photos" aria-hidden="true">
+          <div class="photo photo--main"></div>
+          <div class="photo photo--sub"></div>
+        </div>
+        <div class="ops-head__info">
           <p class="kicker">RESERVATION OPERATIONS DEMO</p>
-          <h1>予約する人と、受ける人。<br />両方の画面をつなぐ。</h1>
-          <p>小規模サロンを想定し、空き枠選択、予約受付、店舗側の確認、状態変更、CSV出力までを一つのデモにしました。</p>
+          <p class="ops-head__store">みなも整体サロン<small>架空店舗</small></p>
+          <p class="ops-head__lead">はじめての方も、空いている日時を見て、そのまま予約できます。予約を受けた店舗側の確認・状態の更新・CSV出力まで、二つの画面をこのページで試せます。</p>
+          <table class="ops-hours">
+            <caption>営業時間</caption>
+            <thead><tr><th scope="col">時間</th>{['月','火','水','木','金','土','日'].map((d) => <th scope="col">{d}</th>)}</tr></thead>
+            <tbody><tr><th scope="row">10:00–18:00</th>{['●','●','●','－','●','●','●'].map((v) => <td>{v === '●' ? <span aria-label="営業">●</span> : <span aria-label="定休">－</span>}</td>)}</tr></tbody>
+          </table>
+          <p class="ops-hours__note">木曜定休・駅から徒歩5分想定</p>
         </div>
-        <div class="ops-head__visual" aria-label="予約画面と管理画面の関係">
-          <div><MaterialIcon name="calendar_add_on" /><strong>予約受付</strong><small>日時・メニューを選択</small></div>
-          <MaterialIcon name="sync_alt" />
-          <div><MaterialIcon name="dashboard" /><strong>店舗管理</strong><small>確認・更新・出力</small></div>
-        </div>
+      </div>
+    </section>
+
+    <section class="ops-flow" aria-labelledby="ops-flow-title">
+      <div class="ops-shell">
+        <h2 id="ops-flow-title">予約のあとの流れ</h2>
+        <ol>
+          <li><b>01</b><strong>メニューと日時を選ぶ</strong><small>料金と所要時間を見て、空いている枠から選びます。</small></li>
+          <li><b>02</b><strong>店舗が予約を確認</strong><small>店舗側の画面で受付待ちから確認済みへ更新します。</small></li>
+          <li><b>03</b><strong>当日、来店</strong><small>来店済みにすると、業務用にCSVで書き出せます。</small></li>
+        </ol>
+        <p class="ops-flow__hint">下の「お客様の予約」と「店舗管理」を切り替えて、同じ予約を両方の画面で確かめられます。</p>
       </div>
     </section>
 
@@ -133,50 +151,68 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
 </BaseLayout>
 
 <style>
-  .ops-demo { --ink:#182724; --muted:#66736f; --teal:#135b62; --green:#2f846b; --red:#c9473d; --line:#d4dfdb; --surface:#f4f7f5; background:#fff; color:var(--ink); }
+  .ops-demo { --ink:#2b3633; --muted:#6a736f; --teal:#4b665f; --green:#4b665f; --red:#4b665f; --warn:#9a5442; --line:#ddd8cc; --surface:#f7f4ec; --kinari:#f7f4ec; background:var(--kinari); color:var(--ink); }
   .ops-shell { width:min(1280px,calc(100% - 40px)); margin:0 auto; }
-  .demo-notice { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:10px max(20px,calc((100vw - 1280px)/2)); background:#162d32; color:#fff; font-size:.78rem; }
-  .demo-notice span { padding:4px 9px; background:#c9473d; font-weight:900; }
+  .demo-notice { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:10px max(20px,calc((100vw - 1280px)/2)); background:#2b3633; color:#fff; font-size:.78rem; }
+  .demo-notice span { padding:4px 9px; background:#4b665f; font-weight:900; }
   .demo-notice p { margin:0; color:#dce6e4; }
   .demo-notice a { color:#fff; font-weight:800; text-decoration:underline; text-underline-offset:4px; }
-  .ops-head { padding:68px 0; background:linear-gradient(135deg,#f0f6f3,#fff 55%,#f8eee9); border-bottom:1px solid var(--line); }
-  .ops-head__grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(420px,.8fr); gap:64px; align-items:center; }
-  .kicker { margin:0 0 10px; color:var(--red); font-size:.76rem; font-weight:900; letter-spacing:0; }
+  .ops-head { padding:72px 0 64px; background:var(--kinari); }
+  .ops-head__grid { display:grid; grid-template-columns:auto minmax(0,1.1fr) minmax(320px,.9fr); gap:clamp(28px,4vw,64px); align-items:start; }
+  .ops-head__copy { margin:0; writing-mode:vertical-rl; font-family:'Shippori Mincho',serif; font-size:clamp(2.2rem,3.6vw,3.2rem); font-weight:600; line-height:1.7; letter-spacing:.14em; color:var(--teal); }
+  .ops-head__copy span { display:block; }
+  .ops-head__copy span + span { margin-top:3.2em; }
+  .ops-head__photos { display:grid; grid-template-columns:1fr .55fr; gap:14px; align-items:end; }
+  .ops-head__photos .photo { border-radius:4px; background:url('/portfolio-lp/images/hero_sekkotsu.webp') center/cover no-repeat; }
+  .photo--main { aspect-ratio:4/5; background-position:62% center !important; }
+  .photo--sub { aspect-ratio:3/4; background-position:12% 70% !important; background-size:260% !important; margin-bottom:-28px; }
+  .kicker { margin:0 0 18px; color:var(--teal); font-size:.72rem; font-weight:800; letter-spacing:.16em; }
   h1,h2,h3,p { letter-spacing:0; }
-  .ops-head h1 { margin:0; font-family:'Shippori Mincho',serif; font-size:4.2rem; line-height:1.25; }
-  .ops-head__grid > div:first-child > p:last-child { max-width:760px; margin:22px 0 0; color:var(--muted); line-height:1.9; }
-  .ops-head__visual { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; }
-  .ops-head__visual > div { display:grid; min-height:184px; place-items:center; padding:22px; border:1px solid var(--line); background:#fff; text-align:center; box-shadow:0 16px 40px rgba(19,91,98,.08); }
-  .ops-head__visual > div .material-icon { font-size:2.4rem; color:var(--teal); }
-  .ops-head__visual strong,.ops-head__visual small { display:block; }
-  .ops-head__visual small { color:var(--muted); }
-  .ops-head__visual > .material-icon { color:var(--red); }
-  .ops-workspace { padding:48px 0 100px; background:#edf2f0; }
-  .workspace-tabs { display:flex; gap:4px; border-bottom:1px solid #bfcfca; }
+  .ops-head__store { margin:0; font-family:'Shippori Mincho',serif; font-size:1.7rem; font-weight:600; }
+  .ops-head__store small { margin-left:10px; color:var(--muted); font-family:inherit; font-size:.8rem; font-weight:500; }
+  .ops-head__lead { margin:16px 0 28px; color:var(--muted); font-size:.95rem; line-height:2; }
+  .ops-hours { width:100%; border-collapse:collapse; font-size:.82rem; text-align:center; background:#fff; }
+  .ops-hours caption { text-align:left; padding-bottom:8px; font-weight:800; }
+  .ops-hours th,.ops-hours td { padding:9px 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .ops-hours thead th { color:var(--muted); font-weight:600; }
+  .ops-hours tbody th { text-align:left; padding-left:10px; font-weight:700; white-space:nowrap; }
+  .ops-hours td span { color:var(--teal); }
+  .ops-hours__note { margin:10px 0 0; color:var(--muted); font-size:.8rem; }
+  .ops-flow { padding:56px 0 64px; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .ops-flow h2 { margin:0 0 32px; font-family:'Shippori Mincho',serif; font-size:1.6rem; font-weight:600; }
+  .ops-flow ol { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative; }
+  .ops-flow ol::before { content:''; position:absolute; top:36px; left:36px; right:calc(33.3% - 36px); height:1px; background:var(--line); }
+  .ops-flow li { position:relative; display:grid; grid-template-columns:72px 1fr; gap:4px 18px; align-items:center; }
+  .ops-flow b { grid-row:1/3; width:72px; height:72px; display:grid; place-items:center; border:1px solid var(--teal); border-radius:50%; background:var(--kinari); color:var(--teal); font-family:'Shippori Mincho',serif; font-size:1.05rem; }
+  .ops-flow strong { align-self:end; font-size:1rem; }
+  .ops-flow small { align-self:start; color:var(--muted); font-size:.82rem; line-height:1.7; }
+  .ops-flow__hint { margin:28px 0 0; color:var(--muted); font-size:.85rem; }
+  .ops-workspace { padding:48px 0 100px; background:var(--kinari); }
+  .workspace-tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); }
   .workspace-tabs button { min-height:52px; padding:0 22px; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; border-bottom:0; background:transparent; color:#53635f; font:inherit; font-weight:800; cursor:pointer; }
-  .workspace-tabs button[aria-selected='true'] { border-color:#bfcfca; background:#fff; color:var(--teal); }
-  .workspace-panel { min-height:720px; border:1px solid #bfcfca; border-top:0; background:#fff; }
+  .workspace-tabs button[aria-selected='true'] { border-color:var(--line); background:#fff; color:var(--teal); }
+  .workspace-panel { min-height:720px; border:1px solid var(--line); border-top:0; background:#fff; }
   .workspace-panel[hidden] { display:none; }
   .booking-panel { display:grid; grid-template-columns:360px minmax(0,1fr); }
-  .booking-brand { background:#16383b; color:#fff; }
-  .booking-brand__image { aspect-ratio:4/3; background:linear-gradient(0deg,rgba(22,56,59,.25),rgba(22,56,59,.08)),url('/portfolio-lp/images/hero_sekkotsu.webp') center/cover no-repeat; }
+  .booking-brand { background:#eef0ea; color:var(--ink); border-right:1px solid var(--line); }
+  .booking-brand__image { aspect-ratio:4/3; background:url('/portfolio-lp/images/hero_sekkotsu.webp') center/cover no-repeat; }
   .booking-brand > div:last-child { padding:32px; }
-  .booking-brand span { color:#a7d0c3; font-size:.75rem; font-weight:900; }
-  .booking-brand h2 { margin:8px 0 12px; font-size:1.75rem; }
-  .booking-brand p { color:#d5e0de; line-height:1.75; }
+  .booking-brand span { color:var(--teal); font-size:.75rem; font-weight:900; }
+  .booking-brand h2 { margin:8px 0 12px; font-family:'Shippori Mincho',serif; font-size:1.75rem; font-weight:600; }
+  .booking-brand p { color:var(--muted); line-height:1.75; }
   .booking-brand dl { margin:28px 0 0; }
-  .booking-brand dl div { display:grid; grid-template-columns:78px 1fr; gap:10px; padding:12px 0; border-top:1px solid rgba(255,255,255,.18); }
-  .booking-brand dt { color:#a7d0c3; }
+  .booking-brand dl div { display:grid; grid-template-columns:78px 1fr; gap:10px; padding:12px 0; border-top:1px solid var(--line); }
+  .booking-brand dt { color:var(--teal); }
   .booking-brand dd { margin:0; }
   .booking-form { padding:38px clamp(24px,5vw,64px); }
   fieldset { margin:0 0 38px; padding:0; border:0; }
   legend { display:flex; align-items:center; gap:10px; margin-bottom:16px; font-size:1.08rem; font-weight:900; }
-  legend span { display:grid; width:30px; height:30px; place-items:center; background:var(--teal); color:#fff; font-size:.8rem; }
+  legend span { display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--teal); color:#fff; font-size:.8rem; }
   .service-options { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .service-option { min-height:112px; padding:16px; display:grid; grid-template-columns:auto 1fr auto; gap:11px; align-items:start; border:1px solid var(--line); background:#fff; color:var(--ink); text-align:left; cursor:pointer; }
   .service-option > .material-icon:first-child { color:var(--teal); }
   .service-option > .material-icon:last-child { color:#cad4d1; }
-  .service-option.is-selected { border:2px solid var(--green); background:#eff8f4; }
+  .service-option.is-selected { border:2px solid var(--green); background:#eef0ea; }
   .service-option.is-selected > .material-icon:last-child { color:var(--green); font-variation-settings:'FILL' 1; }
   .service-option strong,.service-option small { display:block; }
   .service-option small { margin-top:6px; color:var(--muted); }
@@ -189,21 +225,21 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
   .date-option.is-selected small { color:#d8e7e7; }
   .name-field { display:grid; gap:8px; max-width:420px; font-weight:800; }
   .name-field input { min-height:50px; padding:0 13px; border:1px solid #9eb2ac; font:inherit; }
-  .name-field input:focus { outline:3px solid rgba(19,91,98,.18); border-color:var(--teal); }
-  .privacy-warning { display:flex; align-items:center; gap:7px; margin:10px 0 0; color:var(--red); font-size:.8rem; }
-  .booking-summary { display:grid; grid-template-columns:1fr 1fr auto; gap:20px; align-items:center; padding:22px; background:#edf5f2; border-left:4px solid var(--green); }
+  .name-field input:focus { outline:3px solid rgba(75,102,95,.2); border-color:var(--teal); }
+  .privacy-warning { display:flex; align-items:center; gap:7px; margin:10px 0 0; color:var(--warn); font-size:.8rem; }
+  .booking-summary { display:grid; grid-template-columns:1fr 1fr auto; gap:20px; align-items:center; padding:22px; background:#eef0ea; border-left:4px solid var(--green); }
   .booking-summary span,.booking-summary strong,.booking-summary small { display:block; }
   .booking-summary span { color:var(--muted); font-size:.72rem; }
   .booking-summary small { color:var(--muted); }
   .booking-summary button,.booking-complete button,#open-admin,.admin-actions button { min-height:48px; padding:0 17px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; background:var(--red); color:#fff; font:inherit; font-weight:900; cursor:pointer; }
-  .form-status { min-height:24px; margin:12px 0 0; color:var(--red); font-weight:800; }
+  .form-status { min-height:24px; margin:12px 0 0; color:var(--warn); font-weight:800; }
   .booking-complete { grid-column:2; align-self:center; padding:60px; text-align:center; }
   .booking-complete > .material-icon { font-size:4rem; color:var(--green); font-variation-settings:'FILL' 1; }
   .booking-complete h2 { font-size:2rem; }
   .booking-complete p { color:var(--muted); }
   .booking-complete > div { display:flex; justify-content:center; gap:10px; margin-top:24px; }
   #book-again { background:#fff; border:1px solid var(--teal); color:var(--teal); }
-  .admin-panel { padding:34px; background:#f7f9f8; }
+  .admin-panel { padding:34px; background:#fbfaf6; }
   .admin-toolbar { display:flex; justify-content:space-between; gap:24px; align-items:center; padding-bottom:24px; border-bottom:1px solid var(--line); }
   .admin-toolbar span { color:var(--teal); font-size:.72rem; font-weight:900; letter-spacing:0; }
   .admin-toolbar h2 { margin:3px 0 0; }
@@ -221,36 +257,39 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
   .status-filters button { min-height:38px; padding:0 12px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
   .status-filters button.is-active { background:var(--teal); border-color:var(--teal); color:#fff; }
   .reservation-list { display:grid; gap:8px; }
-  .reservation-row { display:grid; grid-template-columns:120px minmax(180px,1fr) minmax(220px,1.3fr) 110px auto; gap:18px; align-items:center; padding:16px 18px; border:1px solid var(--line); background:#fff; }
-  .reservation-row time,.reservation-row strong,.reservation-row small { display:block; }
-  .reservation-row time { color:var(--teal); font-weight:900; }
-  .reservation-row small { color:var(--muted); }
-  .status-badge { width:fit-content; padding:5px 8px; background:#f4ead4; color:#795b19; font-size:.72rem; font-weight:900; }
-  .status-badge.confirmed { background:#dcefea; color:#1f6956; }
-  .status-badge.completed { background:#e6eaec; color:#49585e; }
-  .status-badge.cancelled { background:#f5dddd; color:#9c352f; }
-  .row-actions { display:flex; gap:5px; }
-  .row-actions button { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); background:#fff; color:var(--teal); cursor:pointer; }
-  .row-actions button:last-child { color:var(--red); }
-  .empty-state { padding:42px; border:1px dashed #adc0ba; background:#fff; color:var(--muted); text-align:center; }
+  :global(.reservation-row) { display:grid; grid-template-columns:120px minmax(180px,1fr) minmax(220px,1.3fr) 110px auto; gap:18px; align-items:center; padding:16px 18px; border:1px solid var(--line); background:#fff; }
+  :global(.reservation-row time),:global(.reservation-row strong),:global(.reservation-row small) { display:block; }
+  :global(.reservation-row time) { color:var(--teal); font-weight:900; }
+  :global(.reservation-row small) { color:var(--muted); }
+  :global(.status-badge) { width:fit-content; padding:5px 8px; background:#f4ead4; color:#795b19; font-size:.72rem; font-weight:900; }
+  :global(.status-badge.confirmed) { background:#e3e9e4; color:#3c5750; }
+  :global(.status-badge.completed) { background:#e6eaec; color:#49585e; }
+  :global(.status-badge.cancelled) { background:#f5dddd; color:#9c352f; }
+  :global(.row-actions) { display:flex; gap:5px; }
+  :global(.row-actions button) { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); background:#fff; color:var(--teal); cursor:pointer; }
+  :global(.row-actions button:last-child) { color:var(--warn); }
+  :global(.empty-state) { padding:42px; border:1px dashed var(--line); background:#fff; color:var(--muted); text-align:center; }
   .admin-status { min-height:24px; color:var(--teal); font-weight:800; }
   @media (max-width:1050px) {
-    .ops-head__grid { grid-template-columns:1fr; }
-    .ops-head h1 { font-size:3.45rem; }
+    .ops-head__grid { grid-template-columns:auto 1fr; }
+    .ops-head__info { grid-column:1/-1; }
     .booking-panel { grid-template-columns:300px 1fr; }
     .service-options { grid-template-columns:1fr; }
     .booking-summary { grid-template-columns:1fr 1fr; }
     .booking-summary button { grid-column:1/-1; }
-    .reservation-row { grid-template-columns:100px 1fr 1fr; }
-    .reservation-row .status-badge,.reservation-row .row-actions { grid-column:auto; }
+    :global(.reservation-row) { grid-template-columns:100px 1fr 1fr; }
+    :global(.reservation-row .status-badge),:global(.reservation-row .row-actions) { grid-column:auto; }
   }
   @media (max-width:760px) {
     .demo-notice { grid-template-columns:1fr; padding:12px 20px; gap:7px; }
     .ops-shell { width:min(100% - 24px,1280px); }
     .ops-head { padding:56px 0; }
-    .ops-head h1 { font-size:2.45rem; }
-    .ops-head__visual { grid-template-columns:1fr; }
-    .ops-head__visual > .material-icon { transform:rotate(90deg); }
+    .ops-head__grid { grid-template-columns:auto 1fr; gap:18px; }
+    .ops-head__copy { font-size:1.7rem; }
+    .ops-head__photos { grid-template-columns:1fr; }
+    .photo--sub { display:none; }
+    .ops-flow ol { grid-template-columns:1fr; gap:18px; }
+    .ops-flow ol::before { top:36px; bottom:36px; left:36px; right:auto; width:1px; height:auto; }
     .workspace-tabs { display:grid; grid-template-columns:1fr 1fr; }
     .workspace-tabs button { justify-content:center; padding:0 10px; }
     .booking-panel { display:block; }
@@ -266,15 +305,15 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
     .admin-panel { padding:20px 14px; }
     .admin-toolbar,.admin-list-head { align-items:flex-start; flex-direction:column; }
     .admin-stats { grid-template-columns:repeat(2,1fr); }
-    .reservation-row { grid-template-columns:1fr 1fr; gap:12px; }
-    .reservation-row > div:nth-child(3) { grid-column:1/-1; }
+    :global(.reservation-row) { grid-template-columns:1fr 1fr; gap:12px; }
+    :global(.reservation-row > div:nth-child(3)) { grid-column:1/-1; }
   }
   @media (max-width:480px) {
     .booking-brand { grid-template-columns:1fr; }
     .booking-brand__image { aspect-ratio:16/7; }
     .admin-stats { grid-template-columns:1fr; }
-    .reservation-row { grid-template-columns:1fr; }
-    .reservation-row > div:nth-child(3),.reservation-row .status-badge,.reservation-row .row-actions { grid-column:auto; }
+    :global(.reservation-row) { grid-template-columns:1fr; }
+    :global(.reservation-row > div:nth-child(3)),:global(.reservation-row .status-badge),:global(.reservation-row .row-actions) { grid-column:auto; }
   }
 </style>
 
