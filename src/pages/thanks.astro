@@ -1,21 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MaterialIcon from '../components/MaterialIcon.astro';
+import '../styles/japanese-page-intros.css';
 import { consultationMinutes } from '../data/services';
 ---
 
 <BaseLayout noindex={true} title="お問い合わせありがとうございます｜和-Node" description="お問い合わせの送信が完了しました。内容を確認し、担当者より折り返しご連絡いたします。">
   <main id="main" class="thanks-page">
-    <div class="container">
-      <div class="thanks-card">
-        <div class="icon-wrap">
-          <MaterialIcon name="task_alt" class="check-icon" />
-        </div>
+    <header class="wa-page-intro">
+      <div>
         <h1>送信ありがとうございました。</h1>
         <p class="desc">
           お問い合わせを受け付けました。<br/>
           内容を確認し、通常2営業日以内にメールでご連絡します。
         </p>
+      </div>
+    </header>
+    <div class="container">
+      <div class="thanks-card">
 
         <div class="thanks-flow">
           <h2>送信完了後の流れ</h2>
@@ -56,10 +57,9 @@ import { consultationMinutes } from '../data/services';
 </BaseLayout>
 
 <style>
-  .thanks-page { min-height: 80vh; display: flex; align-items: center; padding: 100px 0; }
+  .thanks-page { min-height: 80vh; }
   .thanks-card {
-    max-width: 700px; margin: 0 auto; background: #fff; border: 1px solid var(--line);
-    border-radius: 48px; padding: 80px 40px; text-align: center; box-shadow: var(--shadow);
+    max-width: 1120px; margin: 0 auto; padding: 48px 0 72px; text-align: left;
   }
   .icon-wrap { width: 100px; height: 100px; background: rgba(15, 76, 92, 0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; color: #0f4c5c; }
   .check-icon { font-size: 60px; }

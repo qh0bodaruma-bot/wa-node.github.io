@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 
 const pageTitle = "ホームページ制作 特別モニター受付終了｜和-Node";
 const pageDescription = "和-Nodeの特別モニター企画は受付を終了しました。通常の制作相談は無料相談フォームから承ります。";
@@ -7,10 +8,14 @@ const pageDescription = "和-Nodeの特別モニター企画は受付を終了�
 
 <BaseLayout title={pageTitle} description={pageDescription} noindex={true}>
   <main id="main" class="closed-page">
-    <section class="section">
-      <div class="closed-card">
+    <header class="wa-page-intro">
+      <div>
         <p class="eyebrow">Applications Closed</p>
         <h1>特別モニターの受付は終了しました</h1>
+      </div>
+    </header>
+    <section class="section">
+      <div class="closed-card">
         <p>
           このページでご案内していた特別モニター企画は終了しました。
           旧企画の条件による申込みは受け付けておらず、このページから個人情報が外部フォームサービスへ送信されることもありません。
@@ -27,9 +32,9 @@ const pageDescription = "和-Nodeの特別モニター企画は受付を終了�
 
 <style>
   .closed-page { min-height: 70vh; background: #fdfcf9; }
-  .closed-card { max-width: 760px; margin: 60px auto; padding: 44px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 24px; }
-  h1 { margin: 12px 0 26px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.35; }
+  .closed-card { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 64px; }
+  .closed-card > p { max-width: 40em; }
   .closed-card > p:not(.eyebrow) { line-height: 1.9; }
-  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-  @media (max-width: 600px) { .closed-card { margin: 30px auto; padding: 30px 22px; } .actions { display: grid; } }
+  .actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  @media (max-width: 600px) { .closed-card { padding: 32px 0 48px; } .actions { display: grid; } }
 </style>

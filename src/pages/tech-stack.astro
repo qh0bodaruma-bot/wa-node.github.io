@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import BrandMovie from '../components/BrandMovie.astro';
 import MaterialIcon from '../components/MaterialIcon.astro';
 import {
@@ -37,7 +38,7 @@ const structuredData = [
 <BaseLayout noindex={true} title={title} description={description} image={image} structuredData={structuredData}>
   <main id="main" class="tech-page">
     <!-- Hero Section -->
-    <section class="tech-hero section">
+    <section class="wa-page-intro tech-hero section">
       <div class="container narrow reveal">
         <div class="eyebrow">Technology & Architecture</div>
         <h1>和-Nodeを支える<br/><span class="text-accent">テクノロジー</span></h1>

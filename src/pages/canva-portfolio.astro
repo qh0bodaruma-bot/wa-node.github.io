@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import {
   createBreadcrumbSchema,
   createWebPageSchema,
@@ -78,7 +79,7 @@ const notes = [
 <BaseLayout noindex={true} title={title} description={description} image={image} structuredData={structuredData}>
   <main id="main" class="canva-page">
 
-    <section class="section canva-hero">
+    <section class="wa-page-intro section canva-hero">
       <div class="container narrow">
         <span class="eyebrow">Canva Design Samples</span>
         <h1>同じ内容で、印象はここまで変わる。</h1>
