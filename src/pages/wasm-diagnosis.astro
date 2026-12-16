@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import {
   createBreadcrumbSchema,
   createWebPageSchema,
@@ -42,7 +43,7 @@ const buildPoints = [
 
 <BaseLayout noindex={true} title={title} description={description} structuredData={structuredData}>
   <main id="main" class="wasm-lab" data-glossary-skip>
-    <section class="lab-hero">
+    <section class="wa-page-intro lab-hero">
       <div class="lab-container">
         <p class="lab-kicker">WebAssembly Demo</p>
         <h1>伝わり方と読みやすさを、ブラウザ内で即診断。</h1>

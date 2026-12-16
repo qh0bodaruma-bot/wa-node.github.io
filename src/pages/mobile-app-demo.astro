@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import MaterialIcon from '../components/MaterialIcon.astro';
 import { flowSubscriptions, flowPaidTotal, flowProjectedTotal, flowPaidBreakdown, flowSampleDay, flowMonthlyHistory, demoYen } from '../data/flowDemo';
 const trial = flowSubscriptions.find(item => item.trial)!;
@@ -20,7 +21,7 @@ const description = 'ペット健康手帳とサブスク管理アプリFlowの�
       </div>
     </section>
 
-    <section class="demo-hero">
+    <section class="wa-page-intro demo-hero">
       <div class="demo-shell demo-hero__grid">
         <div class="demo-hero__copy">
           <p class="eyebrow">MOBILE APP INTERACTIVE DEMO</p>
