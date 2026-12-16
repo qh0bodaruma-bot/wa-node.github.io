@@ -23,7 +23,7 @@ export const workCatalog: WorkItem[] = [
       en: 'Scan a QR code that changes every 30 seconds to earn a point, with a once-a-day limit and a reward ticket at five points. The demo is in Japanese.',
       fr: 'Scanner un QR code renouvelé toutes les 30 secondes pour gagner un point, avec une limite quotidienne et un bon à cinq points. Démo en japonais.',
     },
-    href: '/cafe-point-card-demo/index.html', image: '', id: 'work-25', featured: false,
+    href: '/cafe-point-card-demo/index.html', image: '/images/works/captures/work-25.webp', id: 'work-25', featured: false,
   },
   {
     "category": "line",
