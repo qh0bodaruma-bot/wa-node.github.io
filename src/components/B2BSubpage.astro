@@ -15,7 +15,7 @@ const { page, index } = Astro.props;
   </div>
 </header>
 
-<section class="b2b-section">
+<section class="b2b-section navy">
   <div class="b2b-container">
     <span class="b2b-eyebrow">SCOPE</span>
     <h2 class="b2b-section-title">相談内容を、三つの入口に整理。</h2>
@@ -53,6 +53,6 @@ const { page, index } = Astro.props;
 <section class="b2b-note-band">
   <div class="b2b-container b2b-note-inner">
     <div><h2>次に確認することを、一緒に整理します。</h2><p>初回相談だけで発注を決める必要はありません。</p></div>
-    <a class="b2b-button orange" href="/portfolio-b2b/contact/"><MaterialIcon name="mail" />{page.ctaLabel}</a>
+    <a class="b2b-button" href="/portfolio-b2b/contact/">{page.ctaLabel}<MaterialIcon name="arrow_forward" /></a>
   </div>
 </section>
