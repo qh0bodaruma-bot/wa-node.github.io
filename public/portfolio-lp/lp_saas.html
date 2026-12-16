@@ -5,363 +5,327 @@
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【ポートフォリオ】TaskFlow AI | AIタスク管理SaaS</title>
-<meta name="description" content="和-NodeによるSaaS製品・ITサービス向けランディングページの制作サンプルです。先進的なテック感のあるデザインと、機能の優位性を論理的に伝えるコンバージョン重視の構成をご確認いただけます。">
+<title>【ポートフォリオ】TaskFlow | チームのタスク整理SaaS</title>
+<meta name="description" content="和-NodeによるSaaS・ITサービス向けランディングページの制作サンプルです。効果を短く言い切る最初の画面、課題から解決への流れ、ページ上で触れる小さな操作デモで構成しています。">
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_saas.html">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+/* 白・墨・青の3色。手本：KAGAMI（LP-31）の効果を1文で言い切る最初の画面、
+   Studio.Business（LP-10）の「効果→導入ロゴ→数字→課題→解決」の並び、シフオラ（LP-27）の操作体験 */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#040d1a;--bg2:#071225;--cyan:#00d4ff;--cyan2:#00aacc;--purple:#7c3aed;--glass:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.08);--text:#e8f0fe;--muted:#7090b0;}
+:root{--ink:#16191f;--muted:#5d6470;--blue:#1f5bd8;--blue-ink:#16449f;--pale:#f3f5f8;--line:#e2e6ec;}
 html{scroll-behavior:smooth;}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.8;letter-spacing:.02em;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+.shell{width:min(1120px,calc(100% - 48px));margin:0 auto;}
+.sample-bar{background:var(--ink);color:#d9dde4;font-size:12px;text-align:center;padding:7px 16px;}
+.sample-bar a{color:#fff;margin-left:10px;}
 
-.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#6200ea,#aa00ff);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px 16px;letter-spacing:0.04em;}
-.portfolio-banner span{background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:4px;margin-right:8px;font-size:10px;}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);}
+header .shell{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--blue);position:relative;}
+.logo i::after{content:'';position:absolute;left:7px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+header nav{display:flex;gap:28px;font-size:14px;}
+header nav a{text-decoration:none;color:var(--muted);}
+header nav a:hover{color:var(--ink);}
+.head-actions{display:flex;gap:10px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:8px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-blue:hover{background:var(--blue-ink);}
+.btn-line{border-color:var(--ink);color:var(--ink);background:#fff;}
+.btn-line:hover{background:var(--pale);}
+.btn-small{min-height:40px;padding:0 16px;font-size:14px;}
 
-.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 600px 400px at 20% 20%,rgba(0,212,255,0.07) 0%,transparent 70%),radial-gradient(ellipse 500px 400px at 80% 70%,rgba(124,58,237,0.09) 0%,transparent 70%);}
+/* 最初の画面 */
+.hero{padding:72px 0 64px;}
+.hero .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;}
+.hero-tag{display:inline-block;margin-bottom:22px;padding:4px 12px;border-radius:999px;background:var(--pale);color:var(--blue);font-size:13px;font-weight:700;}
+.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.3;font-weight:700;letter-spacing:.01em;}
+.hero h1 span{display:block;white-space:nowrap;}
+.hero h1 em{font-style:normal;color:var(--blue);}
+.hero-lead{margin:24px 0 32px;color:var(--muted);font-size:16px;max-width:30em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.hero-note{margin-top:14px;color:var(--muted);font-size:13px;}
 
-nav{position:fixed;top:33px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:14px 56px;background:rgba(4,13,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
-.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color 0.3s;}
-.nav-links a:hover{color:var(--text);}
-.nav-btns{display:flex;gap:10px;}
-.btn-ghost{border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:8px;font-size:13px;text-decoration:none;transition:all 0.3s;}
-.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
-.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--bg);padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.3s;}
-.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,255,0.4);}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--cyan);}
-.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(4,13,26,0.98);z-index:9998;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{color:var(--text);font-size:20px;text-decoration:none;font-family:'Space Grotesk',sans-serif;}
-.mobile-menu-close{position:absolute;top:48px;right:22px;font-size:26px;color:var(--cyan);cursor:pointer;background:none;border:none;}
+/* 製品画面の見本（CSSで作成） */
+.app{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 30px 60px -30px rgba(22,25,31,.35);overflow:hidden;}
+.app-top{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--pale);}
+.app-top b{width:9px;height:9px;border-radius:50%;background:#cfd5de;}
+.app-top span{margin-left:10px;font-size:12px;color:var(--muted);}
+.app-body{display:grid;grid-template-columns:128px 1fr;min-height:320px;}
+.app-side{padding:16px 12px;border-right:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:8px;align-content:start;}
+.app-side strong{color:var(--ink);}
+.app-side .on{color:var(--blue);font-weight:700;}
+.app-main{padding:18px;}
+.app-main h3{font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.app-main h3 small{font-weight:400;color:var(--muted);font-size:11px;}
+.task{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:13px;}
+.task i{width:14px;height:14px;border:1.5px solid #aab2bf;border-radius:4px;}
+.task.done i{background:var(--blue);border-color:var(--blue);}
+.task.done span{color:var(--muted);text-decoration:line-through;}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--pale);color:var(--muted);white-space:nowrap;}
+.chip.hi{background:var(--blue);color:#fff;}
+.ai-note{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--pale);font-size:12px;color:var(--muted);}
+.ai-note strong{color:var(--blue);}
 
-/* ヒーロー */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 56px 80px;text-align:center;position:relative;z-index:1;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,212,255,0.3);background:rgba(0,212,255,0.05);padding:5px 15px;border-radius:40px;font-size:12px;color:var(--cyan);margin-bottom:28px;letter-spacing:0.06em;}
-.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.5s infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,6vw,84px);font-weight:700;line-height:1.1;margin-bottom:22px;}
-.hero h1 .grad{background:linear-gradient(135deg,var(--cyan) 0%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.hero-sub{font-size:17px;color:var(--muted);line-height:1.8;max-width:580px;margin:0 auto 44px;}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
-.btn-big{padding:15px 44px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;transition:all 0.3s;display:inline-block;}
-.btn-big.primary{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--bg);box-shadow:0 0 36px rgba(0,212,255,0.28);}
-.btn-big.primary:hover{transform:translateY(-3px);box-shadow:0 0 52px rgba(0,212,255,0.48);}
-.btn-big.secondary{border:1px solid var(--border);color:var(--text);}
-.btn-big.secondary:hover{border-color:var(--cyan);background:rgba(0,212,255,0.05);}
-.hero-note{font-size:12px;color:var(--muted);margin-bottom:60px;}
+/* 導入企業の表示例 */
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;}
+.logos p{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px;}
+.logos ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;font-weight:600;color:#9aa1ad;}
 
-/* ヒーロー背景画像 */
-.hero-img-wrap{width:100%;max-width:900px;margin:0 auto;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 60px rgba(0,212,255,0.07);}
-.hero-img-wrap img{width:100%;height:auto;display:block;border-radius:16px;}
-.hero-img-fallback{width:100%;height:360px;background:linear-gradient(160deg,#071225,#0d2040);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;border:1px solid var(--border);}
-.mock-bar{background:rgba(255,255,255,0.04);padding:10px 18px;display:flex;align-items:center;gap:7px;position:absolute;top:0;left:0;right:0;}
-.dot{width:11px;height:11px;border-radius:50%;}
-.dot.r{background:#ff5f57;}.dot.y{background:#febc2e;}.dot.g{background:#28c840;}
+/* 数字 */
+.stats{padding:56px 0;}
+.stats ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--line);}
+.stats li{padding:8px 28px;border-right:1px solid var(--line);}
+.stats b{display:block;font-size:44px;font-weight:600;line-height:1.2;color:var(--blue);}
+.stats b small{font-size:18px;margin-left:4px;color:var(--ink);}
+.stats span{color:var(--muted);font-size:14px;}
+.stats p{margin-top:14px;font-size:12px;color:var(--muted);}
+
+.section{padding:96px 0;}
+.kicker{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.12em;margin-bottom:12px;}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.45;font-weight:700;}
+.section-lead{margin-top:16px;color:var(--muted);max-width:36em;}
+
+/* 課題→解決 */
+.problems{background:var(--pale);}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.pain article{background:#fff;border-radius:10px;padding:26px;border:1px solid var(--line);}
+.pain b{display:inline-block;margin-bottom:12px;font-size:12px;color:var(--muted);}
+.pain h3{font-size:17px;line-height:1.6;}
+.pain p{margin-top:10px;color:var(--muted);font-size:14px;}
+.pain .arrow{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink);}
+.pain .arrow::before{content:'→ ';color:var(--blue);font-weight:700;}
+
+/* 操作体験 */
+.try .shell{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;}
+.try-box{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff;}
+.try-box label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;}
+.try-row{display:flex;gap:8px;}
+.try-row input{flex:1;min-height:48px;padding:0 14px;border:1px solid #c6ccd6;border-radius:8px;font:inherit;font-size:15px;}
+.try-presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px;}
+.try-presets button{border:1px solid var(--line);background:var(--pale);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer;}
+.try-out{min-height:210px;}
+.try-out .empty{color:var(--muted);font-size:14px;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:8px;}
+.try-note{margin-top:12px;font-size:12px;color:var(--muted);}
 
 /* 機能 */
-.features{padding:110px 56px;position:relative;z-index:1;}
-.features-header{text-align:center;margin-bottom:72px;}
-.section-tag{font-size:11px;letter-spacing:0.22em;color:var(--cyan);display:block;margin-bottom:14px;}
-.features-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:700;margin-bottom:14px;}
-.features-header p{color:var(--muted);font-size:15px;}
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto;}
-.feature-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:36px 28px;transition:all 0.4s;cursor:default;position:relative;overflow:hidden;}
-.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:scaleX(0);transition:transform 0.4s;}
-.feature-card:hover{transform:translateY(-5px);border-color:rgba(0,212,255,0.2);background:rgba(0,212,255,0.03);}
-.feature-card:hover::before{transform:scaleX(1);}
-.feature-icon{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,rgba(0,212,255,0.14),rgba(124,58,237,0.14));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px;}
-.feature-card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;margin-bottom:10px;}
-.feature-card p{font-size:13px;color:var(--muted);line-height:1.8;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--ink);}
+.features-grid article{padding:26px 24px 26px 0;border-bottom:1px solid var(--line);}
+.features-grid article:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line);}
+.features-grid b{font-size:12px;color:var(--blue);}
+.features-grid h3{margin:8px 0 8px;font-size:17px;}
+.features-grid p{color:var(--muted);font-size:14px;}
 
 /* 料金 */
-.pricing{padding:110px 56px;position:relative;z-index:1;}
-.pricing-header{text-align:center;margin-bottom:72px;}
-.pricing-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,50px);font-weight:700;margin-bottom:14px;}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto;}
-.plan-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:36px 28px;transition:all 0.4s;position:relative;}
-.plan-card.featured{border-color:var(--cyan);background:linear-gradient(160deg,rgba(0,212,255,0.07),rgba(124,58,237,0.04));transform:scale(1.04);}
-.plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--bg);font-size:11px;font-weight:700;padding:3px 14px;border-radius:20px;white-space:nowrap;}
-.plan-name{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:7px;}
-.plan-desc{font-size:12px;color:var(--muted);margin-bottom:22px;}
-.plan-price{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;color:var(--cyan);line-height:1;}
-.plan-price small{font-size:13px;font-weight:400;color:var(--muted);}
-.plan-divider{border:none;border-top:1px solid var(--border);margin:22px 0;}
-.plan-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
-.plan-features li{font-size:13px;display:flex;align-items:center;gap:7px;}
-.plan-features li::before{content:'✓';color:var(--cyan);font-weight:700;flex-shrink:0;}
-.plan-features li.no::before{content:'✗';color:var(--muted);}
-.plan-features li.no{color:var(--muted);}
-.plan-cta{display:block;text-align:center;padding:13px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;transition:all 0.3s;}
-.plan-cta.outline{border:1px solid var(--border);color:var(--text);}
-.plan-cta.outline:hover{border-color:var(--cyan);color:var(--cyan);}
-.plan-cta.filled{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--bg);}
-.plan-cta.filled:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,255,0.4);}
-
-/* CTA */
-.cta-section{margin:0 56px 110px;padding:72px;background:linear-gradient(135deg,rgba(0,212,255,0.07),rgba(124,58,237,0.07));border:1px solid rgba(0,212,255,0.18);border-radius:24px;text-align:center;position:relative;z-index:1;overflow:hidden;}
-.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,48px);font-weight:700;margin-bottom:14px;}
-.cta-section p{color:var(--muted);font-size:15px;margin-bottom:36px;}
-
-/* 導入ロゴ帯 */
-.trust-saas{padding:44px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;z-index:1;}
-.trust-saas-label{text-align:center;font-size:11px;letter-spacing:0.22em;color:var(--muted);margin-bottom:22px;}
-.trust-saas-logos{display:flex;gap:32px;justify-content:center;align-items:center;flex-wrap:wrap;}
-.trust-saas-logo{padding:8px 20px;border:1px solid var(--border);border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--muted);letter-spacing:0.06em;transition:all 0.3s;}
-.trust-saas-logo:hover{border-color:var(--cyan);color:var(--cyan);}
+.pricing{background:var(--pale);}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;align-items:start;}
+.plan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;}
+.plan.rec{border:2px solid var(--blue);}
+.plan-label{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:700;color:#fff;background:var(--blue);padding:2px 10px;border-radius:999px;}
+.plan h3{font-size:20px;}
+.plan .desc{color:var(--muted);font-size:13px;}
+.plan .price{margin:18px 0;font-size:34px;font-weight:600;}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:400;}
+.plan ul{list-style:none;border-top:1px solid var(--line);margin-bottom:22px;}
+.plan li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.plan li.no{color:#a5abb5;text-decoration:line-through;}
+.plan .btn{width:100%;}
 
 /* FAQ */
-.faq-saas{padding:110px 56px;position:relative;z-index:1;background:var(--bg2);}
-.faq-saas-inner{max-width:800px;margin:0 auto;}
-.faq-item-t{border-bottom:1px solid var(--border);overflow:hidden;}
-.faq-q-t{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--text);transition:color 0.3s;gap:12px;font-family:'Space Grotesk',sans-serif;}
-.faq-q-t:hover{color:var(--cyan);}
-.faq-icon-t{font-size:20px;color:var(--cyan);transition:transform 0.3s;flex-shrink:0;}
-.faq-item-t.open .faq-icon-t{transform:rotate(45deg);}
-.faq-a-t{font-size:14px;color:var(--muted);line-height:1.9;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
-.faq-item-t.open .faq-a-t{max-height:200px;padding-bottom:20px;}
+.faq .shell{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;}
+.faq details{border-top:1px solid var(--line);padding:20px 0;}
+.faq details:last-child{border-bottom:1px solid var(--line);}
+.faq summary{cursor:pointer;font-weight:700;}
+.faq details p{margin-top:12px;color:var(--muted);font-size:15px;}
 
-/* ページトップ */
-.back-top-t{position:fixed;bottom:32px;right:32px;z-index:500;width:48px;height:48px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--bg);border:none;border-radius:50%;font-size:20px;cursor:pointer;opacity:0;transform:translateY(10px);transition:all 0.3s;display:flex;align-items:center;justify-content:center;font-weight:700;}
-.back-top-t.show{opacity:1;transform:translateY(0);}
-.back-top-t:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,212,255,0.4);}
+.cta{padding:88px 0;background:var(--ink);color:#fff;}
+.cta .shell{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;}
+.cta p{margin-top:10px;color:#b9bfca;}
+.cta .btn-line{background:transparent;border-color:#fff;color:#fff;}
+.cta .btn-line:hover{background:rgba(255,255,255,.1);}
 
-footer{border-top:1px solid var(--border);padding:52px 56px;position:relative;z-index:1;}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
-.footer-logo{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.footer-copy{font-size:12px;color:var(--muted);text-align:right;}
-.footer-produce{font-size:13px;color:var(--cyan);font-weight:700;margin-top:5px;}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);}
+footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;}
+footer a{color:var(--ink);}
 
-/* RESPONSIVE */
-@media(max-width:960px){
-  nav{padding:12px 20px;}
-  .nav-links,.nav-btns{display:none;}
-  .hamburger{display:flex;}
-  .hero{padding:120px 20px 60px;}
-  .features,.pricing,.faq-saas{padding:72px 20px;}
-  .trust-saas{padding:36px 20px;}
-  .features-grid{grid-template-columns:1fr 1fr;}
-  .pricing-grid{grid-template-columns:1fr;}
-  .plan-card.featured{transform:scale(1);}
-  .cta-section{margin:0 20px 72px;padding:48px 24px;}
-  footer{padding:40px 20px;}
-  .footer-inner{flex-direction:column;align-items:flex-start;}
-  .footer-copy{text-align:left;}
-  .back-top-t{bottom:16px;right:16px;width:40px;height:40px;font-size:16px;}
+@media (max-width:900px){
+  header nav{display:none;}
+  .hero .shell,.try .shell,.faq .shell{grid-template-columns:1fr;gap:36px;}
+  .pain,.plans,.features-grid{grid-template-columns:1fr;}
+  .features-grid article,.features-grid article:not(:nth-child(3n+1)){padding:22px 0;border-left:0;}
+  .stats ul{grid-template-columns:1fr;border-left:0;}
+  .stats li{border-right:0;border-bottom:1px solid var(--line);padding:16px 0;}
 }
-@media(max-width:540px){
-  .hero h1{font-size:36px;}
-  .hero-btns{flex-direction:column;align-items:center;}
-  .features-grid{grid-template-columns:1fr;}
-  .hero-img-wrap{border-radius:10px;}
+@media (max-width:560px){
+  .shell{width:min(100% - 32px,1120px);}
+  .head-actions .btn-line{display:none;}
+  .hero h1 span{white-space:normal;}
+  .app-body{grid-template-columns:1fr;}
+  .app-side{display:none;}
+  .try-row{flex-direction:column;}
 }
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
 </style>
 </head>
 <body>
-<div class="mesh"></div>
+<div class="sample-bar">和-Node 制作サンプル｜架空のSaaSを題材にしたLPです。サービス名・料金・数値・企業名はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
 
-<div class="portfolio-banner"><span>PORTFOLIO</span>🎨 ポートフォリオ作品 — 架空のSaaSサービスを題材にしたデザインサンプルです</div>
-
-<nav>
-  <div class="nav-logo">TaskFlow AI</div>
-  <ul class="nav-links">
-    <li><a href="#features">機能</a></li>
-    <li><a href="#pricing">料金</a></li>
-    <li><a href="#cta">無料トライアル</a></li>
-  </ul>
-  <div class="nav-btns">
-    <a href="#" class="btn-ghost">ログイン</a>
-    <a href="#cta" class="btn-cyan">無料で始める</a>
+<header>
+  <div class="shell">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>TaskFlow</a>
+    <nav aria-label="ページ内"><a href="#problems">課題と解決</a><a href="#try">試してみる</a><a href="#features">機能</a><a href="#pricing">料金</a></nav>
+    <div class="head-actions"><a class="btn btn-line btn-small" href="#">ログイン</a><a class="btn btn-blue btn-small" href="#cta">無料で試す</a></div>
   </div>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-</nav>
+</header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" id="menuClose">✕</button>
-  <a href="#features" onclick="closeMobileMenu()">機能</a>
-  <a href="#pricing" onclick="closeMobileMenu()">料金</a>
-  <a href="#cta" onclick="closeMobileMenu()" style="color:var(--cyan)">無料で始める</a>
-</div>
-
-<!-- ヒーロー -->
-<section class="hero">
-  <div class="hero-badge">✨ AIが自動でタスクを整理・優先順位付け</div>
-  <h1>チームの生産性を、<br><span class="grad">AIが底上げする。</span></h1>
-  <p class="hero-sub">TaskFlow AIは、プロジェクト管理にAIを組み込んだ次世代ツール。タスクの自動分類・期日提案・リスク検知で、チームのパフォーマンスを最大化します。</p>
-  <div class="hero-btns">
-    <a href="#cta" class="btn-big primary">無料で14日間試す</a>
-    <a href="#features" class="btn-big secondary">▶ 機能を見る</a>
-  </div>
-  <p class="hero-note">クレジットカード不要 · 設定5分 · いつでもキャンセル可能</p>
-  <div class="hero-img-wrap reveal">
-    <img src="images/hero_saas.webp" alt="TaskFlow AI ダッシュボード画面"
-      onerror="this.style.display='none';document.getElementById('fallbackMock').style.display='flex';">
-    <div id="fallbackMock" class="hero-img-fallback">
-      <div style="color:var(--cyan);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;">📊 TaskFlow AI Dashboard</div>
-      <div style="color:var(--muted);font-size:13px;">AIが自動でタスクを整理・優先順位付け</div>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <div>
+      <p class="hero-tag">チームのタスク整理SaaS</p>
+      <h1 id="hero-title"><span>タスクの洗い出しは、</span><span><em>AIに</em>任せる。</span></h1>
+      <p class="hero-lead">目標を一行書くと、TaskFlowが必要な作業に分け、期限と優先度の案を出します。チームは決めることだけに時間を使えます。</p>
+      <div class="hero-actions"><a class="btn btn-blue" href="#cta">14日間無料で試す</a><a class="btn btn-line" href="#try">画面で試してみる</a></div>
+      <p class="hero-note">クレジットカードの登録は不要です（架空のサービスです）</p>
+    </div>
+    <div class="app" role="img" aria-label="タスク一覧とAIの提案が並ぶ管理画面の見本">
+      <div class="app-top"><b></b><b></b><b></b><span>TaskFlow ／ 新サービス公開</span></div>
+      <div class="app-body">
+        <div class="app-side"><strong>プロジェクト</strong><span class="on">新サービス公開</span><span>採用サイト改修</span><span>年末の棚卸し</span></div>
+        <div class="app-main">
+          <h3>今週のタスク<small>AIの提案を含む</small></h3>
+          <div class="task done"><i></i><span>公開日と担当を決める</span><em class="chip">完了</em></div>
+          <div class="task"><i></i><span>料金ページの文章を確認</span><em class="chip hi">優先・高</em></div>
+          <div class="task"><i></i><span>問い合わせフォームのテスト</span><em class="chip">木曜まで</em></div>
+          <div class="task"><i></i><span>公開のお知らせを準備</span><em class="chip">金曜まで</em></div>
+          <p class="ai-note"><strong>AIの提案：</strong>「フォームのテスト」は料金ページの確認後に始めると、手戻りを減らせます。</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 導入企業ロゴ帯 -->
-<div class="trust-saas">
-  <div class="trust-saas-label">導入企業ロゴの表示例（企業名はすべて架空のサンプルです）</div>
-  <div class="trust-saas-logos">
-    <div class="trust-saas-logo">Sample Co. A</div>
-    <div class="trust-saas-logo">Sample Co. B</div>
-    <div class="trust-saas-logo">Sample Co. C</div>
-    <div class="trust-saas-logo">Sample Co. D</div>
-    <div class="trust-saas-logo">Sample Co. E</div>
-    <div class="trust-saas-logo">Sample Co. F</div>
+<div class="logos" aria-label="導入企業ロゴの表示例">
+  <div class="shell">
+    <p>導入企業ロゴの表示例（企業名はすべて架空のサンプルです）</p>
+    <ul><li>Sample Co. A</li><li>Sample Co. B</li><li>Sample Co. C</li><li>Sample Co. D</li><li>Sample Co. E</li></ul>
   </div>
 </div>
 
-<!-- 機能 -->
-<section class="features" id="features">
-  <div class="features-header">
-    <span class="section-tag">FEATURES</span>
-    <h2>チームを変える、6つの機能</h2>
-    <p>複雑なプロジェクトをシンプルに。AIが面倒な部分を引き受けます。</p>
-  </div>
-  <div class="features-grid">
-    <div class="feature-card reveal"><div class="feature-icon">🤖</div><h3>AI自動タスク生成</h3><p>プロジェクトの目標を入力するだけで、必要なタスクをAIが自動生成。抜け漏れゼロで計画が完成します。</p></div>
-    <div class="feature-card reveal"><div class="feature-icon">⚡</div><h3>スマート優先順位付け</h3><p>締め切り・依存関係・チームの負荷を考慮して、AIが最適な優先順位を自動で提案します。</p></div>
-    <div class="feature-card reveal"><div class="feature-icon">⚠️</div><h3>リスク早期検知</h3><p>プロジェクトの遅延・ボトルネックをAIがリアルタイムで検知。問題が起きる前に手が打てます。</p></div>
-    <div class="feature-card reveal"><div class="feature-icon">📊</div><h3>生産性ダッシュボード</h3><p>個人・チームの生産性データを可視化。何に時間がかかっているか一目瞭然で、改善点がすぐわかります。</p></div>
-    <div class="feature-card reveal"><div class="feature-icon">🔗</div><h3>外部ツール100+連携</h3><p>Slack・Notion・GitHub・Googleカレンダーなど100以上のツールとシームレスに連携できます。</p></div>
-    <div class="feature-card reveal"><div class="feature-icon">🌐</div><h3>多言語対応</h3><p>日本語・英語・中国語など12言語に対応。グローバルチームでもストレスなく使えます。</p></div>
+<section class="stats" aria-label="数字で見るTaskFlow（架空）">
+  <div class="shell">
+    <ul>
+      <li><b>5<small>分</small></b><span>最初のプロジェクトを作るまで</span></li>
+      <li><b>3<small>ステップ</small></b><span>目標の入力から、タスクの割り当てまで</span></li>
+      <li><b>30<small>種類</small></b><span>つなげられる外部ツール</span></li>
+    </ul>
+    <p>※数値は架空のサービスの設定値のサンプルです。実在の調査・実績ではありません。</p>
   </div>
 </section>
 
-<!-- 料金 -->
-<section class="pricing" id="pricing">
-  <div class="pricing-header">
-    <span class="section-tag">PRICING</span>
-    <h2>シンプルな料金体系</h2>
-  </div>
-  <div class="pricing-grid">
-    <div class="plan-card reveal">
-      <div class="plan-name">Free</div>
-      <div class="plan-desc">個人・小規模チーム向け</div>
-      <div class="plan-price">¥0<small> / 月</small></div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>最大3プロジェクト</li>
-        <li>5名まで招待可能</li>
-        <li>基本タスク管理</li>
-        <li class="no">AI機能</li>
-        <li class="no">外部ツール連携</li>
-      </ul>
-      <a href="#" class="plan-cta outline">無料で始める</a>
-    </div>
-    <div class="plan-card featured reveal">
-      <div class="plan-badge">🔥 最も人気</div>
-      <div class="plan-name">Pro</div>
-      <div class="plan-desc">成長中のチームに最適</div>
-      <div class="plan-price">¥2,980<small> / 月・人</small></div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>無制限プロジェクト</li>
-        <li>無制限メンバー招待</li>
-        <li>全AI機能フル利用</li>
-        <li>100+外部ツール連携</li>
-        <li>優先サポート</li>
-      </ul>
-      <a href="#cta" class="plan-cta filled">14日間無料で試す</a>
-    </div>
-    <div class="plan-card reveal">
-      <div class="plan-name">Enterprise</div>
-      <div class="plan-desc">大企業・カスタム要件</div>
-      <div class="plan-price" style="font-size:28px;padding-top:4px;">お問い合わせ</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Proの全機能</li>
-        <li>シングルサインオン（SSO）</li>
-        <li>カスタムAI学習</li>
-        <li>SLA保証・専任CSM</li>
-        <li>オンプレミス対応可</li>
-      </ul>
-      <a href="#" class="plan-cta outline">営業に問い合わせる</a>
+<section class="section problems" id="problems" aria-labelledby="problems-title">
+  <div class="shell">
+    <p class="kicker">PROBLEMS &amp; SOLUTIONS</p>
+    <h2 id="problems-title">進捗会議が、タスクの確認だけで終わっていませんか。</h2>
+    <div class="pain">
+      <article><b>課題 01</b><h3>作業の洗い出しに時間がかかる</h3><p>新しい案件のたびに、必要な作業を一から書き出している。</p><p class="arrow">目標を一行書くと、作業の候補をAIが出します。</p></article>
+      <article><b>課題 02</b><h3>何から手を付けるか決まらない</h3><p>期限と担当が曖昧なまま、急ぎの作業が後回しになる。</p><p class="arrow">期限と作業のつながりから、優先度の案を出します。</p></article>
+      <article><b>課題 03</b><h3>遅れに気づくのが遅い</h3><p>会議で聞くまで、止まっている作業が分からない。</p><p class="arrow">期限が近く、動きのない作業をお知らせします。</p></article>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<div class="cta-section" id="cta">
-  <h2>今すぐチームの生産性を上げる</h2>
-  <p>14日間の無料トライアル。クレジットカード不要。<br>設定わずか5分で、チーム全員が使い始められます。</p>
-  <a href="#" class="btn-big primary">無料トライアルを始める →</a>
-</div>
-
-<!-- FAQ -->
-<section class="faq-saas" id="faq">
-  <div class="faq-saas-inner">
-    <span class="section-tag" style="text-align:center;display:block;">FAQ</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;text-align:center;margin-bottom:52px;">よくある質問</h2>
-    <div class="faq-item-t">
-      <div class="faq-q-t">無料トライアル後は自動で課金されますか？<span class="faq-icon-t">+</span></div>
-      <div class="faq-a-t">いいえ、自動課金はされません。14日間のトライアル終了後は、プランを選択して初めてご利用料金が発生します。クレジットカードの登録も不要です。</div>
+<section class="section try" id="try" aria-labelledby="try-title">
+  <div class="shell">
+    <div>
+      <p class="kicker">TRY IT</p>
+      <h2 id="try-title">目標を一行。<br>作業に分ける様子を試す。</h2>
+      <p class="section-lead">右の欄に目標を入れて「作業に分ける」を押してください。このページの中だけで動く見本で、入力は送信されません。</p>
     </div>
-    <div class="faq-item-t">
-      <div class="faq-q-t">既存のツールからデータを移行できますか？<span class="faq-icon-t">+</span></div>
-      <div class="faq-a-t">はい、Notion・Asana・Trello・Jiraなど主要ツールからのインポートに対応しています。設定5分でデータ移行が完了します。</div>
-    </div>
-    <div class="faq-item-t">
-      <div class="faq-q-t">チームの人数が変わった場合はどうなりますか？<span class="faq-icon-t">+</span></div>
-      <div class="faq-a-t">いつでもメンバーの追加・削除が可能で、料金は月末に自動で精算されます。急なチーム拡大にも柔軟に対応します。</div>
-    </div>
-    <div class="faq-item-t">
-      <div class="faq-q-t">セキュリティは大丈夫ですか？<span class="faq-icon-t">+</span></div>
-      <div class="faq-a-t">SOC2 Type II・ISO 27001認証取得済みで、データはAES-256で暗号化されています。エンタープライズプランではSSO・監査ログも利用可能です。</div>
+    <div class="try-box">
+      <form id="tryForm">
+        <label for="tryInput">プロジェクトの目標</label>
+        <div class="try-row"><input id="tryInput" type="text" maxlength="40" value="新サービスのLPを公開する" autocomplete="off"><button class="btn btn-blue" type="submit">作業に分ける</button></div>
+      </form>
+      <div class="try-presets" aria-label="目標の例"><button type="button" data-preset="新サービスのLPを公開する">LPを公開する</button><button type="button" data-preset="展示会の出展を準備する">展示会を準備する</button><button type="button" data-preset="新しいメンバーを受け入れる">新メンバーを受け入れる</button></div>
+      <div class="try-out" id="tryOut" aria-live="polite"><p class="empty">ここに作業の案が表示されます。</p></div>
+      <p class="try-note">※決まった文例から作る見本です。実際のAIの処理ではありません。</p>
     </div>
   </div>
 </section>
 
-<!-- ページトップ -->
-<button class="back-top-t" id="backTopT" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="shell">
+    <p class="kicker">FEATURES</p>
+    <h2 id="features-title">決めることに、時間を使うための6つの機能。</h2>
+    <div class="features-grid">
+      <article><b>01</b><h3>作業の自動分け</h3><p>目標から、必要な作業の候補を出します。</p></article>
+      <article><b>02</b><h3>優先度の提案</h3><p>期限・つながり・担当の負荷から、順番の案を出します。</p></article>
+      <article><b>03</b><h3>止まっている作業のお知らせ</h3><p>期限が近く動きのない作業を、担当と管理者に伝えます。</p></article>
+      <article><b>04</b><h3>週ごとのふり返り</h3><p>終わった作業と、時間がかかった作業を一覧にします。</p></article>
+      <article><b>05</b><h3>外部ツールとの連携</h3><p>チャット・カレンダー・表計算などとつなぎます。</p></article>
+      <article><b>06</b><h3>権限の設定</h3><p>見られる範囲を、プロジェクトごとに分けられます。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="shell">
+    <p class="kicker">PRICING</p>
+    <h2 id="pricing-title">料金（架空）</h2>
+    <div class="plans">
+      <article class="plan"><h3>Free</h3><p class="desc">個人・小さなチーム</p><p class="price">¥0<small> / 月</small></p><ul><li>3プロジェクトまで</li><li>5名まで</li><li>基本のタスク管理</li><li class="no">AIの提案</li></ul><a class="btn btn-line" href="#">無料で始める</a></article>
+      <article class="plan rec"><span class="plan-label">おすすめ</span><h3>Pro</h3><p class="desc">成長中のチーム</p><p class="price">¥2,980<small> / 月・1名</small></p><ul><li>プロジェクト数の上限なし</li><li>人数の上限なし</li><li>AIの提案をすべて利用</li><li>外部ツールとの連携</li></ul><a class="btn btn-blue" href="#cta">14日間無料で試す</a></article>
+      <article class="plan"><h3>Enterprise</h3><p class="desc">大きな組織・個別の要件</p><p class="price" style="font-size:26px">個別にお見積り</p><ul><li>Proのすべての機能</li><li>シングルサインオン</li><li>操作の記録</li><li>専任の担当者</li></ul><a class="btn btn-line" href="#">問い合わせる</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <div><p class="kicker">FAQ</p><h2 id="faq-title">よくある質問</h2></div>
+    <div>
+      <details><summary>無料期間のあと、自動で課金されますか？</summary><p>されません。14日間の無料期間のあと、プランを選んだときに初めて料金がかかる想定です。</p></details>
+      <details><summary>今使っているツールから移せますか？</summary><p>CSVで書き出せるツールであれば、取り込める想定です。</p></details>
+      <details><summary>人数が変わったときは？</summary><p>いつでも追加・削除でき、料金は月末に精算する想定です。</p></details>
+      <details><summary>セキュリティは？</summary><p>通信の暗号化と、プロジェクトごとの権限設定を備える想定です。架空のサービスのため、第三者の認証は取得していません。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta" aria-labelledby="cta-title">
+  <div class="shell">
+    <div><h2 id="cta-title">まずは1つのプロジェクトから。</h2><p>14日間の無料期間で、チームの使い方に合うか確かめられます。</p></div>
+    <div class="hero-actions"><a class="btn btn-blue" href="#">無料で試す</a><a class="btn btn-line" href="/contact/?source=lp_saas">このLPの制作を相談する</a></div>
+  </div>
+</section>
+</main>
 
 <footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-logo">TaskFlow AI</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:7px;">© 2024 TaskFlow AI Inc. All Rights Reserved.</div>
-    </div>
-    <div class="footer-copy">
-      <div>プライバシーポリシー · 利用規約</div>
-      <div class="footer-produce">和-Node プロデュース</div>
-    </div>
-  </div>
+  <div class="shell"><span>TaskFlow（架空のサービス）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div>
 </footer>
 
 <script>
-document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
-document.getElementById('menuClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
-function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open');}
-
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
-  });
-},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{
-  el.style.transitionDelay=`${(i%3)*90}ms`;io.observe(el);
-});
-
-window.addEventListener('scroll',()=>document.getElementById('backTopT').classList.toggle('show',window.scrollY>400));
-
-document.querySelectorAll('.faq-q-t').forEach(q=>{
-  q.addEventListener('click',()=>{
-    const item=q.parentElement;
-    const isOpen=item.classList.contains('open');
-    document.querySelectorAll('.faq-item-t').forEach(i=>i.classList.remove('open'));
-    if(!isOpen)item.classList.add('open');
-  });
-});
+(function(){
+  var plans={
+    '新サービスのLPを公開する':[['公開日と担当を決める','今日','hi'],['伝えたいことを3つに絞る','明日',''],['文章と画像をそろえる','3日後',''],['フォームの送信テスト','5日後','hi'],['公開のお知らせを準備','6日後','']],
+    '展示会の出展を準備する':[['出展の目的と目標件数を決める','今日','hi'],['ブースの配置と備品を決める','3日後',''],['配布資料を作る','1週間後','hi'],['名刺の受け取り方を決める','10日後',''],['会期後の連絡文を準備','2週間後','']],
+    '新しいメンバーを受け入れる':[['初日の予定を決める','今日','hi'],['アカウントと権限を用意','2日後','hi'],['最初の1週間の担当を決める','3日後',''],['よく使う資料をまとめる','4日後',''],['1か月後の面談を予定する','5日後','']]
+  };
+  var fallback=[['目標と期限を決める','今日','hi'],['必要な作業を書き出す','明日',''],['担当を決める','2日後',''],['途中で確認する日を決める','3日後','hi'],['ふり返りの日を決める','1週間後','']];
+  var form=document.getElementById('tryForm'),input=document.getElementById('tryInput'),out=document.getElementById('tryOut');
+  function render(goal){
+    var list=plans[goal.trim()]||fallback;
+    out.textContent='';
+    var head=document.createElement('p');head.className='ai-note';head.innerHTML='<strong>作業の案：</strong>';head.appendChild(document.createTextNode('「'+goal.trim()+'」を5つの作業に分けました。'));out.appendChild(head);
+    list.forEach(function(t){var row=document.createElement('div');row.className='task';var i=document.createElement('i');var s=document.createElement('span');s.textContent=t[0];var c=document.createElement('em');c.className='chip'+(t[2]?' hi':'');c.textContent=t[2]?'優先・高｜'+t[1]:t[1];row.append(i,s,c);out.appendChild(row);});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();if(input.value.trim())render(input.value);});
+  document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.preset;render(input.value);});});
+})();
 </script>
 </body>
 </html>
