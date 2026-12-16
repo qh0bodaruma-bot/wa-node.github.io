@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174e49">
+  <title>余白喫茶 | ポイントカード DEMO | 和-Node</title>
+  <meta name="description" content="架空のカフェ向けポイントカードWebアプリのデモ。店頭QRの読み取り、1日1回の制限、特典券の使用までブラウザだけで試せます。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.wa-node.com/cafe-point-card-demo/">
+  <link rel="stylesheet" href="/cafe-point-card-demo/style.css">
+  <script src="/cafe-point-card-demo/vendor/jsqr.js" defer></script>
+  <script src="/cafe-point-card-demo/vendor/qrcode.js" defer></script>
+  <script src="/cafe-point-card-demo/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a href="/cafe-point-card-demo/" class="wordmark">余白喫茶<span>架空のカフェ</span></a><span class="demo-label">Webアプリ DEMO</span></header>
+  <main id="customer" hidden>
+    <div class="intro"><p class="subtle">ご来店のたびに、ひとつ。</p><h1>ひと息、ためよう。</h1><p>5ポイントで、次の一杯をどうぞ。</p></div>
+    <section class="point-card" aria-label="ポイントカード">
+      <div class="card-heading"><h2>余白のポイントカード</h2><span>5回来店で1杯無料</span></div>
+      <ol class="stamps" aria-label="ポイントの進み具合"></ol>
+      <div class="card-bottom"><p><strong id="point-count">0</strong> / 5 ポイント</p><p id="remaining">あと5ポイントで特典券</p></div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite">カードを準備しています。</p>
+    <button id="scan" class="primary wide" disabled>QRを読む</button>
+    <a id="ticket-link" class="ticket-link" href="/cafe-point-card-demo/?screen=ticket" hidden>特典券を見る <span id="ticket-count"></span></a>
+    <div class="guidance"><p>店頭のQRを読み取ると、1ポイント。</p><p>1端末につき1日1回。会員登録は不要です。</p></div>
+    <details class="demo-settings"><summary>デモ設定・試し方</summary>
+      <label class="toggle"><input id="geo" type="checkbox"> 位置情報で近くにいるか確認する</label>
+      <p>オンの場合、位置情報の許可が必要です。位置情報は保存しません。架空の地点（緯度0・経度0）を使うため、通常のお試しではオフにしてください。</p>
+      <p>別のデモ端末としてカードを作成できます。元のカードは、このブラウザ内の履歴に保管します。</p>
+      <div class="button-row"><button id="new-zero" class="secondary">0ポイントで試す</button><button id="new-four" class="secondary">4ポイントで試す</button></div>
+      <p>実際の日数を待たずに、特典券までの流れを確認できます。新しいカードを作る操作はデモ専用です。</p>
+    </details>
+  </main>
+  <main id="tablet" class="tablet" hidden>
+    <div><p class="subtle">余白喫茶のポイント</p><h1>今日のひと息を、<br>1ポイントに。</h1><p>スマホでQRを読み取ってください。</p></div>
+    <section class="qr-section" aria-label="店頭のQRコード"><img id="qr-image" alt="来店ポイントを受け取るQRコード" width="640" height="640"><p id="qr-countdown" role="status">QRを準備しています。</p><progress id="qr-progress" max="30" value="30" aria-label="QRの有効時間"></progress></section>
+    <div class="tablet-bottom"><p>1日1回、1ポイント。<br>5ポイントでドリンク1杯無料。</p><button id="fullscreen" class="secondary">全画面にする</button></div>
+    <details class="demo-settings"><summary>2ウィンドウで試す</summary><p>QR画像を保存し、客画面の「QRを読む」から画像を選択してください。更新前に読み取ります。</p><a id="download-qr" download="cafe-demo-qr.png">QR画像を保存</a><p><a id="qr-url" target="_blank" rel="noopener">現在のQRを客画面で開く</a></p><p id="tablet-message" role="status"></p></details>
+  </main>
+  <main id="ticket" hidden>
+    <div class="intro"><p class="subtle">余白喫茶から、ありがとう。</p><h1>次の一杯を、どうぞ。</h1><p>ご利用の際は、この画面を店員にお見せください。</p></div>
+    <div id="tickets"></div><p id="ticket-message" class="message" role="status" aria-live="polite"></p><a class="secondary back-link" href="/cafe-point-card-demo/">ポイントカードに戻る</a>
+    <p class="guidance">架空の特典券です。実際の店舗では使えません。<br>動く時刻はスクリーンショットを見分けるための補助です。</p>
+  </main>
+  <footer><span>店舗・特典は架空のデモです。</span><nav aria-label="デモの画面"><a href="/cafe-point-card-demo/">客画面</a><a href="/cafe-point-card-demo/?screen=tablet" target="_blank" rel="noopener">店頭画面を開く</a><a href="/cafe-point-card-demo/?screen=ticket">特典券</a></nav><p>ポイントと設定はこのブラウザ内だけに保存され、外部へ送信しません。公開用に、本来サーバーで行う処理をブラウザ内で再現しています。</p><p><a href="/works/">和-Node の制作例一覧へ戻る</a></p></footer>
+  <dialog id="scanner" aria-labelledby="scan-title"><div class="dialog-heading"><h2 id="scan-title">店頭のQRを読む</h2><button id="close-scanner" class="secondary">閉じる</button></div><p>カメラにQRを映すか、QR画像を選んでください。</p><video id="camera" playsinline muted hidden></video><button id="start-camera" class="primary">カメラを使う</button><label class="file-label secondary">QR画像を選ぶ<input id="qr-file" type="file" accept="image/png,image/jpeg,image/webp"></label><p id="scan-message" role="status"></p><details><summary>QRのURLを貼り付ける</summary><form id="url-form"><label for="qr-input">店頭のQRに入っているURL</label><input id="qr-input" type="url" required placeholder="https://www.wa-node.com/cafe-point-card-demo/?code=…"><button class="secondary" type="submit">このQRを読み取る</button></form></details></dialog>
+</body>
+</html>
