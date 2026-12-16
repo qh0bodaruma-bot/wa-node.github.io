@@ -2,13 +2,14 @@
 import MaterialIcon from './MaterialIcon.astro';
 import LineCaseOpsFlow from './LineCaseOpsFlow.astro';
 import type { LineCaseConfig } from '../data/lineCaseCatalog';
+import '../styles/japanese-page-intros.css';
 
 interface Props { config: LineCaseConfig }
 const { config } = Astro.props;
 const c = config;
 const vendorInk = { kintone: '#0f4c81', salesforce: '#00638a', hubspot: '#9a3e24', sheets: '#12653c' }[c.id];
 ---
-<section class="case-hero lc-hero">
+<section class="wa-page-intro case-hero lc-hero">
   <div class="hero-badge-row">
     <a href="/works/" class="back-link"><MaterialIcon name="arrow_back" /> 制作例・デモ一覧</a>
   </div>

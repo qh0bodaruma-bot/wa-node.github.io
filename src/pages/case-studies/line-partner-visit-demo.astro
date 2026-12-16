@@ -5,6 +5,7 @@ import LineCaseSetup from '../../components/LineCaseSetup.astro';
 import { partnerVisitSetup } from '../../data/lineUsecaseCatalog';
 import { createBreadcrumbSchema, createWebPageSchema, organizationSchema } from '../../data/structuredData';
 import '../../styles/usecase-demo.css';
+import '../../styles/japanese-page-intros.css';
 
 export const prerender = true;
 
@@ -42,7 +43,7 @@ const fields = [
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <main id="main" class="ucase" data-glossary-skip>
 
-    <section class="uc-hero" transition:name="case-partner-visit-visual">
+    <section class="wa-page-intro uc-hero" transition:name="case-partner-visit-visual">
       <div class="uc-container">
         <a href="/works/" class="uc-back"><MaterialIcon name="arrow_back" /> 制作例・デモ一覧</a>
         <p class="uc-eyebrow">業務ごとのデモ｜代理店の訪問報告</p>

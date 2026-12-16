@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MaterialIcon from '../../components/MaterialIcon.astro';
+import '../../styles/japanese-page-intros.css';
 import {
   createBreadcrumbSchema,
   createWebPageSchema,
@@ -46,7 +47,7 @@ const weekly = [
 
 <BaseLayout noindex={true} title={title} description={description} image={image} structuredData={structuredData}>
   <main id="main" class="ad-case" data-glossary-skip>
-    <section class="case-hero">
+    <section class="wa-page-intro case-hero">
       <div class="container case-hero__grid">
         <div>
           <a class="back-link" href="/works/"><MaterialIcon name="arrow_back" /> 制作例・デモ</a>

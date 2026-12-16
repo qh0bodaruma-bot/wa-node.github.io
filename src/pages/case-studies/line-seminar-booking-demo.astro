@@ -5,6 +5,7 @@ import LineCaseSetup from '../../components/LineCaseSetup.astro';
 import { seminarBookingSetup } from '../../data/lineUsecaseCatalog';
 import { createBreadcrumbSchema, createWebPageSchema, organizationSchema } from '../../data/structuredData';
 import '../../styles/usecase-demo.css';
+import '../../styles/japanese-page-intros.css';
 
 export const prerender = true;
 const path = '/case-studies/line-seminar-booking-demo/';
@@ -17,7 +18,7 @@ const structuredData = [organizationSchema, createWebPageSchema({ name: title, d
 
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <main id="main" class="ucase uc-seminar" data-glossary-skip>
-    <section class="uc-hero" transition:name="case-seminar-booking-visual"><div class="uc-container">
+    <section class="wa-page-intro uc-hero" transition:name="case-seminar-booking-visual"><div class="uc-container">
       <a href="/works/" class="uc-back"><span aria-hidden="true">←</span> 制作例・デモ一覧</a>
       <p class="uc-eyebrow">業務ごとのデモ｜セミナー予約</p>
       <h1 transition:name="case-seminar-booking-title"><span class="ph">セミナーの予約を、</span><span class="ph">LINEからHubSpotへ。</span></h1>

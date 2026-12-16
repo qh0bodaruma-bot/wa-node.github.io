@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MaterialIcon from '../../components/MaterialIcon.astro';
+import '../../styles/japanese-page-intros.css';
 import {
   createBreadcrumbSchema,
   createWebPageSchema,
@@ -38,7 +39,7 @@ const flow = [
 
 <BaseLayout noindex={true} title={title} description={description} image={image} structuredData={structuredData}>
   <main id="main" class="system-case" data-glossary-skip>
-    <section class="case-hero">
+    <section class="wa-page-intro case-hero">
       <div class="hero-image" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">

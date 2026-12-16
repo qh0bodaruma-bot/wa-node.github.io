@@ -49,7 +49,7 @@
   text-align: left;
   margin-top: 0;
 }
-#main .wa-page-intro > :is(div, .container, .wrap) {
+#main .wa-page-intro > :is(div, .container, .wrap):not(.hero-image, .case-hero-image) {
   width: min(1120px, calc(100% - 48px));
   max-width: none;
   margin-inline: auto;
@@ -111,4 +111,7 @@
 }
 @media (max-width: 560px) {
   #main .wa-page-intro h1 { font-size: clamp(1.75rem, 8vw, 2.35rem); }
+}
+#main .wa-page-intro h1 ~ p:not([class*="chip"]) {
+  color: var(--wa-intro-ink);
 }
