@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import MaterialIcon from '../components/MaterialIcon.astro';
 ---
 
@@ -14,7 +15,14 @@ import MaterialIcon from '../components/MaterialIcon.astro';
     <strong class="banner-title">【制作例サンプル】</strong> これは和-Nodeの技術を体験できるデモアプリです。このようなカスタムツールの導入をご検討中の方は <a href="/#consultation-flow" class="banner-cta">こちらから無料相談</a>
   </div>
 
-  <main id="main" class="quiz-container">
+  <main id="main" class="diag-intro-page">
+    <header class="wa-page-intro">
+      <div>
+        <h1>店舗・オフィスの<br/>バリアフリー診断</h1>
+        <p>車いすユーザーの視点から、あなたのビジネス空間の「本当の使いやすさ」を5つのステップで診断します。</p>
+      </div>
+    </header>
+    <div class="quiz-container">
     <div class="quiz-box glass-card">
       
       <!-- Welcome Step -->
@@ -22,10 +30,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
         <div class="welcome-visual">
           <div class="pulse-icon"><MaterialIcon name="accessible_forward" /></div>
         </div>
-        <h1 class="welcome-title">店舗・オフィスの<br/><span class="accent-text">バリアフリー診断</span></h1>
         <p class="welcome-desc">
-          車いすユーザーの視点から、あなたのビジネス空間の<br />
-          「本当の使いやすさ」を5つのステップで診断します。<br />
           <span class="small-info">所要時間：約1分（全5問）</span>
         </p>
         <button class="primary-btn pulse" id="startBtn">診断をスタートする</button>
@@ -111,6 +116,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
       </div>
 
     </div>
+  </div>
   </main>
 </BaseLayout>
 
@@ -316,7 +322,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
 
     let currentQ = 0;
     let totalScore = 0;
-    let history = [];
+    let answerHistory = [];
 
     function showStep(id) {
       const steps = document.querySelectorAll('.quiz-step');
@@ -370,7 +376,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
     }
 
     function selectOption(score) {
-      history.push({ score });
+      answerHistory.push({ score });
       totalScore += score;
       
       if (currentQ < questions.length - 1) {
@@ -384,7 +390,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
     function prevQuestion() {
       if (currentQ > 0) {
         currentQ--;
-        const last = history.pop();
+        const last = answerHistory.pop();
         totalScore -= last.score;
         renderQuestion();
       }
@@ -426,7 +432,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
         startBtn.addEventListener('click', () => {
           currentQ = 0;
           totalScore = 0;
-          history = [];
+          answerHistory = [];
           showStep('step-question');
           renderQuestion();
         });

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import MaterialIcon from '../components/MaterialIcon.astro';
 ---
 
@@ -15,7 +16,14 @@ import MaterialIcon from '../components/MaterialIcon.astro';
     <strong class="banner-title">【制作例サンプル】</strong> これは和-Nodeの技術を体験できるデモアプリです。このようなカスタムツールの導入をご検討中の方は <a href="/#consultation-flow" class="banner-cta">こちらから無料相談</a>
   </div>
 
-  <main id="main" class="wizard-page">
+  <main id="main" class="diag-intro-page">
+    <header class="wa-page-intro">
+      <div>
+        <p class="eyebrow">Creative Direction</p><h1>LP・構成案作成<br/>ウィザード</h1>
+        <p>あなたのビジネスの想いや目的を、整理された「要件定義」へと変換します。回答後に、和-Nodeへの相談にそのまま使えるサマリーを自動生成します。</p>
+      </div>
+    </header>
+    <div class="wizard-page">
     <div class="wizard-card glass-card">
       
       <!-- Step 0: Welcome -->
@@ -23,11 +31,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
         <div class="welcome-visual" style="max-width: 400px; margin: 0 auto 32px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
           <img src="/portfolio-lp/images/hero_saas.webp" alt="LP Planning" style="width: 100%; height: auto; display: block;" />
         </div>
-        <span class="eyebrow">Creative Direction</span>
-        <h1 class="welcome-title">LP・構成案作成<br/><span class="accent-text">ウィザード</span></h1>
         <p class="welcome-desc">
-          あなたのビジネスの想いや目的を、整理された「要件定義」へと変換します。<br />
-          回答後に、和-Nodeへの相談にそのまま使えるサマリーを自動生成します。<br />
           <span class="small-info">所要時間：約3分</span>
         </p>
         <button class="primary-btn pulse" id="startBtn">ヒアリングを開始する</button>
@@ -129,6 +133,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
       </section>
 
     </div>
+  </div>
   </main>
 </BaseLayout>
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/japanese-page-intros.css';
 import MaterialIcon from '../components/MaterialIcon.astro';
 ---
 
@@ -15,7 +16,14 @@ import MaterialIcon from '../components/MaterialIcon.astro';
     <strong class="banner-title">【制作例サンプル】</strong> これは和-Nodeの技術を体験できるデモアプリです。このようなカスタムツールの導入をご検討中の方は <a href="/#consultation-flow" class="banner-cta">こちらから無料相談</a>
   </div>
 
-  <main id="main" class="diagnosis-container">
+  <main id="main" class="diag-intro-page">
+    <header class="wa-page-intro">
+      <div>
+        <h1>Webサイト<br/>SEO/AEO内部診断</h1>
+        <p>30項目の専門的なチェックリストを通して、あなたのサイトが持つ「検索とAI回答に強いポテンシャル」を可視化します。</p>
+      </div>
+    </header>
+    <div class="diagnosis-container">
     <div class="diagnosis-card glass-card">
       
       <!-- Step 0: Welcome -->
@@ -23,10 +31,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
         <div class="step-visual">
           <div class="scanner-icon"><MaterialIcon name="search_insights" /></div>
         </div>
-        <h1 class="welcome-title">Webサイト<br/><span class="accent-text">SEO/AEO内部診断</span></h1>
         <p class="welcome-desc">
-          30項目の専門的なチェックリストを通して、<br />
-          あなたのサイトが持つ「検索とAI回答に強いポテンシャル」を可視化します。<br />
           <span class="small-info">専門知識がなくても、直感で回答可能です。</span>
         </p>
         <button class="primary-btn pulse" id="startBtn">診断を開始する</button>
@@ -121,6 +126,7 @@ import MaterialIcon from '../components/MaterialIcon.astro';
       </div>
 
     </div>
+  </div>
   </main>
 </BaseLayout>
 
