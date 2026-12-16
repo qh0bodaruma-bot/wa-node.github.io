@@ -115,3 +115,13 @@
 #main .wa-page-intro h1 ~ p:not([class*="chip"]) {
   color: var(--wa-intro-ink);
 }
+/* 写真を横に置く事例ページ：写真の上下に帯の余白を出さず、文字が写真にかからないようにする */
+#main .wa-page-intro.case-hero:has(> .case-hero-image) {
+  padding-block: 0;
+}
+@media (min-width: 931px) {
+  /* 写真は画面幅の52%から始まるため、文字の右端をその手前で止める */
+  #main .wa-page-intro.case-hero .hero-copy {
+    max-width: calc(52vw - (100vw - min(1120px, 100vw - 48px)) / 2 - 40px);
+  }
+}
