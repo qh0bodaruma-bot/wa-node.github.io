@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConsultationFlow from '../../components/ConsultationFlow.astro';
 ---
 
-<BaseLayout noindex={true} lang="en" title="LP Production Gallery | Wa-Node" description="Discover Wa-Node's high-quality Landing Page (LP) gallery covering 13 industries. Premium design with psychological user journey mapping.">
+<BaseLayout noindex={true} lang="en" title="LP Production Gallery | Wa-Node" description="Discover Wa-Node's high-quality Landing Page (LP) gallery covering 10 industries, each with the reasoning behind its layout.">
   <!-- Background Decor -->
   <div class="bg-decoration">
     <div class="glow glow-1"></div>
@@ -18,7 +18,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
         <h1 class="page-title">Wa-Node Presents,<br/><span class="accent-text">Premium LP Portfolio</span></h1>
         <p class="page-desc">
           Strategic design breaking the traditional cost barriers starting from just ¥24,000.<br />
-          Explore our 13 custom landing page demos for healthcare, beauty, IT, real estate, and education.
+          Explore our 10 landing page demos for healthcare, IT, real estate, recruiting and more.
         </p>
         <p style="text-align: center; color: #666; font-size: 0.9rem; margin-top: 20px;">
           *All showcase contents are conceptual design models and demo showcases representing our optimized UX solutions.
@@ -44,36 +44,12 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Cosmetic Clinic & Dental Care</h3>
-            <p>Combining absolute hygiene and trust. Designed to maximize reservation rates.</p>
+            <p>Prices, steps and FAQs shown early, so visitors can book once they feel sure.</p>
             <a href="/portfolio-lp/lp_clinic.html" class="lp-link">View Demo →</a>
           </div>
         </article>
 
-        <!-- 2. Beauty -->
-        <article class="lp-card reveal" data-category="medical">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_beauty.webp" alt="Esthetics & Hair Removal Salons" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Beauty</span>
-          </div>
-          <div class="lp-info">
-            <h3>Esthetics & Hair Removal Salons</h3>
-            <p>High-end premium visuals designed to inspire user aspiration and reservation desire.</p>
-            <a href="/portfolio-lp/lp_beauty.html" class="lp-link">View Demo →</a>
-          </div>
-        </article>
 
-        <!-- 3. Gym -->
-        <article class="lp-card reveal" data-category="lifestyle">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_gym.webp" alt="Personal Gym & Fitness" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Fitness</span>
-          </div>
-          <div class="lp-info">
-            <h3>Personal Gym & Fitness</h3>
-            <p>Power and high motivation. Strategic user flows highlighting before-and-after cases.</p>
-            <a href="/portfolio-lp/lp_gym.html" class="lp-link">View Demo →</a>
-          </div>
-        </article>
 
         <!-- 4. EC -->
         <article class="lp-card reveal" data-category="lifestyle">
@@ -83,7 +59,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>E-Commerce Product Sales</h3>
-            <p>Rooted in consumer psychology. Maximizes product details for immediate orders.</p>
+            <p>Product features, use cases and a short path to the buy button.</p>
             <a href="/portfolio-lp/lp_ec.html" class="lp-link">View Demo →</a>
           </div>
         </article>
@@ -109,7 +85,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Real Estate & Home Builders</h3>
-            <p>A reassuring design that supports life's largest purchases. High-definition property details.</p>
+            <p>Photos, neighborhood information and contact options kept separate, so properties are easy to compare.</p>
             <a href="/portfolio-lp/lp_realestate.html" class="lp-link">View Demo →</a>
           </div>
         </article>
@@ -122,23 +98,11 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Consulting & Academy</h3>
-            <p>Authority and deep professionalism. Organizing structured information to earn immediate reader trust.</p>
+            <p>Scope of services, fees and the first consultation laid out clearly, so it is easier to ask for help.</p>
             <a href="/portfolio-lp/lp_lawyer.html" class="lp-link">View Demo →</a>
           </div>
         </article>
 
-        <!-- 8. Seminar -->
-        <article class="lp-card reveal" data-category="lifestyle">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_seminar.webp" alt="Investment & Educational Seminars" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Education</span>
-          </div>
-          <div class="lp-info">
-            <h3>Investment & Educational Seminars</h3>
-            <p>Maximizing excitement and expectation. Clear visualization of success to simplify booking.</p>
-            <a href="/portfolio-lp/lp_seminar.html" class="lp-link">View Demo →</a>
-          </div>
-        </article>
 
         <!-- 9. Recruit -->
         <article class="lp-card reveal" data-category="business">
@@ -148,7 +112,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Recruiting & Careers</h3>
-            <p>Conveying company core values. Recruiting brand design that sparks inspiration and aspiration.</p>
+            <p>The work, the working style and the hiring steps shown first, answering questions before applying.</p>
             <a href="/portfolio-lp/lp_recruit.html" class="lp-link">View Demo →</a>
           </div>
         </article>
@@ -161,7 +125,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Local Business & Cafés</h3>
-            <p>Warmth and strong individuality. Replicating the physical shop's cozy atmosphere on digital screen.</p>
+            <p>Atmosphere, menu, location and hours kept close together, so it is easy to decide to visit.</p>
             <a href="/portfolio-lp/lp_local.html" class="lp-link">View Demo →</a>
           </div>
         </article>
@@ -174,7 +138,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Events & Festivals</h3>
-            <p>Excitement and momentum. Energy-infused layout creating massive hype for the event date.</p>
+            <p>Date, place, prices and the sign-up button gathered at the top.</p>
             <a href="/portfolio-lp/lp_event.html" class="lp-link">View Demo →</a>
           </div>
         </article>
@@ -200,7 +164,7 @@ import ConsultationFlow from '../../components/ConsultationFlow.astro';
           </div>
           <div class="lp-info">
             <h3>Therapy & Chiropractic Care</h3>
-            <p>Deep security and medical technology. Reassuring tone to convey alleviation of bodily pain.</p>
+            <p>First-visit steps, prices and FAQs shown first, so first-timers can book with ease.</p>
             <a href="/portfolio-lp/lp_sekkotsu.html" class="lp-link">View Demo →</a>
           </div>
         </article>

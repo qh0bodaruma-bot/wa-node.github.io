@@ -9,7 +9,7 @@ import {
 } from '../data/structuredData';
 
 const title = "LP制作サンプルギャラリー｜和-Node";
-const description = "和-Nodeが業種別に用意した全14種類のランディングページ（LP）制作サンプルです。業種ごとの不安・比較・申込心理に合わせた設計意図と工夫を確認できます。";
+const description = "和-Nodeが業種別に用意した全11種類のランディングページ（LP）制作サンプルです。業種ごとの不安・比較・申込心理に合わせた設計意図と工夫を確認できます。";
 const structuredData = [
   organizationSchema,
   createWebPageSchema({ name: title, description, path: "/lp-portfolio/", type: "CollectionPage" }),
@@ -108,7 +108,7 @@ const relatedCases = [
         <h1 class="page-title">和-Nodeが贈る、<br/><span class="accent-text">業種別LP制作<br class="mobile-title-break" />サンプル集</span></h1>
         <p class="page-desc">
           見た目だけで終わらせず、相談・予約・申込みにつながる理由まで見えるLPサンプル集です。<br />
-          医療、美容、IT、不動産、教育、アートなど、全14種類の制作サンプルと、それぞれの設計意図を比較できます。
+          医療、IT、不動産、採用、アートなど、全11種類の制作サンプルと、それぞれの設計意図を比較できます。
         </p>
         <p class="sample-disclaimer">
           ※掲載LPはすべて架空の業種・商品・団体を題材にした自主制作サンプルです。実在の実績・企業・成果を示すものではなく、業種別の表現例としてご覧ください。
@@ -144,20 +144,20 @@ const relatedCases = [
         <h2 id="lp-choice-title">目的が近いサンプルから選べます</h2>
         <p>業種が完全に一致していなくても大丈夫です。まずは近い目的のLPを見ると、必要な構成や相談時の優先順位が掴みやすくなります。</p>
         <div class="lp-choice-grid">
-          <a href="/portfolio-lp/lp_clinic.html" class="lp-choice-card main">
-            <span>予約・相談を増やしたい</span>
-            <h3>信頼形成型LP</h3>
-            <p>医療・美容・士業など、安心感が成果に直結する事業に向いた構成です。</p>
-          </a>
-          <a href="/portfolio-lp/lp_ec.html" class="lp-choice-card">
+          <a href="/portfolio-lp/lp_saas.html" class="lp-choice-card main">
             <span>商品・サービスを売りたい</span>
             <h3>販売促進型LP</h3>
-            <p>EC、SaaS、セミナーなど、魅力とベネフィットを素早く伝える構成です。</p>
+            <p>価値を1文で言い切り、ページの上で試せる見本につなぐ構成です。例：ITツール・SaaSのLP</p>
           </a>
           <a href="/portfolio-lp/lp_corporate.html" class="lp-choice-card">
             <span>ブランドの土台を整えたい</span>
             <h3>信頼・採用型LP</h3>
-            <p>企業紹介、採用、地域事業など、想いや実績を丁寧に届ける構成です。</p>
+            <p>事業と考え方を、地色の切り替えで順に届ける構成です。例：地域の設備会社のLP</p>
+          </a>
+          <a href="/case-studies/reservation-operations/" class="lp-choice-card">
+            <span>予約・相談を増やしたい</span>
+            <h3>予約導線型</h3>
+            <p>空き時間の確認から受付までを、迷わず進められる構成です。例：整体サロンの予約受付</p>
           </a>
         </div>
         <div class="lp-choice-cta">
@@ -221,42 +221,14 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>美容クリニック・歯科LP</h3>
-            <p>清潔感と信頼感を両立。行動心理に基づいた予約率向上のための設計。</p>
+            <p>料金・流れ・よくある質問を早めに見せて、納得してから予約できる構成。</p>
             <p class="lp-rationale"><span>設計意図</span>不安や比較が強い業種のため、料金・流れ・根拠を早めに見せて、納得して予約できる構成にしています。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
             <a href="/portfolio-lp/lp_clinic.html" class="lp-link">デモを見る →</a>
           </div>
         </article>
 
-        <!-- 2. Beauty -->
-        <article class="lp-card reveal" data-category="medical">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_beauty.webp" alt="エステ・脱毛・サロン系LP" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Beauty</span>
-          </div>
-          <div class="lp-info">
-            <h3>エステ・脱毛・サロン系LP</h3>
-            <p>高級感溢れるビジュアル。ユーザーの憧れを刺激し、来店意欲を高めます。</p>
-            <p class="lp-rationale"><span>設計意図</span>価格だけで比較されやすいため、施術後のイメージ・空間の安心感・初回導線をセットで見せています。</p>
-            <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
-            <a href="/portfolio-lp/lp_beauty.html" class="lp-link">デモを見る →</a>
-          </div>
-        </article>
 
-        <!-- 3. Gym -->
-        <article class="lp-card reveal" data-category="lifestyle">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_gym.webp" alt="パーソナルジム・フィットネスLP" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Fitness</span>
-          </div>
-          <div class="lp-info">
-            <h3>パーソナルジム・フィットネスLP</h3>
-            <p>力強さとモチベーション。ビフォーアフターを効果的に見せる導線。</p>
-            <p class="lp-rationale"><span>設計意図</span>継続の不安が出やすい業種なので、成果イメージだけでなく通い方・サポート体制も伝える設計です。</p>
-            <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
-            <a href="/portfolio-lp/lp_gym.html" class="lp-link">デモを見る →</a>
-          </div>
-        </article>
 
         <!-- 4. EC -->
         <article class="lp-card reveal" data-category="lifestyle">
@@ -266,7 +238,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>商品販売・EC特化LP</h3>
-            <p>購買心理を徹底追求。商品の魅力を引き出し、即座の注文へ繋げます。</p>
+            <p>商品の特徴、使う場面、購入ボタンまでの距離を短く整理した構成。</p>
             <p class="lp-rationale"><span>設計意図</span>短時間で判断されるため、ベネフィット、使用場面、購入ボタンまでの距離を短くしています。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
             <a href="/portfolio-lp/lp_ec.html" class="lp-link">デモを見る →</a>
@@ -296,7 +268,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>不動産・戸建・マンションLP</h3>
-            <p>一生の買い物を支える安心感。物件の魅力を高精細なレイアウトで表現。</p>
+            <p>物件の写真、周辺の情報、相談の入口を分けて、比べながら検討できる構成。</p>
             <p class="lp-rationale"><span>設計意図</span>検討期間が長い商材のため、写真、周辺情報、相談導線を分けて保存・比較しやすくしています。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜144,000円前後</p>
             <a href="/portfolio-lp/lp_realestate.html" class="lp-link">デモを見る →</a>
@@ -311,27 +283,13 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>士業・コンサルティング・スクールLP</h3>
-            <p>権威性と専門性。読み手の信頼を勝ち取る情報の整理とライティング支援。</p>
+            <p>対応できる範囲、費用、初回相談の流れを整理して、相談しやすくする構成。</p>
             <p class="lp-rationale"><span>設計意図</span>専門性が伝わらないと相談されにくいため、実績、対応範囲、初回相談の流れを丁寧に整理します。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
             <a href="/portfolio-lp/lp_lawyer.html" class="lp-link">デモを見る →</a>
           </div>
         </article>
 
-        <!-- 8. Seminar -->
-        <article class="lp-card reveal" data-category="lifestyle">
-          <div class="lp-visual">
-            <img src="/portfolio-lp/images/hero_seminar.webp" alt="投資・教育セミナーLP" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
-            <span class="lp-tag">Education</span>
-          </div>
-          <div class="lp-info">
-            <h3>投資・教育セミナーLP</h3>
-            <p>期待感を最大化。成功イメージを共有し、申込へのステップを最適化。</p>
-            <p class="lp-rationale"><span>設計意図</span>誇張に見えやすい分野のため、学べる内容、対象者、申込前の確認事項を明確にしています。</p>
-            <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
-            <a href="/portfolio-lp/lp_seminar.html" class="lp-link">デモを見る →</a>
-          </div>
-        </article>
 
         <!-- 9. Recruit -->
         <article class="lp-card reveal" data-category="business">
@@ -341,7 +299,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>採用・リクルーティングLP</h3>
-            <p>企業の想いを届ける。未来の仲間へ、共感と憧れを生むブランディング。</p>
+            <p>仕事の内容、働き方、選考の流れを先に見せて、応募前の疑問に答える構成。</p>
             <p class="lp-rationale"><span>設計意図</span>応募前に職場の空気を知りたい人が多いため、価値観、働き方、選考ステップを先に見せています。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜144,000円前後</p>
             <a href="/portfolio-lp/lp_recruit.html" class="lp-link">デモを見る →</a>
@@ -356,7 +314,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>地域振興・カフェ・店舗LP</h3>
-            <p>温かみと独自性。その場所、その店にしかない空気感をデジタルで再現。</p>
+            <p>お店の雰囲気、メニュー、場所と時間を近くにまとめて、来店を決めやすくする構成。</p>
             <p class="lp-rationale"><span>設計意図</span>来店理由が感情に左右されやすいため、雰囲気、場所、メニュー、アクセスを近い距離で見せています。</p>
             <p class="lp-price-hint"><span>参考価格</span>24,000円〜64,000円前後</p>
             <a href="/portfolio-lp/lp_local.html" class="lp-link">デモを見る →</a>
@@ -371,7 +329,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>イベント・フェス・期間限定LP</h3>
-            <p>ワクワク感と勢い。開催への期待を高めるエネルギッシュなデザイン。</p>
+            <p>日時、場所、料金、申込の入口を最初にまとめて、迷わず追える構成。</p>
             <p class="lp-rationale"><span>設計意図</span>開催日が決まっているため、日時、場所、参加メリット、申込ボタンを迷わず追える順番にしています。</p>
             <p class="lp-price-hint"><span>参考価格</span>24,000円〜64,000円前後</p>
             <a href="/portfolio-lp/lp_event.html" class="lp-link">デモを見る →</a>
@@ -419,7 +377,7 @@ const relatedCases = [
           </div>
           <div class="lp-info">
             <h3>整骨院・鍼灸・整体院LP</h3>
-            <p>安心感と技術力。痛みからの解放をイメージさせる優しいトーン。</p>
+            <p>初回の流れ、料金、よくある質問を先に見せて、初めてでも予約しやすくする構成。</p>
             <p class="lp-rationale"><span>設計意図</span>身体の悩みは不安が強いため、初回の流れ、料金、よくある質問、予約方法を先回りして見せています。</p>
             <p class="lp-price-hint"><span>参考価格</span>64,000円〜120,000円前後</p>
             <a href="/portfolio-lp/lp_sekkotsu.html" class="lp-link">デモを見る →</a>

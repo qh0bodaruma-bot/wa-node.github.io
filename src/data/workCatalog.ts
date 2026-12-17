@@ -264,7 +264,7 @@ export const workCatalog: WorkItem[] = [
       "fr": "Page pour cabinet médical"
     },
     "description": {
-      "ja": "美容クリニック、心療内科等を想定したLP制作サンプル。医療広告ガイドラインに配慮しつつ、安心感と予約導線を両立させた構成例です。",
+      "ja": "美容クリニック、心療内科等を想定したLP制作サンプル。料金・流れ・よくある質問を早めに見せ、安心感と予約導線を両立させた構成例です。",
       "en": "A sample landing page with service information and a clear route to contact.",
       "fr": "Un exemple de présentation des services et de parcours de prise de contact."
     },
