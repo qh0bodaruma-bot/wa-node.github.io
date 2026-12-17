@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MaterialIcon from '../../components/MaterialIcon.astro';
+import '../../styles/service-pages.css';
+// 業種から制作例を探す入口。/works/ はLINE連携とアプリに絞る方針（2026-09-24 決定）のため、別ページにする。
+// 掲載するリンクは公開中で作り直しの済んだデモだけ。写真待ちの作り直し中のページはここに載せない（2026-12-17）。
+const title = '業種から探す｜クリニック・飲食・建設など10業種の制作例｜和-Node';
+const description = 'クリニック、美容室、飲食店、士業、建設、製造、不動産、教室、小売、ITの10業種から、近い業務のデモと、業種に合わせて見た目を変えたLPの例を探せます。';
+
+type Demo = { title: string; href: string; why: string };
+type Industry = { key: string; icon: string; name: string; examples: string; needs: string[]; demos: Demo[] };
+
+const demo = {
+  reservation: { title: '予約受付・店舗管理', href: '/case-studies/reservation-operations/' },
+  sheets: { title: 'LINE × スプレッドシート 問い合わせ記録', href: '/case-studies/line-spreadsheet-demo/' },
+  kintone: { title: 'LINE × kintone 問い合わせ管理', href: '/case-studies/line-kintone-demo/' },
+  salesforce: { title: 'LINE × Salesforce リード管理', href: '/case-studies/line-salesforce-demo/' },
+  hubspot: { title: 'LINE × HubSpot コンタクト管理', href: '/case-studies/line-hubspot-demo/' },
+  field: { title: '協力会社の現場報告', href: '/case-studies/line-field-report-demo/' },
+  partner: { title: '代理店の訪問報告', href: '/case-studies/line-partner-visit-demo/' },
+  seminar: { title: 'セミナー・説明会の予約', href: '/case-studies/line-seminar-booking-demo/' },
+  point: { title: 'スマホのポイントカード', href: '/cafe-point-card-demo/index.html' },
+  b2b: { title: 'BtoB企業サイトの作り直し', href: '/case-studies/b2b-corporate-renewal/' },
+  ad: { title: '広告・LP・計測の改善', href: '/case-studies/ad-lp-measurement/' },
+  app: { title: 'ペット健康手帳・Flow（アプリ）', href: '/mobile-app-demo/' },
+  aiChat: { title: 'AI相談内容整理ナビ', href: '/ai-chat-demo/' },
+  fv: { title: 'ファーストビュー・色彩診断', href: '/wasm-diagnosis/' },
+  barrier: { title: 'セルフ・バリアフリー診断', href: '/barrier_free/' },
+  seo: { title: 'SEO/AEO内部診断', href: '/seo_check/' },
+  saas: { title: 'SaaSのLP（TaskFlow）', href: '/portfolio-lp/lp_saas.html' },
+  corporate: { title: '企業サイトのLP', href: '/portfolio-lp/lp_corporate.html' },
+} as const;
+const use = (k: keyof typeof demo, why: string): Demo => ({ ...demo[k], why });
+
+const industries: Industry[] = [
+  { key: 'clinic', icon: 'local_hospital', name: 'クリニック・歯科', examples: '歯科、内科、整骨院、治療院など',
+    needs: ['電話の予約受付を減らしたい', '初めての方に、来院までの流れを分かりやすく伝えたい'],
+    demos: [use('reservation', '空き枠の選択から受付、受付側の状態の変更まで'), use('sheets', 'LINEの問い合わせを表にまとめて担当者が確認'), use('barrier', '車いすで来る方の目線で入口や院内を見直す')] },
+  { key: 'salon', icon: 'self_improvement', name: '美容室・サロン', examples: '美容室、ネイル、エステ、整体など',
+    needs: ['メニューと料金、所要時間を分かりやすく見せたい', '予約と再来店のきっかけを作りたい'],
+    demos: [use('reservation', 'メニューと空き枠を選んで予約する流れ'), use('point', '来店ごとにスタンプがたまるカード'), use('hubspot', '問い合わせを顧客情報に登録し、その後の案内へ')] },
+  { key: 'food', icon: 'redeem', name: '飲食店・カフェ', examples: '飲食店、カフェ、テイクアウトの店など',
+    needs: ['常連さんを増やす仕組みを作りたい', 'お店のページの第一印象を見直したい'],
+    demos: [use('point', '紙のカードをスマホに置き換える'), use('fv', '最初の画面の見出しと配色を簡単に診断'), use('seo', '検索やAIに読まれやすいかを確かめる')] },
+  { key: 'shigyo', icon: 'policy', name: '士業・コンサル', examples: '税理士、社労士、行政書士、コンサルタントなど',
+    needs: ['相談会やセミナーの申込みをまとめたい', '相談の前に、内容を整理してもらいたい'],
+    demos: [use('seminar', '日程の選択から参加者の管理まで'), use('aiChat', '漠然とした悩みを、相談の前に言葉にする'), use('hubspot', '問い合わせから顧客情報の登録まで')] },
+  { key: 'build', icon: 'construction', name: '建設・工務店・設備', examples: '工務店、リフォーム、設備工事、点検など',
+    needs: ['協力会社からの現場報告を1か所に集めたい', '問い合わせの担当と対応の状況を見えるようにしたい'],
+    demos: [use('field', 'アカウントのない協力会社の報告をLINEで受ける'), use('kintone', '問い合わせをkintoneに登録し、担当者へ知らせる')] },
+  { key: 'maker', icon: 'precision_manufacturing', name: '製造業・BtoB', examples: '部品加工、機械、商社、BtoBサービスなど',
+    needs: ['企業サイトを、比較される前提で作り直したい', '代理店や営業の訪問の状況を知りたい'],
+    demos: [use('b2b', '企業サイト7ページと問い合わせの導線'), use('partner', '代理店の訪問報告をSalesforceに記録'), use('corporate', '会社の考え方と強みを1ページで伝える')] },
+  { key: 'realestate', icon: 'home', name: '不動産', examples: '賃貸、売買、管理会社など',
+    needs: ['反響の問い合わせを取りこぼさず追いかけたい', '広告からの問い合わせの質を見直したい'],
+    demos: [use('salesforce', '問い合わせを見込み客として登録し、商談の状況を管理'), use('ad', '広告・LP・フォームを週ごとに改善する判断の例')] },
+  { key: 'school', icon: 'school', name: '教室・スクール', examples: '学習塾、英会話、習いごと、講座など',
+    needs: ['体験や説明会の申込みをまとめたい', '申込みの後の案内を続けて送りたい'],
+    demos: [use('seminar', '説明会の予約と参加者の管理'), use('hubspot', '問い合わせからその後の案内へつなぐ'), use('ad', '広告からの申込みを見直す判断の例')] },
+  { key: 'shop', icon: 'shopping_cart', name: '小売・ネットショップ', examples: '雑貨店、専門店、ネットショップなど',
+    needs: ['お店とネットの両方で常連さんを作りたい', '広告と商品ページを見直したい'],
+    demos: [use('point', '来店ごとにたまるスマホのカード'), use('ad', '広告・LP・計測を週ごとに改善する例'), use('seo', '商品ページが検索に読まれやすいかを確かめる')] },
+  { key: 'it', icon: 'computer', name: 'IT・Webサービス', examples: 'SaaS、アプリ、Web制作、スタートアップなど',
+    needs: ['サービスの価値が伝わるLPを作りたい', 'アプリの画面の例を見てみたい'],
+    demos: [use('saas', '効果を1文で伝える最初の画面と小さな操作の例'), use('app', '記録・予定・費用の一覧を操作できるアプリ'), use('hubspot', '問い合わせからMAの配信につなぐ')] },
+];
+---
+<BaseLayout title={title} description={description} image="/images/ogp-works.png">
+<main id="main" class="service-page by-industry" data-glossary-skip>
+  <section class="bi-head">
+    <div class="s-shell">
+      <p class="bi-crumb"><a href="/works/">制作例・デモ</a><span aria-hidden="true">／</span>業種から探す</p>
+      <h1>業種から探す</h1>
+      <p class="s-intro">近い業種を選ぶと、業務に合うデモと、その業種に合わせて見た目を変えたLPの例を見られます。どれも自主制作のデモで、お客様の導入成果を示すものではありません。</p>
+      <nav class="bi-chips" aria-label="業種の一覧">
+        {industries.map((d) => <a href={`#${d.key}`}><MaterialIcon name={d.icon} />{d.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="bi-switch">
+    <div class="s-shell">
+      <div>
+        <p class="s-number">Try</p>
+        <h2>同じLPを、10の業種に着せ替える</h2>
+        <p>1つのLPの骨組みを、業種ごとの色・形・言葉・入口のボタンで作り分けたデモです。業種を切り替えて、何が変わるかを比べられます。</p>
+      </div>
+      <a class="s-button" href="/portfolio-lp/lp_switch.html">着せ替えのデモを開く<MaterialIcon name="north_east" /></a>
+    </div>
+  </section>
+
+  <section class="bi-list">
+    <div class="s-shell">
+      {industries.map((d) => (
+        <article class="bi-item" id={d.key} aria-labelledby={`${d.key}-title`}>
+          <div class="bi-side">
+            <span class="bi-icon" aria-hidden="true"><MaterialIcon name={d.icon} /></span>
+            <h2 id={`${d.key}-title`}>{d.name}</h2>
+            <p class="bi-examples">{d.examples}</p>
+            <ul class="bi-needs">{d.needs.map((n) => <li>{n}</li>)}</ul>
+            <a class="s-link" href={`/portfolio-lp/lp_switch.html?industry=${d.key}`}>この業種の見た目でLPを見る<span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="bi-demos">
+            {d.demos.map((m) => (
+              <li><a href={m.href}><span class="bi-demo-title">{m.title}</span><span class="bi-demo-why">{m.why}</span><MaterialIcon name="north_east" /></a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+      <p class="s-note">表示に決まりがある業種（医療・不動産・通信販売など）では、掲載する前に専門家の確認を前提に進めます。</p>
+    </div>
+  </section>
+
+  <section class="s-contact-band">
+    <div class="s-shell">
+      <div><h2>近い業種がなくても、ご相談いただけます</h2><p>「この業種のこのデモに近いものを」とお伝えいただくと、必要な範囲から相談できます。</p></div>
+      <a class="s-button" href="/contact/?source=by-industry">相談する<MaterialIcon name="arrow_forward" /></a>
+    </div>
+  </section>
+</main>
+</BaseLayout>
+
+<style>
+.by-industry h1,.by-industry h2{word-break:auto-phrase}
+.bi-head{padding:56px 0 36px}
+.bi-crumb{font-size:.875rem;color:var(--quiet);margin-bottom:18px}
+.bi-crumb a{color:var(--deep)}
+.bi-crumb span{margin:0 6px}
+.bi-head .s-intro{max-width:46em}
+.bi-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bi-chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid #8fa09b;border-radius:999px;background:#fffefa;font-size:.9rem;font-weight:600;text-decoration:none}
+.bi-chips a :global(.material-symbols-rounded){font-size:20px;color:var(--deep)}
+@media(hover:hover){.bi-chips a:hover{background:var(--deep);border-color:var(--deep);color:#fff}.bi-chips a:hover :global(.material-symbols-rounded){color:#fff}}
+.bi-switch{padding:0 0 48px}
+.bi-switch .s-shell{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:30px 34px;border-radius:10px;background:#16191f;color:#fff}
+.bi-switch .s-number{color:#9fd9d2}
+.bi-switch h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:6px 0 8px;color:#fff}
+.bi-switch p{margin:0;color:#cfd5dc;max-width:40em}
+.bi-switch .s-button{flex-shrink:0}
+.bi-list{padding:0 0 72px}
+.bi-item{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;padding:36px 0;border-top:1px solid var(--rule);scroll-margin-top:90px}
+.bi-icon :global(.material-symbols-rounded){font-size:26px}
+.bi-icon{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#e3ece8;color:var(--deep);margin-bottom:12px}
+.bi-item h2{font-size:1.5rem;margin-bottom:4px}
+.bi-examples{font-size:.875rem;color:var(--quiet);margin-bottom:14px}
+.bi-needs{list-style:none;padding:0;margin:0 0 14px}
+.bi-needs li{word-break:auto-phrase;position:relative;padding-left:18px;margin-bottom:6px;font-weight:600}
+.bi-needs li::before{content:'';position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--vermillion)}
+.bi-demos{list-style:none;padding:0;margin:0;display:grid;gap:10px;align-content:start}
+.bi-demos a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 20px;border:1px solid var(--rule);border-radius:8px;background:#fffefa;text-decoration:none;align-items:center}
+.bi-demo-title{font-weight:700}
+.bi-demo-why{grid-column:1;font-size:.875rem;color:var(--quiet);line-height:1.7}
+.bi-demos a :global(.material-symbols-rounded){grid-column:2;grid-row:1/span 2;color:var(--deep)}
+@media(hover:hover){.bi-demos a:hover{border-color:var(--deep)}.bi-demos a:hover .bi-demo-title{color:var(--vermillion)}}
+@media(max-width:820px){
+  .bi-item{grid-template-columns:1fr;gap:18px}
+  .bi-switch .s-shell{display:block;padding:24px}
+  .bi-switch .s-button{margin-top:18px}
+}
+@media(max-width:560px){
+  .bi-head{padding-top:36px}
+  .bi-chips a{font-size:.85rem;padding:6px 12px}
+  .bi-switch .s-button{width:100%}
+  .service-page .s-contact-band .s-shell{display:block}
+  .service-page .s-contact-band .s-button{margin-top:18px}
+}
+</style>

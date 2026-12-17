@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【ポートフォリオ】業種で着せ替えるLPデモ｜和-Node</title>
+<meta name="description" content="和-Nodeの制作サンプルです。1つのLPの骨組みを10の業種に着せ替え、色・形・言葉・入口のボタンが業種ごとにどう変わるかを比べられます。店名・料金・数値はすべて架空です。">
+<link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_switch.html">
+<link rel="stylesheet" href="/fonts/outfit.css">
+<style>
+/* 1つの骨組み（最初の画面・特長・メニュー・流れ・質問・最後の入口）を、業種ごとの色・角の丸み・
+   見出しの太さ・最初の画面の組み方・言葉で着せ替える。値は下のスクリプトの INDUSTRIES にまとめる。 */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--surface:#fff;--ink:#16191f;--muted:#5d6470;--accent:#0e7c86;--on-accent:#fff;--accent-text:#0e7c86;--pale:#e5f3f2;--line:#e2e6ec;--radius:16px;--btn-radius:10px;--head-weight:800;--head-track:.01em}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;letter-spacing:.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.shell{width:min(1120px,calc(100% - 48px));margin:0 auto}
+h1,h2,h3{font-weight:var(--head-weight);letter-spacing:var(--head-track);word-break:auto-phrase;text-wrap:balance;line-height:1.35}
+
+/* 和-Node側の案内（LPの外側）。業種で色を変えない */
+.sample-bar{background:#16191f;color:#d9dde4;font-size:12px;text-align:center;padding:7px 16px}
+.sample-bar a{color:#fff;margin-left:10px}
+.switcher{position:sticky;top:0;z-index:60;background:#f4f5f7;border-bottom:1px solid #dfe2e7;color:#16191f}
+.switcher .shell{display:flex;align-items:center;gap:14px;min-height:60px}
+.switcher-label{flex-shrink:0;font-size:13px;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:8px 2px}
+@media(min-width:901px){.chips{flex-wrap:wrap;overflow:visible}}
+.chips button{flex-shrink:0;min-height:40px;padding:0 14px;border:1px solid #c5cad3;border-radius:999px;background:#fff;color:#16191f;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button:hover{border-color:#16191f}
+.chips button[aria-pressed="true"]{background:#16191f;border-color:#16191f;color:#fff}
+.chips button:focus-visible{outline:3px solid #16191f;outline-offset:2px}
+.why{background:#f4f5f7;border-bottom:1px solid #dfe2e7;color:#16191f}
+.why .shell{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:14px 0 16px;align-items:start}
+.why h2{font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.9;white-space:nowrap}
+.why ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;font-size:13px;color:#454b55;line-height:1.7}
+.why li{padding-left:14px;position:relative}
+.why li::before{content:'';position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:#16191f}
+
+/* ここからLP本体 */
+.lp{background:var(--bg);color:var(--ink);transition:background-color .25s ease,color .25s ease}
+.lp.is-switching .lp-inner{opacity:0;transform:translateY(6px)}
+.lp-inner{transition:opacity .22s ease,transform .22s ease}
+.lp-head{border-bottom:1px solid var(--line)}
+.lp-head .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:var(--head-weight);font-size:18px;text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:calc(var(--radius) / 2);background:var(--accent);flex-shrink:0}
+.lp-head nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.lp-head nav a{text-decoration:none}
+.lp-head nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--btn-radius);border:1.5px solid transparent;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:filter .18s ease,background-color .18s ease}
+.btn-main{background:var(--accent);color:var(--on-accent)}
+.btn-main:hover{filter:brightness(.92)}
+.btn-sub{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-sub:hover{background:var(--pale)}
+.btn-small{min-height:42px;padding:0 16px;font-size:14px}
+
+.hero{padding:72px 0 80px;position:relative;overflow:hidden}
+.hero .shell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-text);background:var(--pale);padding:4px 12px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);margin-bottom:22px}
+.hero .lead{font-size:16px;color:var(--muted);max-width:32em;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.facts{position:relative;isolation:isolate;padding:28px}
+.facts::before{content:'';position:absolute;z-index:-1;background:var(--pale)}
+.facts dl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px;box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+.facts dl div{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dl div:last-child{border-bottom:0}
+.facts dt{font-size:13px;color:var(--muted);font-weight:700}
+.facts dd{font-weight:700}
+/* 最初の画面の飾りの形（業種ごと） */
+[data-shape="circle"] .facts::before{inset:-10px -40px auto auto;width:300px;height:300px;border-radius:50%}
+[data-shape="arch"] .facts::before{inset:-30px 10% -30px 10%;border-radius:999px 999px 0 0}
+[data-shape="blob"] .facts::before{inset:-16px -16px -24px 24px;border-radius:42% 58% 52% 48% / 46% 40% 60% 54%;transform:rotate(-4deg)}
+[data-shape="grid"] .facts::before{inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--pale)}
+[data-shape="stripe"] .facts::before{inset:auto -24px -18px 40px;height:56px;background:repeating-linear-gradient(-45deg,var(--accent) 0 18px,var(--ink) 18px 36px)}
+[data-shape="roof"] .facts::before{inset:-60px 0 30% 0;clip-path:polygon(50% 0,100% 46%,100% 100%,0 100%,0 46%);}
+[data-shape="dots"] .facts::before{inset:-20px -20px -20px -20px;background:radial-gradient(circle,var(--accent) 0 7px,transparent 8px) 0 0/44px 44px;opacity:.55}
+[data-shape="tiles"] .facts::before{inset:-14px auto auto -14px;width:70%;height:70%;background:var(--accent)}
+[data-shape="glow"] .facts::before{inset:-60px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 45%,transparent),transparent);filter:blur(8px)}
+/* 最初の画面の組み方（業種ごと） */
+[data-layout="center"] .hero .shell{grid-template-columns:1fr;text-align:center;justify-items:center;gap:40px}
+[data-layout="center"] .hero .lead{margin-inline:auto}
+[data-layout="center"] .actions{justify-content:center}
+[data-layout="center"] .facts{width:min(760px,100%)}
+[data-layout="center"] .facts dl{display:grid;grid-template-columns:repeat(3,1fr);padding:4px 8px}
+[data-layout="center"] .facts dl div{grid-template-columns:1fr;gap:2px;padding:16px;border-bottom:0;border-right:1px solid var(--line);text-align:center}
+[data-layout="center"] .facts dl div:last-child{border-right:0}
+[data-layout="poster"] .hero .shell{grid-template-columns:1fr;gap:40px}
+[data-layout="poster"] .hero h1{font-size:clamp(40px,6.6vw,84px);max-width:13em;line-height:1.2}
+[data-layout="poster"] .facts{padding:0}
+[data-layout="poster"] .facts::before{display:none}
+[data-layout="poster"] .facts dl{display:grid;grid-template-columns:repeat(3,1fr);padding:0;background:var(--ink);color:var(--bg);border:0;box-shadow:none}
+[data-layout="poster"] .facts dl div{grid-template-columns:1fr;gap:2px;padding:18px 24px;border-bottom:0;border-right:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+[data-layout="poster"] .facts dl div:last-child{border-right:0}
+[data-layout="poster"] .facts dt{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+
+section.block{padding:84px 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(26px,3vw,36px);margin-bottom:34px}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
+.points li{background:var(--pale);border-radius:var(--radius);padding:28px}
+.points b{display:block;font-family:'Outfit',sans-serif;font-size:13px;color:var(--accent-text);letter-spacing:.12em;margin-bottom:10px}
+.points h3{font-size:19px;margin-bottom:8px}
+.points p{color:var(--muted);font-size:15px}
+.menu{list-style:none;border-top:2px solid var(--ink)}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 4px;border-bottom:1px solid var(--line)}
+.menu h3{font-size:19px}
+.menu .meta{font-family:'Outfit',sans-serif;font-weight:700;color:var(--accent-text);white-space:nowrap;align-self:center;grid-row:span 2}
+.menu p{color:var(--muted);font-size:15px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;border:1.5px solid var(--ink);border-radius:var(--radius);padding:22px 20px;font-weight:700;position:relative}
+.flow li::before{content:counter(f,decimal-leading-zero);display:block;font-family:'Outfit',sans-serif;font-size:28px;line-height:1;color:var(--accent-text);margin-bottom:12px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 4px}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-family:'Outfit',sans-serif;font-size:22px;line-height:1;color:var(--accent-text)}
+.faq details[open] summary::after{content:'−'}
+.faq p{color:var(--muted);margin-top:12px}
+.cta{background:var(--accent);color:var(--on-accent);padding:76px 0}
+.cta .shell{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.cta h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}
+.cta p{opacity:.85}
+.cta .btn{background:var(--on-accent);color:var(--accent);flex-shrink:0}
+.cta .btn:hover{filter:none;opacity:.9}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;max-width:calc(100% - 32px);background:#16191f;color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.toast:empty{display:none}
+.lp-foot{padding:28px 0;font-size:13px;color:var(--muted)}
+.lp-foot .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa-foot{background:#16191f;color:#c9ced6;font-size:13px;padding:22px 0}
+.wa-foot .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa-foot a{color:#fff}
+
+@media(max-width:900px){
+  .lp-head nav{display:none}
+  .hero .shell{grid-template-columns:1fr;gap:36px}
+  .why ul{grid-template-columns:1fr}
+  .points{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .shell{width:calc(100% - 36px)}
+  .switcher .shell{display:block;padding-top:8px}
+  .switcher-label{display:block;font-size:12px}
+  .chips{padding-top:4px}
+  .why .shell{grid-template-columns:1fr}
+  .hero{padding:44px 0 56px}
+  .hero h1{font-size:32px}
+  [data-layout="poster"] .hero h1{font-size:38px}
+  .actions .btn{width:100%}
+  .facts{padding:16px 8px}
+  [data-layout="center"] .facts dl,[data-layout="poster"] .facts dl{grid-template-columns:1fr}
+  [data-layout="center"] .facts dl div,[data-layout="poster"] .facts dl div{border-right:0;border-bottom:1px solid var(--line);text-align:left;grid-template-columns:7em 1fr;gap:12px}
+  [data-layout="poster"] .facts dl div{border-bottom-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+  .facts dl div{grid-template-columns:6.5em 1fr}
+  section.block{padding:60px 0}
+  .menu li{grid-template-columns:1fr}
+  .menu .meta{grid-row:auto}
+  .flow{grid-template-columns:1fr}
+  .cta .shell{display:block}
+  .cta .btn{margin-top:22px;width:100%}
+  .brand{font-size:16px}
+  .lp-head .btn-small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lp,.lp-inner,.btn{transition:none}
+  .lp.is-switching .lp-inner{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar">和-Node 制作サンプル｜1つのLPを10の業種に着せ替えるデモです。店名・料金・数値はすべて架空です。<a href="/works/by-industry/">業種から探す</a><a href="/lp-portfolio/">LPサンプル集</a></div>
+
+<div class="switcher">
+  <div class="shell">
+    <span class="switcher-label" id="switch-label">業種を選ぶ</span>
+    <div class="chips" role="group" aria-labelledby="switch-label" id="chips"></div>
+  </div>
+</div>
+<aside class="why" aria-labelledby="why-title">
+  <div class="shell">
+    <h2 id="why-title">この業種で変えたところ</h2>
+    <ul id="why"></ul>
+  </div>
+</aside>
+<p class="visually-hidden" aria-live="polite" id="announce" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<div class="lp" id="lp">
+ <div class="lp-inner">
+  <header class="lp-head">
+    <div class="shell">
+      <a class="brand" href="#top" id="top"><i aria-hidden="true"></i><span data-t="name"></span></a>
+      <nav aria-label="ページ内の案内"><a href="#menu" data-t="menuTitle"></a><a href="#flow">ご利用の流れ</a><a href="#faq">よくある質問</a></nav>
+      <a class="btn btn-main btn-small" href="#cta" data-t="cta1"></a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell">
+      <div>
+        <p class="kicker" data-t="kicker"></p>
+        <h1 id="hero-title" data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" data-demo data-t="cta1"></button>
+          <button type="button" class="btn btn-sub" data-demo data-t="cta2"></button>
+        </div>
+      </div>
+      <div class="facts"><dl id="facts"></dl></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="points-title">
+    <div class="shell">
+      <h2 id="points-title" data-t="pointsTitle"></h2>
+      <ul class="points" id="points"></ul>
+    </div>
+  </section>
+
+  <section class="block" id="menu" aria-labelledby="menu-title">
+    <div class="shell">
+      <h2 id="menu-title" data-t="menuTitle"></h2>
+      <ul class="menu" id="menu-list"></ul>
+    </div>
+  </section>
+
+  <section class="block" id="flow" aria-labelledby="flow-title">
+    <div class="shell">
+      <h2 id="flow-title">ご利用の流れ</h2>
+      <ol class="flow" id="flow-list"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="shell">
+      <h2 id="faq-title">よくある質問</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="cta" id="cta" aria-labelledby="cta-title">
+    <div class="shell">
+      <div>
+        <h2 id="cta-title" data-t="ctaTitle"></h2>
+        <p data-t="ctaText"></p>
+      </div>
+      <button type="button" class="btn" data-demo data-t="cta1"></button>
+    </div>
+  </section>
+
+  <footer class="lp-foot"><div class="shell"><span><span data-t="name"></span>（架空）</span><span>© 2027 Sample</span></div></footer>
+ </div>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+
+<footer class="wa-foot"><div class="shell"><span>業種で着せ替えるLPデモ｜和-Node 制作サンプル</span><span><a href="/works/by-industry/">業種から探す</a>　<a href="/lp-portfolio/">LPサンプル集へ戻る</a></span></div></footer>
+
+<script>
+// 業種ごとの着せ替えの値。文章はすべて架空の例で、効果や実績を示すものではない。
+var INDUSTRIES = [
+ {key:'clinic',label:'クリニック・歯科',name:'あおば歯科クリニック',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#12302f',muted:'#4f6463',accent:'#0e7c86',onAccent:'#ffffff',accentText:'#0b6870',pale:'#e5f3f2',line:'#d7e6e4'},
+  radius:18,btn:12,weight:700,track:'.02em',shape:'circle',layout:'split',
+  kicker:'みどり台駅から徒歩5分の歯科（架空）',h1:'通う前の不安を、先に小さく。',
+  lead:'診療の流れ、時間の目安、予約の方法。初めての方が知りたい順に並べています。',
+  cta1:'Webで予約する',cta2:'電話で問い合わせる',
+  facts:[['診療時間','9:00–18:00（木・日 休診）'],['予約','Web・電話'],['初診の目安','60分ほど']],
+  why:['最初の画面に診療時間と予約の方法を置き、探す手間を減らす','効果の言い切りは使わず、流れと時間の目安で安心感を作る（表示に決まりがある業種のため、掲載前に専門家の確認を前提にする）','白と青緑で清潔感を優先し、飾りを控える'],
+  pointsTitle:'初めての方へ',points:[['初診の流れを先に','受付から会計まで、当日の流れを4段階で示します。'],['時間の目安を表示','診療ごとに、かかる時間の目安を載せます。'],['予約の変更もWebで','前日まで、Webから日時を変えられる想定です。']],
+  menuTitle:'診療案内',menu:[['一般歯科','30分ほど','むし歯や歯ぐきの相談。'],['予防・クリーニング','45分ほど','定期的な歯の清掃と確認。'],['小児歯科','30分ほど','お子さまの歯の相談。']],
+  flow:['Webで予約','問診票に記入','診察・相談','次回の予約'],
+  faq:[['当日でも予約できますか？','空きがあれば受け付けます。Webの予約表で空きを確かめられる想定です。'],['駐車場はありますか？','建物の裏に3台分あります（架空の設定です）。']],
+  ctaTitle:'空いている日時を、Webで確かめる',ctaText:'架空のクリニックです。予約は送信されません。'},
+ {key:'salon',label:'美容室・サロン',name:'hair salon ルポ',
+  c:{bg:'#fffaf6',surface:'#ffffff',ink:'#2b1d18',muted:'#6b5a52',accent:'#b9502c',onAccent:'#ffffff',accentText:'#a4441f',pale:'#fbeae0',line:'#efdcd0'},
+  radius:24,btn:999,weight:700,track:'.04em',shape:'arch',layout:'center',
+  kicker:'駅前の小さなヘアサロン（架空）',h1:'仕上がりと時間が、予約の前に分かる。',
+  lead:'メニューごとの所要時間と料金を並べて、空いている枠からそのまま予約できます。',
+  cta1:'空き枠を見る',cta2:'LINEで相談する',
+  facts:[['営業時間','10:00–19:00（火 定休）'],['席数','3席'],['カット','4,400円〜']],
+  why:['料金と所要時間を同じ行に並べ、比べやすくする','予約の入口をメニューのすぐ近くに置く','写真が主役になる業種のため、文字を少なく余白を広くとる'],
+  pointsTitle:'はじめての方へ',points:[['所要時間を明記','施術ごとに、終わる時間の目安を示します。'],['担当を選べる','指名の有無を予約の画面で選べる想定です。'],['相談だけでも','LINEで髪の悩みを先に送れます。']],
+  menuTitle:'メニュー',menu:[['カット','60分・4,400円','シャンプーとブローを含みます。'],['カラー','90分・7,700円〜','髪の長さで変わります。'],['ヘッドスパ','30分・3,300円','ほかのメニューと組み合わせられます。']],
+  flow:['メニューを選ぶ','空き枠を選ぶ','確認のメール','当日来店'],
+  faq:[['予約の変更はできますか？','前日の19時まで、予約の画面から変えられる想定です。'],['子ども連れでも大丈夫ですか？','ベビーカーのまま入れます（架空の設定です）。']],
+  ctaTitle:'次の空き枠を、今すぐ確かめる',ctaText:'料金はすべて架空の例です。予約は送信されません。'},
+ {key:'food',label:'飲食店・カフェ',name:'キッチン オリーブ',
+  c:{bg:'#fff6e3',surface:'#fffdf7',ink:'#2a1a12',muted:'#6a5545',accent:'#c8361f',onAccent:'#ffffff',accentText:'#b02e19',pale:'#ffe8c2',line:'#ecd9b8'},
+  radius:8,btn:8,weight:900,track:'0',shape:'blob',layout:'poster',
+  kicker:'商店街の洋食店（架空）',h1:'今日のランチ、ここで決まる。',
+  lead:'日替わりの献立、席の空き、テイクアウトの受け取り時間。来店前に知りたいことを1画面に。',
+  cta1:'席を予約する',cta2:'テイクアウトを頼む',
+  facts:[['ランチ','11:30–14:30'],['ディナー','17:30–21:00'],['席数','24席']],
+  why:['営業時間を最初の画面のいちばん目立つ帯に置く','料理名と価格を大きく、説明は短くする','暖かい赤とクリーム色で、親しみやすさを優先する'],
+  pointsTitle:'お店の楽しみ方',points:[['日替わりランチ','毎朝決める3品から選べます。'],['テイクアウト','受け取り時間を指定して注文できる想定です。'],['ポイントカード','来店ごとにスマホのカードにスタンプがたまります。']],
+  menuTitle:'今日のランチ',menu:[['ハンバーグ定食','1,100円','ライスとスープ付き。'],['オムライス','980円','半熟の卵とデミグラスソース。'],['季節の野菜カレー','1,000円','辛さを3段階から選べます。']],
+  flow:['人数と時間を選ぶ','名前と電話番号','確認のメール','来店'],
+  faq:[['予約なしでも入れますか？','空いていれば入れます。昼は12時台が混みやすい想定です。'],['アレルギーの相談はできますか？','予約のときに入力欄からお知らせください。']],
+  ctaTitle:'今日の席の空きを見る',ctaText:'献立・価格は架空の例です。予約は送信されません。'},
+ {key:'shigyo',label:'士業・コンサル',name:'みなと会計事務所',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#111827',muted:'#4b5563',accent:'#1e3a8a',onAccent:'#ffffff',accentText:'#1e3a8a',pale:'#eef2fb',line:'#dfe4ee'},
+  radius:4,btn:4,weight:700,track:'.03em',shape:'grid',layout:'split',
+  kicker:'創業と小さな会社の会計事務所（架空）',h1:'最初の相談で、何が決まるかを先に。',
+  lead:'相談の流れ、料金の考え方、用意する書類。依頼する前の迷いを順にほどく構成です。',
+  cta1:'初回相談を予約する',cta2:'料金の目安を見る',
+  facts:[['相談','平日 9:00–17:00'],['方法','来所・オンライン'],['初回相談','60分']],
+  why:['実績の言い切りではなく、相談の進め方と料金の考え方で信頼を作る','用意する書類を先に示し、相談前の準備を助ける','紺と白、角の少ない形で落ち着きを出す'],
+  pointsTitle:'ご相談の進め方',points:[['料金の考え方を公開','月々と決算の料金を、規模別の表で示します。'],['用意する書類','相談の前にそろえる書類をリストにします。'],['オンラインでも','画面共有で書類を見ながら話せる想定です。']],
+  menuTitle:'ご相談の例',menu:[['創業の相談','60分','開業の届出や帳簿の付け方の始め方。'],['月々の記帳','月1回','帳簿の確認と相談。'],['決算と申告','年1回','決算書と申告書の作成。']],
+  flow:['予約フォーム','事前のアンケート','初回相談','お見積り'],
+  faq:[['相談だけでも大丈夫ですか？','初回は相談だけで終えられる想定です。'],['オンラインの相談に必要なものは？','カメラ付きのパソコンかスマホがあれば足ります。']],
+  ctaTitle:'空いている相談枠を見る',ctaText:'事務所名・内容は架空の例です。予約は送信されません。'},
+ {key:'build',label:'建設・工務店',name:'はやせ工務店',
+  c:{bg:'#f6f6f3',surface:'#ffffff',ink:'#1c1c1c',muted:'#55554f',accent:'#f5a700',onAccent:'#1c1c1c',accentText:'#8a5a00',pale:'#ecece6',line:'#d9d9d2'},
+  radius:0,btn:0,weight:900,track:'0',shape:'stripe',layout:'poster',
+  kicker:'地域の住まいの修理と改修（架空）',h1:'小さな修理から、まず見に行きます。',
+  lead:'対応できる工事、見積りまでの流れ、写真で相談する方法。電話の前に確かめられます。',
+  cta1:'写真を送って相談する',cta2:'電話で相談する',
+  facts:[['対応地域','市内と隣の2市'],['受付','8:00–18:00'],['見積り','現地を見てから']],
+  why:['対応できる工事と地域を先に示し、問い合わせの行き違いを減らす','写真で相談する入口を置き、電話が苦手な人にも届ける','黄色と黒で現場の道具の色に寄せ、見出しを強く短くする'],
+  pointsTitle:'頼む前に知っておきたいこと',points:[['写真で相談','スマホで撮った写真を送るだけで相談できます。'],['見積りは現地で','現地を見てから、内訳つきで出す想定です。'],['工事の記録','工事中の写真を報告書にまとめて渡します。']],
+  menuTitle:'対応する工事',menu:[['水まわりの修理','半日〜','蛇口・トイレ・給湯器。'],['内装の改修','3日〜','床・壁紙・建具。'],['外まわり','1日〜','雨どい・塀・物置。']],
+  flow:['写真を送る','現地を見る','見積り','工事と報告'],
+  faq:[['見積りだけでもいいですか？','見積りだけで終えられる想定です。'],['急ぎの修理は？','空きがあれば当日の訪問を相談できます。']],
+  ctaTitle:'まずは写真を1枚送る',ctaText:'会社名・地域は架空の例です。送信はされません。'},
+ {key:'maker',label:'製造業・BtoB',name:'コトリ精機',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#0f172a',muted:'#475569',accent:'#335c81',onAccent:'#ffffff',accentText:'#2b4f70',pale:'#eef2f5',line:'#d8dfe6'},
+  radius:2,btn:2,weight:700,track:'.02em',shape:'grid',layout:'split',
+  kicker:'金属部品の試作と小ロット加工（架空）',h1:'図面1枚から、試作の相談を。',
+  lead:'材質と寸法、納期の目安、見積りに必要な情報。担当者が社内で説明しやすい形で載せています。',
+  cta1:'図面を添えて見積り依頼',cta2:'会社案内を見る',
+  facts:[['ロット','1〜500個'],['材質','アルミ・ステンレス・鉄'],['見積り','2営業日の目安']],
+  why:['材質・寸法・ロットを数字で並べ、社内の比較表に写しやすくする','見積りに必要な項目を先に示し、やり取りの回数を減らす','青灰と白、細い線の図面風でまじめさを出す'],
+  pointsTitle:'ご依頼の前に',points:[['仕様を数字で','材質・寸法・ロットを表で確かめられます。'],['見積りに要るもの','図面・数量・希望納期の3つで見積りできる想定です。'],['担当者が1人','最初から最後まで、同じ担当がやり取りします。']],
+  menuTitle:'加工の例',menu:[['切削加工','最大 300mm','アルミとステンレスの部品。'],['板金加工','最大 1,000mm','カバーとブラケット。'],['組立','小ロット','部品の組付けと検査。']],
+  flow:['図面を送る','仕様の確認','お見積り','試作・納品'],
+  faq:[['1個から頼めますか？','試作として1個から受ける想定です。'],['図面がなくても相談できますか？','手書きの図や現物の写真から相談できます。']],
+  ctaTitle:'図面を添えて、見積りを依頼する',ctaText:'会社名・仕様は架空の例です。送信はされません。'},
+ {key:'realestate',label:'不動産',name:'ひだまり不動産',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#1a2a20',muted:'#4d5f53',accent:'#2f7d4f',onAccent:'#ffffff',accentText:'#276b43',pale:'#e9f4ec',line:'#d6e6da'},
+  radius:12,btn:10,weight:800,track:'.02em',shape:'roof',layout:'split',
+  kicker:'駅の近くの賃貸と売買の相談（架空）',h1:'通勤と買い物で、住む街を選ぶ。',
+  lead:'駅からの距離、間取り、家賃の幅。条件で絞って、気になる部屋をまとめて問い合わせできます。',
+  cta1:'条件から部屋を探す',cta2:'来店を予約する',
+  facts:[['営業時間','10:00–19:00（水 定休）'],['取扱','賃貸・売買'],['来店','予約制']],
+  why:['条件で探す入口を最初の画面に置き、物件の一覧へ早く案内する','物件の表示に決まりがある業種のため、必要な項目をそろえる枠を作り、掲載前に専門家の確認を前提にする','緑と白で、住まいの落ち着きと明るさを出す'],
+  pointsTitle:'お部屋探しの流れ',points:[['条件で絞る','駅・間取り・家賃で物件を絞れます。'],['まとめて問い合わせ','気になる部屋を3件まで一度に問い合わせる想定です。'],['オンライン内見','ビデオ通話で部屋を見られます。']],
+  menuTitle:'よく探される条件',menu:[['駅から徒歩10分以内','賃貸','通勤を優先する方に。'],['2LDK以上','賃貸・売買','家族で住む方に。'],['ペット可','賃貸','小型犬・猫の相談。']],
+  flow:['条件を入れる','気になる部屋を保存','問い合わせ','内見'],
+  faq:[['内見だけでも大丈夫ですか？','内見だけで終えられる想定です。'],['土日も来店できますか？','水曜以外は営業する想定です。']],
+  ctaTitle:'条件を入れて、部屋を探す',ctaText:'会社名・物件は架空の例です。送信はされません。'},
+ {key:'school',label:'教室・スクール',name:'Polaris English',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#1a1a1a',muted:'#555555',accent:'#ffc53d',onAccent:'#1a1a1a',accentText:'#8a6100',pale:'#fff6d6',line:'#ece3c4'},
+  radius:20,btn:999,weight:900,track:'.01em',shape:'dots',layout:'center',
+  kicker:'小学生から大人までの英会話教室（架空）',h1:'まず1回、体験してから決める。',
+  lead:'クラスの時間割、料金、体験レッスンの流れ。申し込む前に知りたいことを順に並べました。',
+  cta1:'体験レッスンを予約',cta2:'時間割を見る',
+  facts:[['対象','小学生〜大人'],['クラス','1クラス6人まで'],['体験','1回 30分']],
+  why:['体験の申し込みを主な入口にし、迷う人の一歩を小さくする','年齢と曜日で選べるよう、コースを並べて見せる','黄色と黒で明るくしつつ、文字の読みやすさは保つ'],
+  pointsTitle:'通い方',points:[['少人数のクラス','1クラス6人までの想定です。'],['振替ができる','休んだ回は、別の曜日に振り替えられます。'],['オンラインも','自宅から参加できるクラスもあります。']],
+  menuTitle:'コース',menu:[['キッズ','週1回・50分','歌とゲームで話す練習。'],['中高生','週1回・60分','検定と学校の授業の対策。'],['大人','週1回・60分','旅行と仕事の会話。']],
+  flow:['体験を予約','体験レッスン','クラスを決める','通い始める'],
+  faq:[['途中から入れますか？','空きがあれば、月の途中からでも入れる想定です。'],['教材費はかかりますか？','コースごとに料金表に載せます（架空の設定です）。']],
+  ctaTitle:'体験レッスンの空きを見る',ctaText:'教室名・料金は架空の例です。予約は送信されません。'},
+ {key:'shop',label:'小売・ネットショップ',name:'PAPER & CO.',
+  c:{bg:'#ffffff',surface:'#ffffff',ink:'#111111',muted:'#555555',accent:'#d1176a',onAccent:'#ffffff',accentText:'#b8145d',pale:'#fde7f0',line:'#ececec'},
+  radius:0,btn:0,weight:900,track:'.01em',shape:'tiles',layout:'split',
+  kicker:'紙ものと文房具のお店（架空）',h1:'選ぶ時間も、買い物のうち。',
+  lead:'色とサイズで選べる商品の一覧、送料と届く日の目安。お店でもネットでも同じように選べます。',
+  cta1:'商品を見る',cta2:'お店の場所を見る',
+  facts:[['送料','全国一律 550円'],['発送','2営業日以内の目安'],['店舗','11:00–19:00']],
+  why:['送料と届く日の目安を先に示し、買う前の迷いを減らす','色で選べる一覧にして、見て楽しい売場にする（通信販売の表示に決まりがあるため、掲載前に確認を前提にする）','白・黒・ピンクで、商品の色を引き立てる'],
+  pointsTitle:'お買い物の案内',points:[['送料と届く日','カートに入れる前に、届く日の目安が分かります。'],['お店で受け取り','ネットで注文して、お店で受け取れる想定です。'],['ラッピング','贈り物の包装を選べます。']],
+  menuTitle:'おすすめの商品',menu:[['方眼ノート A5','660円','5色から選べます。'],['ゲルインクペン','220円','8色のセットもあります。'],['ギフトカード','1,000円〜','メッセージを添えられます。']],
+  flow:['商品を選ぶ','カートに入れる','お支払い','発送のお知らせ'],
+  faq:[['返品はできますか？','未開封なら、届いてから7日以内の想定です（架空の設定です）。'],['支払い方法は？','カードとコンビニ払いに対応する想定です。']],
+  ctaTitle:'今週入った商品を見る',ctaText:'店名・価格は架空の例です。注文はされません。'},
+ {key:'it',label:'IT・Webサービス',name:'Loopa',
+  c:{bg:'#0b1220',surface:'#111a2e',ink:'#e6edf7',muted:'#a3b1c6',accent:'#38bdf8',onAccent:'#04111c',accentText:'#7dd3fc',pale:'#16223a',line:'#24324d'},
+  radius:12,btn:10,weight:800,track:'0',shape:'glow',layout:'split',
+  kicker:'小さなチームの問い合わせ管理ツール（架空）',h1:'問い合わせを、チームの1つの画面に。',
+  lead:'メール・フォーム・LINEの問い合わせを1か所に集め、担当と対応の状況を見えるようにするサービスです。',
+  cta1:'無料で試す',cta2:'資料を見る',
+  facts:[['料金','月 1,980円〜'],['お試し','14日間'],['つなげる窓口','メール・フォーム・LINE']],
+  why:['何ができるかを1文で言い切り、料金とお試しの期間を最初の画面に出す','比べる人が多い業種のため、プランを表のように並べる','暗い背景と水色で、道具としての軽さを出す'],
+  pointsTitle:'できること',points:[['1か所に集める','複数の窓口の問い合わせを1つの一覧にします。'],['担当を決める','問い合わせごとに担当と期限を付けられます。'],['状況が見える','未対応・対応中・完了を色で分けます。']],
+  menuTitle:'料金プラン',menu:[['Starter','月 1,980円','3人まで。'],['Team','月 4,980円','10人まで。'],['Business','お見積り','11人以上。']],
+  flow:['アカウント作成','窓口をつなぐ','メンバーを招待','使い始める'],
+  faq:[['途中でプランを変えられますか？','いつでも変えられる想定です。'],['データはどこに保存されますか？','架空のサービスのため、実際の保存先はありません。']],
+  ctaTitle:'14日間、無料で試す',ctaText:'サービス名・料金は架空の例です。登録はされません。'}
+];
+
+(function(){
+  var root=document.documentElement, lp=document.getElementById('lp');
+  var chips=document.getElementById('chips'), announce=document.getElementById('announce'), toast=document.getElementById('toast');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var current=null, toastTimer=null;
+  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function clear(node){while(node.firstChild)node.removeChild(node.firstChild)}
+  function byKey(k){for(var i=0;i<INDUSTRIES.length;i++)if(INDUSTRIES[i].key===k)return INDUSTRIES[i];return null}
+
+  INDUSTRIES.forEach(function(d){
+    var b=el('button',d.label);b.type='button';b.dataset.key=d.key;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){select(d.key,true)});
+    chips.appendChild(b);
+  });
+
+  function paint(d){
+    var s=root.style,c=d.c;
+    s.setProperty('--bg',c.bg);s.setProperty('--surface',c.surface);s.setProperty('--ink',c.ink);s.setProperty('--muted',c.muted);
+    s.setProperty('--accent',c.accent);s.setProperty('--on-accent',c.onAccent);s.setProperty('--accent-text',c.accentText);
+    s.setProperty('--pale',c.pale);s.setProperty('--line',c.line);
+    s.setProperty('--radius',d.radius+'px');s.setProperty('--btn-radius',d.btn+'px');
+    s.setProperty('--head-weight',String(d.weight));s.setProperty('--head-track',d.track);
+    lp.dataset.shape=d.shape;lp.dataset.layout=d.layout;
+    document.querySelectorAll('[data-t]').forEach(function(n){n.textContent=d[n.dataset.t]});
+    var why=document.getElementById('why');clear(why);d.why.forEach(function(t){why.appendChild(el('li',t))});
+    var facts=document.getElementById('facts');clear(facts);
+    d.facts.forEach(function(f){var row=el('div');row.appendChild(el('dt',f[0]));row.appendChild(el('dd',f[1]));facts.appendChild(row)});
+    var pts=document.getElementById('points');clear(pts);
+    d.points.forEach(function(p,i){var li=el('li');li.appendChild(el('b','0'+(i+1)));li.appendChild(el('h3',p[0]));li.appendChild(el('p',p[1]));pts.appendChild(li)});
+    var menu=document.getElementById('menu-list');clear(menu);
+    d.menu.forEach(function(m){var li=el('li');li.appendChild(el('h3',m[0]));li.appendChild(el('span',m[1],'meta'));li.appendChild(el('p',m[2]));menu.appendChild(li)});
+    var flow=document.getElementById('flow-list');clear(flow);d.flow.forEach(function(t){flow.appendChild(el('li',t))});
+    var faq=document.getElementById('faq-list');clear(faq);
+    d.faq.forEach(function(q){var det=el('details');det.appendChild(el('summary',q[0]));det.appendChild(el('p',q[1]));faq.appendChild(det)});
+    toast.textContent='';
+    document.title='【ポートフォリオ】'+d.name+'（'+d.label+'）｜業種で着せ替えるLPデモ｜和-Node';
+  }
+
+  function select(key,fromUser){
+    var d=byKey(key)||INDUSTRIES[0];
+    if(current===d.key)return;
+    current=d.key;
+    chips.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.key===d.key))});
+    if(fromUser){
+      var url=new URL(location.href);url.searchParams.set('industry',d.key);history.replaceState(null,'',url);
+      announce.textContent=d.label+'の見た目に切り替えました';
+    }
+    if(fromUser&&!reduce.matches){
+      lp.classList.add('is-switching');
+      setTimeout(function(){paint(d);requestAnimationFrame(function(){lp.classList.remove('is-switching')})},200);
+      // 描画されないタブでも元に戻す
+      setTimeout(function(){lp.classList.remove('is-switching')},700);
+    }else{paint(d)}
+    var active=chips.querySelector('[data-key="'+d.key+'"]');
+    if(active&&fromUser&&active.scrollIntoView)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce.matches?'auto':'smooth'});
+  }
+
+  document.querySelectorAll('[data-demo]').forEach(function(b){
+    b.addEventListener('click',function(){toast.textContent='デモのため、ここから先には進みません。';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.textContent=''},3200)});
+  });
+
+  select(new URLSearchParams(location.search).get('industry'),false);
+  var a=chips.querySelector('[aria-pressed="true"]');
+  if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
+})();
+</script>
+</body>
+</html>
