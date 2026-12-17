@@ -133,7 +133,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   .b2b-shell { display: grid; grid-template-columns: var(--b2b-rail) minmax(0, 1fr); }
   .b2b-rail { position: sticky; top: 0; height: 100vh; padding: 36px 28px 32px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--b2b-line); background: var(--b2b-white); z-index: 50; }
   .b2b-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-  .b2b-mark { width: 38px; height: 38px; flex: none; display: grid; place-items: center; background: var(--b2b-navy); color: white; font: 600 21px/1 "Yu Mincho", "Hiragino Mincho ProN", serif; }
+  .b2b-mark { width: 38px; height: 38px; flex: none; display: grid; place-items: center; background: var(--b2b-navy); color: white; font: 700 21px/1 "Noto Sans JP", "Yu Gothic", sans-serif; }
   .b2b-brand strong { display: block; font-size: 14px; line-height: 1.4; letter-spacing: .04em; }
   .b2b-brand small { display: block; color: var(--b2b-muted); font-size: 9px; letter-spacing: .16em; }
   .b2b-nav ol { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 2px; }
@@ -154,7 +154,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   .b2b-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: var(--b2b-navy); font: 600 12px/1 "Outfit", "Noto Sans JP", sans-serif; letter-spacing: .2em; }
   .b2b-eyebrow::after { content: ''; width: 72px; height: 7px; color: currentColor; background: var(--b2b-ticks); opacity: .5; }
   .navy .b2b-eyebrow { color: white; }
-  .b2b-section-title { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.5; font-weight: 600; letter-spacing: .04em; }
+  .b2b-section-title { word-break: auto-phrase; text-wrap: balance; margin: 0; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.5; font-weight: 700; letter-spacing: .04em; }
   .b2b-section-lead { max-width: 640px; margin: 24px 0 0; color: var(--b2b-muted); font-size: 15px; }
   .navy .b2b-section-lead { color: #c9d3e6; }
 
@@ -163,7 +163,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   .b2b-hero-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 6vw, 88px); align-items: end; }
   .b2b-hero-scale { align-self: start; color: var(--b2b-navy); font: 500 11px/1.6 "Outfit", sans-serif; letter-spacing: .2em; }
   .b2b-hero-scale i { display: block; width: 100%; max-width: 360px; height: 14px; margin-bottom: 14px; background: var(--b2b-ticks); opacity: .7; }
-  .b2b-home-hero h1 { margin: 0; color: var(--b2b-navy); font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.45; font-weight: 600; letter-spacing: .06em; }
+  .b2b-home-hero h1 { word-break: auto-phrase; text-wrap: balance; margin: 0; color: var(--b2b-navy); font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.45; font-weight: 700; letter-spacing: .02em; }
   .b2b-home-hero h1 span { display: inline-block; }
   .b2b-hero-copy > p { max-width: 460px; margin: 28px 0 0; color: var(--b2b-muted); font-size: 15px; }
   .b2b-hero-photo { margin-top: clamp(48px, 6vw, 80px); aspect-ratio: 16 / 6; background: url('/images/case-studies/b2b/hokushin-factory-hero.webp') 70% 35% / cover no-repeat; }
@@ -192,7 +192,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   .b2b-section:not(.navy) .b2b-feature-card { border-right-color: var(--b2b-line); }
   .b2b-section:not(.navy) .b2b-feature-grid { border-top-color: var(--b2b-navy); }
   .b2b-feature-card .material-symbols-rounded { display: block; margin-bottom: 26px; font-size: 28px; opacity: .9; }
-  .b2b-feature-card h3 { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 22px; font-weight: 600; }
+  .b2b-feature-card h3 { margin: 0; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 22px; font-weight: 700; }
   .b2b-feature-card p { margin: 12px 0 0; font-size: 14px; opacity: .82; }
   .b2b-feature-card a { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 13px; font-weight: 700; text-underline-offset: 5px; }
 
@@ -216,7 +216,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 
   /* 下層ページの導入 */
   .b2b-page-hero { padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 6vw, 80px); border-bottom: 1px solid var(--b2b-line); }
-  .b2b-page-hero h1 { max-width: 820px; margin: 0; color: var(--b2b-navy); font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.45; font-weight: 600; letter-spacing: .05em; }
+  .b2b-page-hero h1 { word-break: auto-phrase; text-wrap: balance; max-width: 820px; margin: 0; color: var(--b2b-navy); font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.45; font-weight: 700; letter-spacing: .02em; }
   .b2b-page-hero p { max-width: 640px; margin: 26px 0 0; color: var(--b2b-muted); font-size: 15px; }
   .b2b-page-number { margin-top: 44px; display: inline-flex; align-items: center; gap: 14px; color: var(--b2b-navy); font: 500 12px/1 "Outfit", sans-serif; letter-spacing: .16em; }
   .b2b-page-number::before { content: ''; width: 96px; height: 8px; background: var(--b2b-ticks); opacity: .6; }
@@ -232,7 +232,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   /* 相談の帯 */
   .b2b-note-band { padding: clamp(56px, 7vw, 88px) 0; background: var(--b2b-navy); color: white; }
   .b2b-note-inner { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
-  .b2b-note-inner h2 { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; }
+  .b2b-note-inner h2 { margin: 0; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; }
   .b2b-note-inner p { margin: 10px 0 0; color: #c9d3e6; font-size: 14px; }
   .b2b-note-inner .b2b-button { background: white; border-color: white; color: var(--b2b-navy) !important; }
 
