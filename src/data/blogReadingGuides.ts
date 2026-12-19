@@ -21,6 +21,11 @@ interface ReadingGuide {
 }
 
 export const blogReadingGuides: Record<string, ReadingGuide> = {
+  ypmdlroe3x: {
+    topic: 'operations',
+    audience: 'LINE連携の導入・改修を受け入れる方へ',
+    points: ['検証用のLINE公式アカウント、台帳、返信先をそろえます。', 'Webhookの疎通と、実際の受付・記録・返信を分けて確かめます。', '架空の予約を使い、合格条件と試験を止める条件を一枚にまとめます。'],
+  },
   '6prfqfl4ku': {
     topic: 'operations', audience: 'LINEと業務システムの連携を運用し、停止時の確認方法を決めたい方へ',
     points: ['Webhookの受信と、連携先への登録を別々に確認します。', '異常を見る場所と連絡先を担当者ごとに決めます。', '復旧後は受付と登録先の記録を照合します。'],
