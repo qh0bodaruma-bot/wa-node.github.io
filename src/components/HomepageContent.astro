@@ -159,7 +159,7 @@ const metaLine = { ja: 'Remote first — JA / EN / FR', en: 'Remote first — JA
       <div class="hero-copy">
         <Fragment set:html={chapter(1, 'Start')} />
         <p class="s-eyebrow">{c.eyebrow}</p>
-        <h1 class:list={{ 'is-ja': lang === 'ja' }}>{lang === 'ja' ? <>仕事のからまりを、<br />すっきりと。</> : c.title.map((line, i) => <>{i > 0 && ' '}<span>{line.split('|').map((phrase) => <span class="phrase">{phrase}</span>)}</span></>)}</h1>
+        <h1 class:list={{ 'is-ja': lang === 'ja' }}>{lang === 'ja' ? <><span><span class="phrase">仕事の</span><span class="phrase">からまりを、</span></span><span><span class="phrase">すっきりと。</span></span></> : c.title.map((line, i) => <>{i > 0 && ' '}<span>{line.split('|').map((phrase) => <span class="phrase">{phrase}</span>)}</span></>)}</h1>
         <div class="hero-reading">
         <p class="s-intro hero-lead">{lang === 'ja' ? '手作業や情報の分散を一緒に整理し、業務に合う仕組みを開発・実装します。' : c.leadShort}</p>
         {lang !== 'ja' && <p class="s-intro hero-lead-short">{c.leadShort}</p>}

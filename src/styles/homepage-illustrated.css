@@ -26,6 +26,11 @@
   font-family: inherit;
   font-size: clamp(2rem, 3.4vw, 3.4rem);
 }
+/* 日本語の見出しは1行目「仕事のからまりを、」（約9.2字幅）が欄の幅に収まる大きさにして、2行で見せる */
+@media (min-width: 821px) {
+  #main.home-illustrated .home-hero .hero-copy { container-type: inline-size; }
+  #main.home-illustrated .home-hero .hero-copy h1.is-ja { font-size: min(3.4rem, calc(100cqi / 9.4)); }
+}
 #main.home-illustrated .home-hero .hero-reading {
   padding: 0;
   border: 0;
