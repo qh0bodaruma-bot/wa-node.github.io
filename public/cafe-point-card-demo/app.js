@@ -5,6 +5,7 @@ let current, stream, scanFrame, busy = false;
 const screen = new URL(location.href).searchParams.get('screen');
 const page = screen === 'tablet' ? 'tablet' : screen === 'ticket' ? 'ticket' : 'customer';
 $(`#${page}`).hidden = false;
+document.querySelectorAll('.demo-switch a').forEach(link => { if (link.dataset.page === page) link.setAttribute('aria-current', 'page'); });
 
 // 公開用の静的版：元はNodeサーバーが担う署名・付与制限を、このブラウザ内で再現する。
 // 状態はlocalStorageだけに保存し、外部へ送信しない。
