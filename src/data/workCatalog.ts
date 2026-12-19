@@ -136,14 +136,14 @@ export const workCatalog: WorkItem[] = [
   {
     "category": "web",
     "title": {
-      "ja": "講座販売サイト",
-      "en": "Course sales website",
-      "fr": "Site de vente de formations"
+      "ja": "講座販売サイト ワイヤーフレーム",
+      "en": "Course sales website wireframe",
+      "fr": "Maquette de vente de formations"
     },
     "description": {
-      "ja": "架空の大人向け講座サイトを題材に、目的から講座を選び、比較・詳細・申込み・受講案内まで進める流れを試せる制作例です。",
-      "en": "Choose a course by purpose, then compare, read the details and try the application step. The demo is in Japanese.",
-      "fr": "Choisir une formation par objectif, comparer, lire le détail et essayer l’inscription. Démo en japonais."
+      "ja": "架空のオンライン講座を題材に、管理者が更新する情報と、将来の会員・動画・進捗機能の追加余地も示した制作例です。",
+      "en": "Explore how course information, pricing and the purchase journey fit together.",
+      "fr": "Explorer l’organisation des cours, des tarifs et du parcours d’achat."
     },
     "href": "/course-sales-demo/",
     "image": "/images/works/captures/work-05.webp",
@@ -241,14 +241,14 @@ export const workCatalog: WorkItem[] = [
   {
     "category": "web",
     "title": {
-      "ja": "地域の美容室向け予約導線LP",
-      "en": "Neighborhood hair salon booking landing page",
-      "fr": "Page de réservation pour un salon de coiffure de quartier"
+      "ja": "地域サロン・整体向け予約導線LP",
+      "en": "Local salon booking landing page",
+      "fr": "Page de réservation pour salon local"
     },
     "description": {
-      "ja": "架空の小さな美容室を題材に、料金と所要時間、はじめての日の流れ、アクセス、LINE予約導線をスマホで確かめやすく整理したサンプルです。",
-      "en": "Follow a sample journey for a small hair salon, from prices and the first visit to a booking inquiry. The demo is in Japanese.",
-      "fr": "Suivre le parcours d’un petit salon de coiffure, des tarifs à la demande de réservation. Démo en japonais."
+      "ja": "初回来店前の不安を減らすために、料金、流れ、アクセス、LINE予約導線をスマホで確認しやすく整理した架空サンプルです。",
+      "en": "Follow a sample journey from understanding a salon service to a booking inquiry.",
+      "fr": "Suivre un parcours de présentation du service jusqu’à la demande de réservation."
     },
     "href": "/salon-reservation-demo/",
     "image": "/images/works/captures/work-13.webp",

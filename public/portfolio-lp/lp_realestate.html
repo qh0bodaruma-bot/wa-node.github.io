@@ -4,399 +4,150 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>【ポートフォリオ】こみち不動産 | 地域の不動産会社のLPサンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【ポートフォリオ】不動産投資・販売LPサンプル | 高品質デザイン</title>
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_realestate.html">
-<meta name="description" content="和-Nodeによる地域の不動産会社向けランディングページの制作サンプルです。街の写真から始まり、駅ごとのエリアから物件を絞り込め、物件ごとに取引態様や情報の更新日などの項目を同じ形で並べています。">
-<link rel="stylesheet" href="/fonts/outfit.css">
+<meta name="description" content="和-Nodeによる不動産投資・販売向けランディングページの制作サンプルです。洗練された高級感のある視覚演出と、信頼を構築し投資意欲を高める論理的な情報構成案をご確認いただけます。">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* 生成り・墨・錆朱の3色。手本：小学館不動産（LN-134）の生成りの細い列と街の通りの大きな写真、
-   SANU 2nd Home Weekday（LP-05）の数字を1画面で大きく見せる帯とエリアの一覧、VUILD（YH-14）の小見出しと二段組の余白。
-   物件カードに広告の表示項目を同じ形でそろえるのは和-Nodeの独自の工夫 */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--kinari:#f2eee9;--kinari-2:#e7e0d6;--ink:#26231f;--muted:#5f5850;--rust:#a8492a;--rust-2:#8d3b21;--line:#d9d1c5;
-  --mincho:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif;}
+:root{--gold:#c8a84b;--dark:#08080c;--navy:#0c1428;--white:#f5f5f0;--text:#d8d8cc;}
 html{scroll-behavior:smooth;}
-body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:var(--kinari);line-height:1.9;letter-spacing:.03em;}
-a{color:inherit;}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px;}
-.shell{width:min(1160px,calc(100% - 48px));margin:0 auto;}
-.en{font-family:'Outfit',sans-serif;letter-spacing:.24em;text-transform:uppercase;}
-.sample-bar{background:var(--ink);color:#dcd5cb;font-size:12px;text-align:center;padding:7px 16px;}
-.sample-bar a{color:#fff;margin-left:10px;}
-header{position:sticky;top:0;z-index:40;background:rgba(242,238,233,.97);border-bottom:1px solid var(--line);}
-header .shell{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;}
-.logo{text-decoration:none;display:flex;align-items:center;gap:12px;}
-.logo i{width:30px;height:30px;border:2px solid var(--rust);border-radius:50% 50% 0 50%;transform:rotate(45deg);}
-.logo b{font-family:var(--mincho);font-weight:600;font-size:19px;letter-spacing:.1em;display:block;line-height:1.2;}
-.logo small{display:block;font-size:10px;color:var(--muted);}
-header nav{display:flex;gap:24px;font-size:14px;}
-header nav a{text-decoration:none;color:var(--muted);}
-header nav a:hover{color:var(--ink);}
-.tel{font-weight:700;text-decoration:none;color:var(--rust-2);}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;font:inherit;font-weight:700;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s;}
-.btn-rust{background:var(--rust);border-color:var(--rust);color:#fff;}
-.btn-rust:hover{background:var(--rust-2);border-color:var(--rust-2);}
-.btn-line{background:transparent;}
-.btn-line:hover{background:var(--kinari-2);}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--dark);color:var(--white);line-height:1.8;}
+.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#333,#555);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:10px 0;}
+nav{position:fixed;top:32px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:15px 60px;background:rgba(8,8,12,0.95);backdrop-filter:blur(15px);border-bottom:1px solid rgba(200,168,75,0.2);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);letter-spacing:0.1em;}
 
-/* 最初の画面：生成りの細い列と、街の通りの大きな写真 */
-.hero{display:grid;grid-template-columns:minmax(320px,34%) 1fr;min-height:min(720px,calc(100vh - 100px));}
-.hero-copy{padding:64px 40px 48px max(24px,calc((100vw - 1160px)/2));display:flex;flex-direction:column;justify-content:center;}
-.hero-copy .en{font-size:11px;color:var(--rust-2);}
-.hero h1{font-family:var(--mincho);font-weight:600;font-size:clamp(30px,3vw,42px);line-height:1.7;letter-spacing:.08em;margin:20px 0;}
-.hero-copy p{color:var(--muted);font-size:15px;}
-.hero-actions{display:flex;flex-direction:column;gap:10px;margin-top:30px;max-width:300px;}
-.hero-photo{position:relative;background:#cfc6b9 url('images/realestate/street.webp') center/cover no-repeat;margin:20px 20px 20px 0;}
-.hero-tags{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;list-style:none;}
-.hero-tags a{display:block;min-width:10em;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:6px 14px;border-left:3px solid var(--rust);}
-.hero-tags a:hover{background:var(--kinari);}
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,80px);font-style:italic;line-height:1.2;margin-bottom:20px;}
+.hero p{font-size:18px;letter-spacing:0.2em;color:var(--gold);}
 
-/* 数字の帯：掲載中の物件から計算して表示 */
-.numbers{background:var(--ink);color:#fff;}
-.numbers ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);}
-.numbers li{padding:30px 24px;border-left:1px solid rgba(255,255,255,.16);}
-.numbers li:last-child{border-right:1px solid rgba(255,255,255,.16);}
-.numbers b{display:block;font-size:11px;color:#e3b8a6;font-weight:400;}
-.numbers strong{font-family:'Outfit',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:400;line-height:1.2;}
-.numbers strong small{font-size:15px;margin-left:4px;}
-.numbers .date{font-size:clamp(22px,2.4vw,30px);}
-.numbers-note{font-size:12px;color:#bfb6aa;padding:0 0 16px;}
+.section{padding:120px 60px;max-width:1200px;margin:0 auto;}
+.sec-h2{text-align:center;font-family:'Cormorant Garamond',serif;font-size:48px;font-style:italic;color:var(--gold);margin-bottom:10px;}
+.sec-h2-jp{text-align:center;font-family:'Noto Serif JP',serif;font-size:24px;margin-bottom:60px;opacity:0.8;}
 
-.section{padding:104px 0;}
-.kicker{font-size:12px;color:var(--rust-2);margin-bottom:12px;}
-h2{font-family:var(--mincho);font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.6;letter-spacing:.06em;}
-.lead{margin-top:16px;color:var(--muted);max-width:38em;}
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,168,75,0.15);padding:40px 20px;text-align:center;transition:0.4s;}
+.card:hover{border-color:var(--gold);background:rgba(200,168,75,0.05);}
+.card h3{color:var(--gold);margin-bottom:15px;font-family:'Noto Serif JP',serif;}
 
-/* エリアから探す：沿線の図 */
-.line-map{position:relative;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
-.line-map::before{content:'';position:absolute;left:0;right:0;top:27px;height:4px;background:var(--ink);}
-.stop{position:relative;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0 28px 0 0;}
-.stop .dot{display:block;width:58px;height:58px;border-radius:50%;background:var(--kinari);border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--mincho);font-weight:600;font-size:18px;transition:background .2s,color .2s;}
-.stop[aria-pressed="true"] .dot,.stop:hover .dot{background:var(--rust);border-color:var(--rust);color:#fff;}
-.stop strong{display:block;margin-top:16px;font-family:var(--mincho);font-size:22px;font-weight:600;}
-.stop small{display:block;color:var(--muted);font-size:14px;margin-top:4px;}
-.stop .count{display:inline-block;margin-top:10px;font-size:13px;color:var(--rust-2);font-weight:700;}
-.area-all{margin-top:28px;font:inherit;font-size:14px;background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;color:var(--ink);}
+.prop-detail{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.prop-img{height:450px;background:#1a1a1a;border:1px solid rgba(200,168,75,0.2);display:flex;align-items:center;justify-content:center;font-size:100px;}
 
-/* 物件を探す */
-.listings{background:#fff;}
-.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:36px;padding:20px 22px;background:var(--kinari);}
-.filters fieldset{border:0;display:flex;gap:6px;flex-wrap:wrap;}
-.filters legend,.filters label span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;width:100%;}
-.seg button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);}
-.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
-.filters select{font:inherit;font-size:14px;min-height:40px;padding:0 10px;border:1px solid var(--line);background:#fff;color:var(--ink);}
-.result{margin-left:auto;font-size:14px;}
-.result b{font-size:22px;color:var(--rust-2);margin:0 2px;}
-.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px;}
-.card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;}
-.card-photo{aspect-ratio:4/3;background:var(--kinari-2) center/cover no-repeat;position:relative;}
-.card-photo span{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;}
-.card-photo span.sale{background:var(--rust);}
-.card-body{padding:18px 18px 16px;}
-.card h3{font-family:var(--mincho);font-weight:600;font-size:18px;line-height:1.5;}
-.card .price{font-size:24px;font-weight:700;margin-top:4px;}
-.card .price small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px;}
-.card dl{margin-top:12px;font-size:13px;border-top:1px solid var(--line);}
-.card dl div{display:grid;grid-template-columns:6.6em 1fr;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line);}
-.card dt{color:var(--muted);}
-.card .upd{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);}
-.empty{margin-top:28px;padding:28px;background:var(--kinari);text-align:center;}
-.list-note{list-style:none;margin-top:18px;font-size:13px;color:var(--muted);}
-.list-note li{padding-left:1em;text-indent:-1em;}
+.sim-table{width:100%;border:1px solid rgba(200,168,75,0.2);border-collapse:collapse;}
+.sim-table th,.sim-table td{padding:20px;border:1px solid rgba(200,168,75,0.1);text-align:center;}
+.sim-table th{background:rgba(200,168,75,0.1);color:var(--gold);}
 
-/* 住み替えの相談：小見出しと二段組 */
-.consult .shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;border-top:1px solid var(--ink);padding-top:28px;}
-.consult .label{font-size:12px;color:var(--muted);}
-.consult h2{max-width:16em;}
-.cols{columns:2;column-gap:48px;margin-top:28px;color:var(--muted);}
-.cols p{break-inside:avoid;margin-bottom:1em;}
-.consult-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line);}
-.consult-steps li{padding:22px 22px 0 0;}
-.consult-steps li+li{padding-left:22px;border-left:1px solid var(--line);}
-.consult-steps .n{font-size:12px;color:var(--rust-2);}
-.consult-steps h3{font-family:var(--mincho);font-weight:600;font-size:18px;margin:4px 0 6px;}
-.consult-steps p{font-size:14px;color:var(--muted);}
+.cta-re{background:linear-gradient(135deg,var(--navy),#1a2a4a);padding:100px 60px;text-align:center;border-top:1px solid var(--gold);}
+.btn-gold{background:var(--gold);color:var(--dark);padding:20px 60px;font-weight:900;text-decoration:none;display:inline-block;letter-spacing:0.1em;transition:0.3s;}
 
-/* お店 */
-.shop .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;}
-.shop-photo{aspect-ratio:4/3;background:var(--kinari-2) url('images/realestate/shop.webp') center/cover no-repeat;}
-.shop dl{margin-top:24px;}
-.shop dl div{display:grid;grid-template-columns:8em 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
-.shop dt{color:var(--muted);}
-
-/* FAQ */
-.faq{background:#fff;}
-.faq .shell{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;}
-.faq details{border-top:1px solid var(--line);padding:20px 0;}
-.faq details:last-child{border-bottom:1px solid var(--line);}
-.faq summary{cursor:pointer;font-weight:700;}
-.faq details p{margin-top:10px;color:var(--muted);font-size:15px;}
-
-.cta{background:var(--rust);color:#fff;padding:88px 0;}
-.cta .shell{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;}
-.cta .en{font-size:12px;color:#f3d4c6;}
-.cta h2{margin-top:8px;}
-.cta p{margin-top:10px;color:#f6e2d9;}
-.cta .tel-big{display:block;font-size:30px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.06em;}
-.cta small{color:#f6e2d9;}
-.cta .btn{background:#fff;border-color:#fff;color:var(--ink);margin-top:14px;}
-.cta .btn:hover{background:var(--kinari);}
-footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
-footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
-.sticky{display:none;}
-
-@media (max-width:1000px){
-  header nav{display:none;}
-  .cards{grid-template-columns:repeat(2,1fr);}
-  .consult-steps{grid-template-columns:repeat(2,1fr);}
-  .consult-steps li:nth-child(3){padding-left:0;border-left:0;}
-  .consult-steps li:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px;}
+@media(max-width:900px){
+  nav{padding:10px 20px;}.section{padding:80px 20px;}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .prop-detail{grid-template-columns:1fr;}
 }
-@media (max-width:800px){
-  .hero{grid-template-columns:1fr;min-height:0;}
-  .hero-photo{order:-1;margin:0;aspect-ratio:4/3;}
-  .hero-copy{padding:36px 24px 48px;}
-  .hero-actions{max-width:none;}
-  .numbers ul{grid-template-columns:repeat(2,1fr);}
-  .numbers li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16);}
-  .numbers li:nth-child(2){border-right:1px solid rgba(255,255,255,.16);}
-  .line-map{grid-template-columns:1fr;gap:28px;}
-  .line-map::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto;}
-  .stop{display:grid;grid-template-columns:58px 1fr;column-gap:18px;padding:0;}
-  .stop .dot{grid-row:1/4;}
-  .stop strong{margin-top:6px;}
-  .consult .shell,.shop .shell,.faq .shell{grid-template-columns:1fr;gap:24px;}
-  .cols{columns:1;}
-  .result{margin-left:0;width:100%;}
-}
-@media (max-width:560px){
-  .shell{width:min(100% - 32px,1160px);}
-  header .tel{display:none;}
-  .section{padding:72px 0;}
-  .cards{grid-template-columns:1fr;}
-  .consult-steps{grid-template-columns:1fr;}
-  .consult-steps li,.consult-steps li+li{padding:18px 0 0;border-left:0;}
-  .consult-steps li+li{border-top:1px solid var(--line);margin-top:18px;}
-  .hero-tags{display:none;}
-  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 10px 24px rgba(38,35,31,.25);}
-  .sticky a{display:grid;place-items:center;min-height:50px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;}
-  .sticky a:last-child{background:var(--rust);}
-  body{padding-bottom:76px;}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn,.stop .dot{transition:none;}}
+.reveal{opacity:0;transform:translateY(30px);transition:1.2s cubic-bezier(0.22, 1, 0.36, 1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
 </style>
+<link rel="stylesheet" href="premium_upgrade.css">
 </head>
 <body>
-<div class="sample-bar">和-Node 制作サンプル｜架空の不動産会社を題材にしたLPです。社名・物件・価格・所在地・免許番号・電話番号はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
+<div class="portfolio-banner"><span>PORTFOLIO</span>🎨 不動産投資LP デザインサンプル</div>
+<nav>
+  <div class="nav-logo">GRAND ESTATE</div>
+  <a href="#cta" class="btn-gold" style="padding:10px 25px; font-size:12px;">資料請求</a>
+</nav>
 
-<header>
-  <div class="shell">
-    <a class="logo" href="#top"><i aria-hidden="true"></i><span><b>こみち不動産</b><small class="en">Komichi Real Estate</small></span></a>
-    <nav aria-label="ページ内"><a href="#area">エリアから探す</a><a href="#listings">物件を探す</a><a href="#consult">住み替えの相談</a><a href="#shop">お店</a></nav>
-    <a class="tel" href="tel:000-0000-0000">☎ 000-0000-0000</a>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="en">Rent / Buy / Move</p>
-    <h1 id="hero-title">この街で、<br>次の住まいを<br>一緒に探す。</h1>
-    <p>沿線の3つの駅のまわりで、賃貸と売買の仲介、住み替えの相談をしている小さな不動産会社です。</p>
-    <div class="hero-actions"><a class="btn btn-rust" href="#listings">物件を探す</a><a class="btn btn-line" href="#consult">住み替えを相談する</a></div>
-  </div>
-  <div class="hero-photo" role="img" aria-label="昼の商店街の通り。遠くに歩く人の後ろ姿">
-    <ul class="hero-tags">
-      <li><a href="#area">エリアから探す</a></li>
-      <li><a href="#listings">物件を探す</a></li>
-      <li><a href="#shop">お店の場所</a></li>
-    </ul>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Quality and Value.<br>Asset Management</h1>
+    <p>未来を、確かな価値で。</p>
   </div>
 </section>
 
-<div class="numbers" aria-label="掲載中の物件">
-  <div class="shell">
-    <ul>
-      <li><b>掲載中の物件</b><strong><span id="nAll">0</span><small>件</small></strong></li>
-      <li><b>賃貸</b><strong><span id="nRent">0</span><small>件</small></strong></li>
-      <li><b>売買</b><strong><span id="nSale">0</span><small>件</small></strong></li>
-      <li><b>情報の更新日</b><strong class="date" id="nDate">－</strong></li>
-    </ul>
-    <p class="numbers-note">※下の物件の一覧から数えています。物件はすべて架空です。</p>
-  </div>
-</div>
-
-<section class="section" id="area" aria-labelledby="area-title">
-  <div class="shell">
-    <p class="kicker en">Area</p>
-    <h2 id="area-title">エリアから探す</h2>
-    <p class="lead">駅を選ぶと、そのまわりの物件だけが下の一覧に表示されます。</p>
-    <div class="line-map" role="group" aria-label="駅を選ぶ">
-      <button class="stop" type="button" data-station="北町" aria-pressed="false"><span class="dot" aria-hidden="true">北</span><strong>北町</strong><small>商店街と古い路地。歩いて買い物を済ませたい方に</small><span class="count" data-count="北町"></span></button>
-      <button class="stop" type="button" data-station="中央" aria-pressed="false"><span class="dot" aria-hidden="true">中</span><strong>中央</strong><small>急行が止まる駅。通勤の時間を短くしたい方に</small><span class="count" data-count="中央"></span></button>
-      <button class="stop" type="button" data-station="南が丘" aria-pressed="false"><span class="dot" aria-hidden="true">南</span><strong>南が丘</strong><small>公園と学校が近い住宅地。広さを優先したい方に</small><span class="count" data-count="南が丘"></span></button>
-    </div>
-    <button class="area-all" type="button" id="areaAll">すべての駅の物件を見る</button>
+<section class="section">
+  <h2 class="sec-h2">Investment Logic</h2>
+  <p class="sec-h2-jp">投資価値の最大化</p>
+  <div class="card-grid">
+    <div class="card reveal"><h3>資産価値の維持</h3><p>徹底したエリア選定と物件管理により、長期的な資産価値の維持を実現します。</p></div>
+    <div class="card reveal"><h3>高い収益性</h3><p>データに基づいた賃料設定と、独自のネットワークによる高い稼働率を維持します。</p></div>
+    <div class="card reveal"><h3>税務サポート</h3><p>提携税理士による節税対策のアドバイスなど、収益最大化を全方位で支援します。</p></div>
+    <div class="card reveal"><h3>出口戦略</h3><p>10年、20年先を見据えた最適なタイミングでの売却・組替案をご提示します。</p></div>
   </div>
 </section>
 
-<section class="section listings" id="listings" aria-labelledby="list-title">
-  <div class="shell">
-    <p class="kicker en">Listings</p>
-    <h2 id="list-title">物件を探す</h2>
-    <p class="lead">どの物件も、取引態様・所在地・交通・面積・築年月・情報の更新日を同じ形で載せています。</p>
-    <div class="filters">
-      <fieldset class="seg" id="fType"><legend>種類</legend>
-        <button type="button" data-v="all" aria-pressed="true">すべて</button><button type="button" data-v="rent" aria-pressed="false">賃貸</button><button type="button" data-v="sale" aria-pressed="false">売買</button>
-      </fieldset>
-      <label><span>間取り</span><select id="fLayout"><option value="all">すべて</option><option value="small">1R〜1LDK</option><option value="large">2LDK以上</option></select></label>
-      <label><span>駅から</span><select id="fWalk"><option value="99">すべて</option><option value="5">徒歩5分以内</option><option value="10">徒歩10分以内</option></select></label>
-      <label><span>駅</span><select id="fStation"><option value="all">すべて</option><option>北町</option><option>中央</option><option>南が丘</option></select></label>
-      <p class="result" aria-live="polite">該当<b id="nHit">0</b>件</p>
-    </div>
-    <ul class="cards" id="cards"></ul>
-    <p class="empty" id="empty" hidden>条件に合う物件がありません。条件を変えるか、お店にご相談ください。</p>
-    <ul class="list-note">
-      <li>※物件・価格・所在地はすべて架空です。賃料・価格は税込、管理費・共益費は別に表示しています。</li>
-      <li>※ご契約の際は、別に仲介手数料がかかります（上限は法律で決まっています）。</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section consult" id="consult" aria-labelledby="consult-title">
-  <div class="shell">
-    <p class="label en">Consultation</p>
-    <div>
-      <h2 id="consult-title">売るか、貸すか、住み続けるか。まず整理するところから。</h2>
-      <div class="cols">
-        <p>家族が増えた、子どもが独立した、親の家をどうするか決めたい。住み替えのきっかけはさまざまです。売る・貸す・買う・借りるのどれから考えるかで、進め方と時期が変わります。</p>
-        <p>はじめは、今の住まいのこと、次に住みたい場所、いつまでに動きたいかをお聞きします。売る場合は、近くで実際に成約した例をもとに、価格の考え方をご説明します。</p>
-        <p>査定や相談の段階で、契約を急がせることはありません。持ち帰ってご家族と話してから、次の一歩を決めてください。</p>
-      </div>
-      <ol class="consult-steps">
-        <li><span class="n en">01</span><h3>お話を聞く</h3><p>今の住まいと、これからの希望をお聞きします。</p></li>
-        <li><span class="n en">02</span><h3>選び方を整理</h3><p>売る・貸す・買う・借りるの順番と時期を一緒に考えます。</p></li>
-        <li><span class="n en">03</span><h3>査定・物件探し</h3><p>売る場合は査定、探す場合は条件に合う物件をご案内します。</p></li>
-        <li><span class="n en">04</span><h3>契約と引っ越し</h3><p>重要事項の説明のあと、ご納得いただいてから契約します。</p></li>
-      </ol>
+<section class="section" style="background:var(--navy);">
+  <div class="prop-detail">
+    <div class="prop-img reveal">🏢</div>
+    <div class="reveal">
+      <h2 class="sec-h2" style="text-align:left;">Property Detail</h2>
+      <p class="sec-h2-jp" style="text-align:left;">物件詳細情報</p>
+      <p style="margin-bottom:30px;">都心一等地の希少価値、洗練された建築デザイン、そして堅牢な構造。住む人には誇りを、持つ人には確かな収益を。厳選されたハイエンド物件のスペックをご紹介します。</p>
+      <table style="width:100%; border-top:1px solid rgba(200,168,75,0.3);">
+        <tr style="border-bottom:1px solid rgba(200,168,75,0.1);"><td style="padding:15px 0; color:var(--gold);">所在地</td><td>東京都港区南青山 1-X-X</td></tr>
+        <tr style="border-bottom:1px solid rgba(200,168,75,0.1);"><td style="padding:15px 0; color:var(--gold);">交通</td><td>東京メトロ銀座線「表参道」駅 徒歩5分</td></tr>
+        <tr style="border-bottom:1px solid rgba(200,168,75,0.1);"><td style="padding:15px 0; color:var(--gold);">予定価格</td><td>128,000,000円〜</td></tr>
+      </table>
     </div>
   </div>
 </section>
 
-<section class="section shop" id="shop" aria-labelledby="shop-title">
-  <div class="shell">
-    <div class="shop-photo" role="img" aria-label="ガラス戸の小さな店先と、木の看板のかかった入口"></div>
-    <div>
-      <p class="kicker en">Shop</p>
-      <h2 id="shop-title">中央駅から歩いて3分のお店</h2>
-      <dl>
-        <div><dt>所在地</dt><dd>○○市中央1丁目（架空）</dd></div>
-        <div><dt>営業時間</dt><dd>10:00–18:00（水曜休み）</dd></div>
-        <div><dt>免許番号</dt><dd>○○県知事（1）第00000号（架空）</dd></div>
-        <div><dt>取り扱い</dt><dd>賃貸・売買の仲介、住み替えの相談</dd></div>
-      </dl>
+<section class="section">
+  <h2 class="sec-h2">Simulation</h2>
+  <p class="sec-h2-jp">収益試算シミュレーション</p>
+  <table class="sim-table reveal">
+    <tr><th>保有年数</th><th>推定家賃収入</th><th>運営経費合計</th><th>キャッシュフロー</th></tr>
+    <tr><td>1年目</td><td>¥6,400,000</td><td>¥1,280,000</td><td>¥5,120,000</td></tr>
+    <tr><td>5年目</td><td>¥31,000,000</td><td>¥6,200,000</td><td>¥24,800,000</td></tr>
+    <tr><td>10年目</td><td>¥61,000,000</td><td>¥12,500,000</td><td>¥48,500,000</td></tr>
+  </table>
+</section>
+
+<section class="section" style="background:rgba(255,255,255,0.02);">
+  <h2 class="sec-h2">Management Flow</h2>
+  <p class="sec-h2-jp">万全の管理・サポート体制</p>
+  <div style="max-width:800px; margin:0 auto; display:grid; gap:30px;">
+    <div style="display:flex; gap:30px; border-left:2px solid var(--gold); padding-left:30px;">
+      <div><h3 style="color:var(--gold); margin-bottom:10px;">24時間管理体制</h3><p>入居者のトラブルや設備の故障に迅速に対応。オーナー様の手間をゼロにする運用を実現します。</p></div>
+    </div>
+    <div style="display:flex; gap:30px; border-left:2px solid var(--gold); padding-left:30px;">
+      <div><h3 style="color:var(--gold); margin-bottom:10px;">入居者審査の徹底</h3><p>独自の審査基準により、質の高い入居者を確保。滞納リスクを最小限に抑えます。</p></div>
     </div>
   </div>
 </section>
 
-<section class="section faq" id="faq" aria-labelledby="faq-title">
-  <div class="shell">
-    <div><p class="kicker en">FAQ</p><h2 id="faq-title">よくあるご質問</h2></div>
-    <div>
-      <details><summary>仲介手数料はいくらかかりますか？</summary><p>上限が法律で決まっています。物件ごとの金額は、契約の前に書面でご説明します。</p></details>
-      <details><summary>載っていない物件も探してもらえますか？</summary><p>はい。条件をお聞きして、ほかの不動産会社が扱う物件も含めてお探しします。</p></details>
-      <details><summary>査定だけでも頼めますか？</summary><p>はい。査定のあとに売るかどうかを決めていただいてかまいません。</p></details>
-      <details><summary>土日でも案内してもらえますか？</summary><p>水曜以外は、土日も内見のご案内をしています。前日までにご予約ください。</p></details>
+<section class="section">
+  <h2 class="sec-h2">FAQ</h2>
+  <p class="sec-h2-jp">よくあるご質問</p>
+  <div style="max-width:800px; margin:0 auto;">
+    <div style="margin-bottom:30px; padding-bottom:30px; border-bottom:1px solid rgba(200,168,75,0.1);">
+      <p style="color:var(--gold); font-weight:700; margin-bottom:10px;">Q. 初めての不動産投資でも大丈夫ですか？</p>
+      <p>A. はい、もちろんです。専門のコンサルタントが資産形成の基礎から丁寧にサポートいたします。</p>
+    </div>
+    <div style="margin-bottom:30px; padding-bottom:30px; border-bottom:1px solid rgba(200,168,75,0.1);">
+      <p style="color:var(--gold); font-weight:700; margin-bottom:10px;">Q. 空室リスクへの対策はありますか？</p>
+      <p>A. 強力な集客ネットワークに加え、空室時も一定の賃料を保証するサブリースプランもご用意しております。</p>
     </div>
   </div>
 </section>
 
-<section class="cta" id="cta" aria-labelledby="cta-title">
-  <div class="shell">
-    <div><p class="en">Contact</p><h2 id="cta-title">まずは、今の住まいのことから。</h2><p>電話かフォームで、相談の日時をお決めください。</p></div>
-    <div><a class="tel-big" href="tel:000-0000-0000">☎ 000-0000-0000</a><small>受付：10:00–18:00（水曜休み・架空）</small><div><a class="btn" href="#">フォームで相談する</a></div></div>
-  </div>
+<section class="cta-re" id="cta">
+  <h2 class="sec-h2" style="color:#fff;">Request Document</h2>
+  <p style="margin-bottom:40px; opacity:0.8;">理想の資産形成への第一歩。まずは詳しい資料を無料で手に入れてください。</p>
+  <a href="#" class="btn-gold">無料資料請求はこちら</a>
 </section>
-</main>
 
-<footer><div class="shell"><span>こみち不動産（架空）｜○○県知事（1）第00000号（架空）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div></footer>
-<nav class="sticky" aria-label="相談"><a href="tel:000-0000-0000">電話で相談</a><a href="#listings">物件を探す</a></nav>
+<footer style="padding:60px; text-align:center; border-top:1px solid rgba(255,255,255,0.1);">
+  <p>© 2026 Grand Estate Investment. All Rights Reserved.</p>
+  <p style="margin-top:10px; color:var(--gold); font-weight:700;">和-Node プロデュース</p>
+</footer>
+
+<a href="/works/" style="position:fixed; bottom:20px; left:20px; background:#2c2c2a; color:#fff; padding:10px 20px; border-radius:30px; text-decoration:none; z-index:9999; font-size:14px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.3s;" onmouseover="this.style.background='#d14d3a'" onmouseout="this.style.background='#2c2c2a'">← 制作例・デモに戻る</a>
 
 <script>
-(function(){
-  // 物件はすべて架空。type: rent=賃貸 / sale=売買
-  var items=[
-    {type:'rent',name:'北町2丁目のアパート',price:'6.2万円',fee:'管理費 3,000円',layout:'1K',big:false,area:'24.3㎡',station:'北町',walk:4,built:'2008年3月',deal:'仲介',addr:'○○市北町2丁目',img:'room-1',alt:'窓のある白い壁のワンルーム'},
-    {type:'sale',name:'北町の中古戸建て',price:'2,480万円',fee:'土地 92.5㎡',layout:'3LDK',big:true,area:'86.1㎡',station:'北町',walk:12,built:'1999年6月',deal:'仲介',addr:'○○市北町5丁目',img:'house-1',alt:'路地に面した2階建ての木造住宅の外観'},
-    {type:'rent',name:'中央駅前のマンション',price:'9.8万円',fee:'管理費 8,000円',layout:'1LDK',big:false,area:'40.2㎡',station:'中央',walk:3,built:'2019年2月',deal:'仲介',addr:'○○市中央1丁目',img:'room-2',alt:'床の明るいリビングとキッチン'},
-    {type:'sale',name:'中央の中古マンション',price:'3,180万円',fee:'管理費・修繕積立金 月2.4万円',layout:'2LDK',big:true,area:'61.4㎡',station:'中央',walk:5,built:'2006年4月',deal:'仲介',addr:'○○市中央2丁目',img:'room-3',alt:'バルコニーに面した和室とリビング'},
-    {type:'rent',name:'南が丘のテラスハウス',price:'11.5万円',fee:'共益費 なし',layout:'3LDK',big:true,area:'72.9㎡',station:'南が丘',walk:13,built:'2004年10月',deal:'仲介',addr:'○○市南が丘3丁目',img:'room-4',alt:'庭に面した掃き出し窓のあるリビング'},
-    {type:'sale',name:'南が丘の土地つき戸建て',price:'3,650万円',fee:'土地 128.0㎡',layout:'4LDK',big:true,area:'101.3㎡',station:'南が丘',walk:8,built:'2012年3月',deal:'仲介',addr:'○○市南が丘4丁目',img:'house-2',alt:'小さな庭と駐車場のある2階建ての住宅の外観'}
-  ];
-  var updated='2026.12.15', next='2026.12.22';
-  var state={type:'all',layout:'all',walk:99,station:'all'};
-  var cards=document.getElementById('cards');
-
-  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-  function row(dl,k,v){var d=el('div');d.appendChild(el('dt',null,k));d.appendChild(el('dd',null,v));dl.appendChild(d);}
-
-  function render(){
-    var hit=items.filter(function(it){
-      return (state.type==='all'||it.type===state.type)
-        &&(state.layout==='all'||(state.layout==='large')===it.big)
-        &&it.walk<=state.walk
-        &&(state.station==='all'||it.station===state.station);
-    });
-    cards.textContent='';
-    hit.forEach(function(it){
-      var li=el('li','card');
-      var ph=el('div','card-photo');ph.style.backgroundImage="url('images/realestate/"+it.img+".webp')";
-      ph.setAttribute('role','img');ph.setAttribute('aria-label',it.alt);
-      ph.appendChild(el('span',it.type==='sale'?'sale':'',it.type==='sale'?'売買':'賃貸'));
-      li.appendChild(ph);
-      var b=el('div','card-body');
-      b.appendChild(el('h3',null,it.name));
-      var p=el('p','price',it.price);p.appendChild(el('small',null,it.fee));b.appendChild(p);
-      var dl=el('dl');
-      row(dl,'取引態様',it.deal);row(dl,'所在地',it.addr+'（架空）');row(dl,'交通','○○線「'+it.station+'」駅 徒歩'+it.walk+'分');
-      row(dl,'間取り・面積',it.layout+'・'+it.area);row(dl,'築年月',it.built);
-      b.appendChild(dl);
-      var u=el('p','upd');u.appendChild(el('span',null,'情報更新日 '+updated));u.appendChild(el('span',null,'次回の更新予定 '+next));b.appendChild(u);
-      li.appendChild(b);cards.appendChild(li);
-    });
-    document.getElementById('nHit').textContent=hit.length;
-    document.getElementById('empty').hidden=hit.length>0;
-    document.querySelectorAll('.stop').forEach(function(s){s.setAttribute('aria-pressed',String(s.dataset.station===state.station));});
-    document.getElementById('fStation').value=state.station;
-  }
-
-  // 数字の帯と駅ごとの件数は一覧から数える
-  document.getElementById('nAll').textContent=items.length;
-  document.getElementById('nRent').textContent=items.filter(function(i){return i.type==='rent';}).length;
-  document.getElementById('nSale').textContent=items.filter(function(i){return i.type==='sale';}).length;
-  document.getElementById('nDate').textContent=updated;
-  document.querySelectorAll('[data-count]').forEach(function(c){
-    c.textContent='掲載 '+items.filter(function(i){return i.station===c.dataset.count;}).length+'件 →';
-  });
-
-  document.querySelectorAll('#fType button').forEach(function(b){b.addEventListener('click',function(){
-    state.type=b.dataset.v;
-    document.querySelectorAll('#fType button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-    render();
-  });});
-  document.getElementById('fLayout').addEventListener('change',function(e){state.layout=e.target.value;render();});
-  document.getElementById('fWalk').addEventListener('change',function(e){state.walk=+e.target.value;render();});
-  document.getElementById('fStation').addEventListener('change',function(e){state.station=e.target.value;render();});
-  document.querySelectorAll('.stop').forEach(function(s){s.addEventListener('click',function(){
-    state.station=s.dataset.station;render();
-    document.getElementById('listings').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });});
-  document.getElementById('areaAll').addEventListener('click',function(){state.station='all';render();document.getElementById('listings').scrollIntoView();});
-  render();
-})();
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="premium_upgrade.js"></script>
 </body>
 </html>
-<!-- 和-Node プロデュース -->

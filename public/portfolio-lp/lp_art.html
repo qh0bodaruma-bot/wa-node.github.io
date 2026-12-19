@@ -4,207 +4,160 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>【ポートフォリオ】光（HIKARI）個展 Light, Memory, and Quiet Color. | アート・展示会LPのサンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【ポートフォリオ】アート・ギャラリーLPサンプル | 展示・作品販売向け</title>
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_art.html">
-<meta name="description" content="和-Nodeによるアート・展示会向けランディングページの制作サンプルです。作品と会期を最初の画面で伝え、作品一覧・作家の言葉・来場予約へつなげる構成です。">
-<link rel="stylesheet" href="/fonts/outfit.css">
+<meta name="description" content="和-Nodeによるアート・ギャラリー向けランディングページの制作サンプルです。作品の世界観、作家の想い、展示情報、来場・購入導線を丁寧につなぐ構成をご確認いただけます。">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-/* 白と黒だけ。色は作品の画像に任せる。見出しは大きな欧文とゴシック。手本：東京都現代美術館（BT-17）の大きな見出し＋作品＋会期・日英併記、
-   STUDIO DETAILS（CP-09）の黒地に作品を格子で並べる一覧、KYOTOGRAPHIE（YH-20）の余白と細い線 */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--sumi:#111111;--muted:#5f5f5f;--line:#e2e2e2;--paper:#ffffff;}
+:root{--ink:#1d2630;--paper:#fbf6ee;--cream:#f1e5d4;--accent:#b94850;--gold:#b58a42;--blue:#174e5b;--muted:#746b61;}
 html{scroll-behavior:smooth;}
-body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--sumi);background:var(--paper);line-height:1.9;letter-spacing:.03em;}
-a{color:inherit;}
-a:focus-visible,button:focus-visible{outline:2px solid var(--sumi);outline-offset:3px;}
-.disp{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;letter-spacing:-.01em;}
-.shell{width:min(1160px,calc(100% - 48px));margin:0 auto;}
-.sample-bar{background:var(--sumi);color:#d0d0d0;font-size:12px;text-align:center;padding:7px 16px;}
-.sample-bar a{color:#fff;margin-left:10px;}
-header{border-bottom:1px solid var(--line);}
-header .shell{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:20px;}
-.logo{font-size:15px;letter-spacing:.3em;text-decoration:none;font-weight:500;}
-header nav{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;}
-header nav a{text-decoration:none;color:var(--muted);}
-header nav a:hover{color:var(--sumi);}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--sumi);font:inherit;font-size:14px;font-weight:600;letter-spacing:.08em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s;}
-.btn-dark{background:var(--sumi);color:#fff;}
-.btn-dark:hover{background:#333333;}
-.btn-line:hover{background:var(--sumi);color:#fff;}
-.work-img{background:#f0f0f0 var(--img) center/cover no-repeat;}
-
-/* 最初の画面：見出し＋主作品＋会期 */
-.hero{padding:48px 0 72px;}
-.hero .shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:end;}
-.hero-copy .label{font-size:12px;letter-spacing:.3em;color:var(--sumi);margin-bottom:28px;}
-.hero h1{font-size:clamp(48px,6.8vw,100px);line-height:1.02;font-weight:700;letter-spacing:-.02em;}
-.hero h1 span{display:block;}
-.hero .ja{margin-top:20px;font-size:clamp(18px,2vw,24px);}
-.hero .artist{margin-top:28px;font-size:14px;letter-spacing:.12em;}
-.hero .artist b{font-size:20px;font-weight:500;margin-right:10px;}
-.hero-work{aspect-ratio:4/5;}
-.hero-work+figcaption{margin-top:10px;font-size:12px;color:var(--muted);}
-.dates{margin-top:40px;border-top:1px solid var(--sumi);display:grid;grid-template-columns:auto 1fr;gap:4px 28px;padding-top:18px;font-size:14px;}
-.dates dt{color:var(--muted);letter-spacing:.12em;}
-.dates dd{font-weight:500;}
-.dates dd strong{font-size:22px;font-weight:500;letter-spacing:.02em;}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
-
-.section{padding:104px 0;}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px;}
-.head h2{font-size:clamp(26px,3vw,36px);font-weight:700;}
-.head p{font-size:12px;letter-spacing:.3em;color:var(--muted);}
-
-/* 展示について */
-.about .shell{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
-.about p{color:var(--muted);}
-.about blockquote{font-size:clamp(22px,2.6vw,30px);line-height:1.8;}
-.about blockquote small{display:block;margin-top:16px;font-size:13px;color:var(--muted);letter-spacing:.12em;}
-
-/* 作品一覧：黒地の格子 */
-.works{background:var(--sumi);color:#fff;}
-.works .head{border-bottom-color:#333333;}
-.works-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}
-.works-grid figure:nth-child(1){grid-column:span 5;}
-.works-grid figure:nth-child(2){grid-column:span 4;}
-.works-grid figure:nth-child(3){grid-column:span 3;align-self:end;}
-.works-grid figure:nth-child(4){grid-column:span 3;}
-.works-grid figure:nth-child(5){grid-column:span 4;}
-.works-grid figure:nth-child(6){grid-column:span 5;align-self:start;}
-.works-grid .work-img{width:100%;}
-.works-grid figcaption{margin-top:12px;font-size:13px;color:#bdbdbd;display:flex;justify-content:space-between;gap:10px;}
-.works-grid figcaption b{color:#fff;font-weight:500;}
-.works-note{margin-top:28px;font-size:12px;color:#9a9a9a;}
-
-/* 会場・来場予約 */
-.visit .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;}
-.visit table{width:100%;border-collapse:collapse;font-size:14px;}
-.visit th,.visit td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top;}
-.visit th{width:7em;color:var(--muted);font-weight:500;}
-.visit .box{border:1px solid var(--sumi);padding:32px;}
-.visit .box h3{font-size:20px;font-weight:700;margin-bottom:10px;}
-.visit .box p{color:var(--muted);font-size:14px;margin-bottom:20px;}
-.visit .box .btn{width:100%;margin-bottom:10px;}
-
-/* 過去の展示 */
-.archive ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);}
-.archive li{padding:20px 20px 20px 0;border-bottom:1px solid var(--line);}
-.archive li+li{padding-left:20px;border-left:1px solid var(--line);}
-.archive b{display:block;font-size:22px;font-weight:500;}
-.archive span{font-size:13px;color:var(--muted);}
-
-footer{padding:32px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
-footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
-footer a{color:var(--sumi);}
-
-@media (max-width:900px){
-  header nav{display:none;}
-  .hero .shell,.about .shell,.visit .shell{grid-template-columns:1fr;gap:36px;}
-  .hero-figure{order:-1;}
-  .works-grid{grid-template-columns:repeat(2,1fr);gap:16px;}
-  .works-grid figure:nth-child(n){grid-column:span 1;align-self:start;}
-  .archive ul{grid-template-columns:repeat(2,1fr);}
-  .archive li:nth-child(3){padding-left:0;border-left:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;overflow-x:hidden;}
+.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(29,38,48,.92);color:#fff;text-align:center;font-size:12px;font-weight:900;letter-spacing:.08em;padding:9px 12px;}
+nav{position:fixed;top:31px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:18px 56px;background:rgba(251,246,238,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(29,38,48,.1);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;letter-spacing:.08em;color:var(--ink);}
+.nav-link{color:var(--ink);font-size:13px;font-weight:900;text-decoration:none;border-bottom:1px solid currentColor;}
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,520px);gap:56px;align-items:center;padding:150px 7vw 90px;background:linear-gradient(135deg,#fbf6ee 0%,#f4e7d7 46%,#d9c1a3 100%);overflow:hidden;}
+.hero::before{content:"";position:absolute;width:560px;height:560px;right:-150px;top:90px;border-radius:50%;background:radial-gradient(circle,rgba(185,72,80,.34),transparent 68%);filter:blur(4px);}
+.hero::after{content:"";position:absolute;width:520px;height:220px;left:7vw;bottom:70px;border:1px solid rgba(29,38,48,.14);border-radius:999px;transform:rotate(-8deg);}
+.hero-copy,.art-stage{position:relative;z-index:1;}
+.eyebrow{display:inline-flex;margin-bottom:22px;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,7vw,88px);line-height:.95;letter-spacing:.02em;margin-bottom:28px;}
+.hero-lead{max-width:620px;color:var(--muted);font-size:18px;line-height:2;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:900;transition:.3s;}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 18px 42px rgba(29,38,48,.2);}
+.btn-secondary{border:1px solid rgba(29,38,48,.22);color:var(--ink);background:rgba(255,255,255,.42);}
+.btn:hover{transform:translateY(-3px);}
+.art-stage{min-height:520px;display:grid;place-items:center;}
+.canvas-card{position:relative;width:min(100%,420px);aspect-ratio:4/5;border:18px solid rgba(255,255,255,.72);border-radius:8px 72px 8px 72px;background:radial-gradient(circle at 30% 22%,#f7d69d,transparent 22%),radial-gradient(circle at 68% 40%,rgba(185,72,80,.78),transparent 25%),radial-gradient(circle at 48% 76%,rgba(23,78,91,.72),transparent 30%),linear-gradient(135deg,#fff7e8,#caa57f);box-shadow:0 34px 88px rgba(29,38,48,.22);transform:rotate(4deg);}
+.canvas-card::before,.canvas-card::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.66);border-radius:999px;}
+.canvas-card::before{width:118%;height:36%;left:-9%;top:42%;transform:rotate(-22deg);}
+.canvas-card::after{width:72%;height:28%;right:-18%;bottom:12%;transform:rotate(19deg);}
+.section{padding:110px 7vw;}
+.section.narrow{max-width:1120px;margin:0 auto;}
+.section-head{max-width:780px;margin:0 auto 54px;text-align:center;}
+.section-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,58px);line-height:1.08;margin-bottom:18px;}
+.section-head p{color:var(--muted);}
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.concept-card{min-height:260px;padding:34px;border:1px solid rgba(29,38,48,.12);border-radius:28px;background:rgba(255,255,255,.46);box-shadow:0 16px 42px rgba(29,38,48,.06);}
+.concept-card span{display:inline-flex;margin-bottom:18px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;}
+.concept-card h3{font-size:20px;margin-bottom:14px;}
+.concept-card p{color:var(--muted);}
+.works-band{background:var(--ink);color:#fff;}
+.works-band .section-head p{color:rgba(255,255,255,.72);}
+.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;max-width:1120px;margin:0 auto;}
+.gallery-piece{min-height:320px;border-radius:30px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden;}
+.gallery-piece::before{content:"";position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at var(--x,50%) var(--y,50%),var(--c,#b94850),transparent 34%);opacity:.82;}
+.gallery-piece:nth-child(1){--x:32%;--y:38%;--c:#b94850;}
+.gallery-piece:nth-child(2){--x:64%;--y:36%;--c:#b58a42;}
+.gallery-piece:nth-child(3){--x:44%;--y:58%;--c:#174e5b;grid-column:1 / -1;min-height:240px;}
+.gallery-piece h3,.gallery-piece p{position:relative;z-index:1;}
+.gallery-piece h3{font-family:'Cormorant Garamond',serif;font-size:34px;margin-bottom:8px;}
+.gallery-piece p{color:rgba(255,255,255,.76);}
+.visit-flow{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center;}
+.flow-list{display:grid;gap:14px;counter-reset:flow;}
+.flow-list li{list-style:none;position:relative;padding:18px 20px 18px 62px;border:1px solid rgba(29,38,48,.12);border-radius:18px;background:rgba(255,255,255,.58);font-weight:900;counter-increment:flow;}
+.flow-list li::before{content:counter(flow,decimal-leading-zero);position:absolute;left:20px;top:18px;color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1;}
+.artist-note{padding:44px;border-radius:32px;background:linear-gradient(135deg,rgba(185,72,80,.1),rgba(255,255,255,.58));border:1px solid rgba(185,72,80,.16);}
+.artist-note h2{font-family:'Cormorant Garamond',serif;font-size:44px;margin-bottom:18px;}
+.artist-note p{color:var(--muted);}
+.cta{padding:110px 7vw;text-align:center;background:linear-gradient(135deg,#efe3d2,#fbf6ee);}
+.cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,64px);line-height:1.1;margin-bottom:20px;}
+.cta p{max-width:680px;margin:0 auto 34px;color:var(--muted);}
+footer{padding:42px;text-align:center;color:var(--muted);font-size:13px;}
+.back-link{position:fixed;bottom:20px;left:20px;z-index:9999;background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.18);}
+.reveal{opacity:0;transform:translateY(28px);transition:.9s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:14px 20px;}.hero{grid-template-columns:1fr;padding:126px 24px 72px;}.art-stage{min-height:360px}.canvas-card{width:min(82vw,340px)}
+  .section{padding:82px 24px}.concept-grid,.gallery-grid,.visit-flow{grid-template-columns:1fr}.gallery-piece:nth-child(3){grid-column:auto}
 }
-@media (max-width:560px){
-  .shell{width:min(100% - 32px,1160px);}
-  .works-grid{grid-template-columns:1fr;}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
+@media(max-width:560px){.hero-actions{flex-direction:column}.btn{width:100%}.portfolio-banner{font-size:11px}.nav-logo{font-size:20px}.section-head{text-align:left}.concept-card{min-height:auto}.back-link{right:16px;left:16px;text-align:center}}
 </style>
 </head>
 <body>
-<div class="sample-bar">和-Node 制作サンプル｜架空の作家・展覧会のLPです。作家名・作品・会期・会場はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
+<div class="portfolio-banner">PORTFOLIO SAMPLE - Art / Gallery Landing Page</div>
+<nav>
+  <div class="nav-logo">HIKARI ATELIER</div>
+  <a class="nav-link" href="#reserve">VIEWING</a>
+</nav>
 
-<header>
-  <div class="shell">
-    <a class="logo disp" href="#top">HIKARI ATELIER</a>
-    <nav aria-label="ページ内"><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#visit">VISIT</a><a href="#archive">ARCHIVE</a></nav>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="shell">
-    <div class="hero-copy">
-      <p class="label">SOLO EXHIBITION 2026</p>
-      <h1 id="hero-title" class="disp"><span>Light,</span><span>Memory,</span><span>and Quiet Color.</span></h1>
-      <p class="ja disp">光と、記憶と、静かな色。</p>
-      <p class="artist"><b class="disp">光</b>HIKARI</p>
-      <dl class="dates">
-        <dt>会期</dt><dd><strong>2026.10.3 – 11.15</strong>（月曜休館）</dd>
-        <dt>会場</dt><dd>ギャラリー・ナギ（架空）</dd>
-        <dt>入場</dt><dd>無料・日時指定の予約制</dd>
-      </dl>
-      <div class="hero-actions"><a class="btn btn-dark" href="#visit">来場を予約する</a><a class="btn btn-line" href="#works">作品を見る</a></div>
+<section class="hero">
+  <div class="hero-copy reveal">
+    <span class="eyebrow">Solo Exhibition</span>
+    <h1>Light, Memory,<br>and Quiet Color.</h1>
+    <p class="hero-lead">光の粒、記憶の輪郭、静かな色彩。作品の余韻を壊さず、来場予約・作品購入・作家プロフィールへ自然につなげるアート系LPサンプルです。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#reserve">来場予約へ進む</a>
+      <a class="btn btn-secondary" href="#works">作品を見る</a>
     </div>
-    <figure class="hero-figure">
-      <div class="work-img hero-work" role="img" aria-label="作品「Red Silence」：生成りの地ににじむ深い赤の光" style="--img:url('images/art/work-01.webp')"></div>
-      <figcaption>Red Silence ／ 2026 ／ acrylic on canvas</figcaption>
-    </figure>
+  </div>
+  <div class="art-stage reveal" aria-hidden="true">
+    <div class="canvas-card"></div>
   </div>
 </section>
 
-<section class="section about" id="about" aria-labelledby="about-title">
-  <div class="shell">
-    <div>
-      <div class="head" style="display:block"><p>ABOUT THE EXHIBITION</p><h2 id="about-title" class="disp">展示について</h2></div>
-      <p>薄い色を何度も重ね、光の粒がにじむまで待つ。光（HIKARI）は、その時間ごとキャンバスに残してきました。本展では、新作6点を中心に、色が言葉になる前の記憶をたどります。</p>
-    </div>
-    <blockquote class="disp">色は、言葉になる前の記憶です。<small>— 光（HIKARI）</small></blockquote>
+<section class="section narrow">
+  <div class="section-head reveal">
+    <span class="eyebrow">Design Point</span>
+    <h2>作品を主役にしながら、行動の道筋を消さない。</h2>
+    <p>アート系LPは、強い売り込みよりも、世界観への没入と安心して次へ進める情報整理が大切です。</p>
+  </div>
+  <div class="concept-grid">
+    <article class="concept-card reveal"><span>01</span><h3>余白で作品を見せる</h3><p>説明を詰め込みすぎず、視線が作品に戻るように余白と見出しの間隔を広めに設計します。</p></article>
+    <article class="concept-card reveal"><span>02</span><h3>作家の言葉で記憶に残す</h3><p>技法や経歴だけでなく、作品に込めた想いを短い言葉で届け、共感の入口を作ります。</p></article>
+    <article class="concept-card reveal"><span>03</span><h3>来場・購入導線を静かに置く</h3><p>予約、販売、問い合わせの導線を明確にしながら、作品鑑賞の空気を壊さないトーンに整えます。</p></article>
   </div>
 </section>
 
-<section class="section works" id="works" aria-labelledby="works-title">
-  <div class="shell">
-    <div class="head"><h2 id="works-title" class="disp">出品作品</h2><p>WORKS</p></div>
-    <div class="works-grid">
-      <figure><div class="work-img" style="--img:url('images/art/work-01.webp');aspect-ratio:4/5" role="img" aria-label="Red Silence"></div><figcaption><b>Red Silence</b><span>2026</span></figcaption></figure>
-      <figure><div class="work-img" style="--img:url('images/art/work-02.webp');aspect-ratio:1" role="img" aria-label="Golden Trace"></div><figcaption><b>Golden Trace</b><span>2026</span></figcaption></figure>
-      <figure><div class="work-img" style="--img:url('images/art/work-03.webp');aspect-ratio:15/11" role="img" aria-label="Blue Distance"></div><figcaption><b>Blue Distance</b><span>2025</span></figcaption></figure>
-      <figure><div class="work-img" style="--img:url('images/art/work-04.webp');aspect-ratio:11/14" role="img" aria-label="Morning Grain"></div><figcaption><b>Morning Grain</b><span>2026</span></figcaption></figure>
-      <figure><div class="work-img" style="--img:url('images/art/work-05.webp');aspect-ratio:1" role="img" aria-label="Quiet Room"></div><figcaption><b>Quiet Room</b><span>2025</span></figcaption></figure>
-      <figure><div class="work-img" style="--img:url('images/art/work-06.webp');aspect-ratio:14/11" role="img" aria-label="Pink Echo"></div><figcaption><b>Pink Echo</b><span>2026</span></figcaption></figure>
-    </div>
-    <p class="works-note">※作品はこのLPのために作った架空の作家の作品画像です。作品の購入は会場でご相談いただける想定です。</p>
+<section class="section works-band" id="works">
+  <div class="section-head reveal">
+    <span class="eyebrow">Selected Works</span>
+    <h2>展示される作品の温度を、画面上でも伝える。</h2>
+    <p>作品群、展示テーマ、購入導線をひとつのストーリーとして見せる構成です。</p>
+  </div>
+  <div class="gallery-grid">
+    <article class="gallery-piece reveal"><h3>Red Silence</h3><p>静けさの中に残る熱を表現したメインビジュアル。</p></article>
+    <article class="gallery-piece reveal"><h3>Golden Trace</h3><p>記憶の輪郭を光でたどる小作品シリーズ。</p></article>
+    <article class="gallery-piece reveal"><h3>Blue Distance</h3><p>展示全体の余韻を支える、深い青の連作。</p></article>
   </div>
 </section>
 
-<section class="section visit" id="visit" aria-labelledby="visit-title">
-  <div class="shell">
-    <div>
-      <div class="head" style="display:block"><p>VISIT</p><h2 id="visit-title" class="disp">会場とご来場</h2></div>
-      <table>
-        <tr><th scope="row">会期</th><td>2026年10月3日（土）– 11月15日（日）</td></tr>
-        <tr><th scope="row">開館</th><td>11:00 – 19:00（入場は18:30まで）／月曜休館</td></tr>
-        <tr><th scope="row">会場</th><td>ギャラリー・ナギ（架空）／○○駅から徒歩5分</td></tr>
-        <tr><th scope="row">入場</th><td>無料。混雑を避けるため、日時指定の予約制です。</td></tr>
-      </table>
+<section class="section narrow">
+  <div class="visit-flow">
+    <div class="artist-note reveal">
+      <span class="eyebrow">Artist Message</span>
+      <h2>色は、言葉になる前の記憶です。</h2>
+      <p>作品の前で立ち止まる時間が、見る人自身の記憶と静かにつながることを願っています。展示では、色の重なりと余白の呼吸を感じていただけます。</p>
     </div>
-    <div class="box">
-      <h3 class="disp">来場の予約</h3>
-      <p>30分ごとの枠で予約できます。作品の購入についてのご相談は、予約の際にお知らせください。</p>
-      <a class="btn btn-dark" href="#">日時を選んで予約する</a>
-      <a class="btn btn-line" href="/contact/?source=lp_art">このLPの制作を相談する</a>
-    </div>
+    <ol class="flow-list reveal">
+      <li>展示テーマを読む</li>
+      <li>代表作品を見る</li>
+      <li>作家の想いを知る</li>
+      <li>開催日・会場を確認する</li>
+      <li>来場予約または作品問い合わせへ進む</li>
+    </ol>
   </div>
 </section>
 
-<section class="section archive" id="archive" aria-labelledby="archive-title">
-  <div class="shell">
-    <div class="head"><h2 id="archive-title" class="disp">これまでの展示</h2><p>ARCHIVE</p></div>
-    <ul>
-      <li><b class="disp">2025</b><span>「Blue Distance」二人展</span></li>
-      <li><b class="disp">2024</b><span>個展「朝の粒」</span></li>
-      <li><b class="disp">2023</b><span>グループ展「余白の色」</span></li>
-      <li><b class="disp">2022</b><span>初個展「光の手前」</span></li>
-    </ul>
-  </div>
+<section class="cta" id="reserve">
+  <span class="eyebrow">Viewing Reservation</span>
+  <h2>余韻が残っているうちに、次の行動へ。</h2>
+  <p>来場予約、作品購入、展示会のお問い合わせなど、目的に合わせて導線を調整できます。</p>
+  <a class="btn btn-primary" href="#">来場予約する</a>
 </section>
-</main>
 
-<footer><div class="shell"><span>光（HIKARI）・ギャラリー・ナギはいずれも架空です｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div></footer>
+<footer>
+  <p>© 2026 Hikari Atelier Exhibition Sample. Produced by Wa-Node.</p>
+</footer>
+
+<a href="/lp-portfolio/" class="back-link">LPサンプル集に戻る</a>
+
+<script>
+const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
-<!-- 和-Node プロデュース -->
