@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>QRを読むだけで、たまるポイントカード｜カフェ向けWebアプリのご説明｜和-Node</title>
+<!-- 説明用PDFの元データ。scripts/build-cafe-point-card-pdf.mjs で public/downloads/cafe-point-card-guide.pdf に書き出す。
+     内容は src/pages/case-studies/cafe-point-card.astro と同じにそろえる。配色は図解スキルの標準配色。 -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #2d3142; --sub: #4f5d75; --bg: #f5f5f5; --blue: #2e5aa8; --blue-soft: #e7edf7;
+    --accent: #eb6c36; --line: #9aa1ad; --rule: #d5d8de;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "BIZ UDPGothic", "BIZ UDゴシック", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+    color: var(--ink); font-size: 12pt; line-height: 1.75;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    word-break: auto-phrase; line-break: strict;
+  }
+  .page { position: relative; width: 210mm; height: 297mm; padding: 20mm 18mm 18mm; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .where { margin: 0 0 6mm; font-size: 9.5pt; color: var(--sub); }
+  .where b { color: var(--blue); font-weight: 700; }
+  h1 { margin: 0; font-size: 30pt; line-height: 1.4; letter-spacing: .02em; }
+  h2 { margin: 0 0 4mm; font-size: 19pt; line-height: 1.45; }
+  h3 { margin: 0 0 2.5mm; font-size: 13pt; line-height: 1.5; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0; padding-left: 1.2em; }
+  li + li { margin-top: 1.6mm; }
+  .lead { font-size: 12.5pt; color: var(--ink); margin-bottom: 8mm; }
+  .note { font-size: 10.5pt; color: var(--sub); }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 9pt; color: var(--sub); }
+
+  /* 表紙 */
+  .cover { display: flex; flex-direction: column; padding-top: 42mm; }
+  .cover .kicker { font-size: 12pt; color: var(--blue); font-weight: 700; margin-bottom: 6mm; }
+  .cover h1 { font-size: 34pt; }
+  .cover .subtitle { margin-top: 6mm; font-size: 15pt; color: var(--sub); }
+  .cover .flow { margin-top: 26mm; }
+  .cover .meta { margin-top: auto; font-size: 10.5pt; color: var(--sub); }
+  .cover .meta strong { display: block; font-size: 14pt; color: var(--ink); margin-bottom: 1mm; }
+
+  /* 流れ図（左から右へ。番号だけ色） */
+  .flow { list-style: none; margin: 0 0 9mm; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .flow li { position: relative; margin: 0; padding-right: 6mm; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; top: 5mm; left: 12mm; right: 2mm; border-top: .3mm solid var(--line); }
+  .flow .n { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 12pt; margin-bottom: 3mm; }
+  .flow strong { display: block; font-size: 12.5pt; line-height: 1.45; }
+  .flow span.d { display: block; font-size: 10.5pt; color: var(--sub); line-height: 1.55; margin-top: 1mm; }
+
+  /* 面で分ける（枠線は使わない） */
+  .panels { display: grid; gap: 5mm; }
+  .panels.two { grid-template-columns: 1fr 1fr; }
+  .panels.three { grid-template-columns: 1.35fr 1fr 1fr; }
+  .panel { background: var(--bg); border-radius: 2mm; padding: 5mm 5.5mm; }
+  .panel.main { background: var(--blue-soft); }
+  .panel ul { font-size: 11.5pt; }
+  .panel p:last-child, .panel ul:last-child { margin-bottom: 0; }
+
+  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; margin: 0; }
+  .specs div { background: var(--bg); border-radius: 2mm; padding: 4mm 5mm; }
+  .specs dt { font-size: 10pt; color: var(--sub); }
+  .specs dd { margin: .5mm 0 0; font-size: 12pt; font-weight: 700; line-height: 1.55; }
+
+  .summary { background: var(--blue-soft); border-radius: 2mm; padding: 4mm 5mm; margin: 0 0 7mm; font-size: 12pt; }
+  .summary b { color: var(--blue); }
+
+  /* 表は横罫線のみ。項目は左、整数は右 */
+  table { width: 100%; border-collapse: collapse; font-size: 11pt; margin: 0 0 6mm; }
+  th, td { text-align: left; vertical-align: top; padding: 1.9mm 3mm 1.9mm 0; border-bottom: .25mm solid var(--rule); }
+  thead th { font-size: 10pt; color: var(--sub); font-weight: 400; border-bottom: .35mm solid var(--line); }
+  tbody th { font-weight: 700; width: 38%; }
+  td.who, th.who { white-space: nowrap; width: 22mm; }
+  td:nth-child(3):not(.who) { white-space: nowrap; }
+  td.num { text-align: right; padding-right: 6mm; white-space: nowrap; }
+  th.num { text-align: right; padding-right: 6mm; }
+
+  /* 構成図（左から右へ、細いグレーの線） */
+  .equip { display: grid; grid-template-columns: 1fr 22mm 1fr 22mm 1fr; align-items: center; margin: 2mm 0 8mm; }
+  .equip .node { background: var(--bg); border-radius: 2mm; padding: 4mm; min-height: 30mm; }
+  .equip .node.main { background: var(--blue-soft); }
+  .equip .who { font-size: 9.5pt; color: var(--sub); }
+  .equip strong { display: block; font-size: 13pt; margin: .5mm 0 1mm; }
+  .equip .d { font-size: 10pt; color: var(--sub); line-height: 1.55; }
+  .equip .wire { position: relative; text-align: center; font-size: 8.5pt; color: var(--sub); }
+  .equip .wire::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: .3mm solid var(--line); }
+  .equip .wire span { position: relative; background: #fff; padding: 0 1mm; }
+
+  .price { margin: 4mm 0 0; font-weight: 700; font-size: 12.5pt; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 11mm; margin: 0 0 3.5mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .3mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--blue); color: #fff; font-size: 10pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .steps strong { display: block; }
+  .steps span { font-size: 11pt; color: var(--sub); }
+  .caution { background: #fdf0ea; border-radius: 2mm; padding: 5mm 5.5mm; }
+  .caution h3 { color: var(--ink); }
+  .caution h3::before { content: ""; display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--accent); margin-right: 2.5mm; vertical-align: middle; }
+  .contact { margin-top: 8mm; background: var(--bg); border-radius: 2mm; padding: 6mm; }
+  .contact strong { font-size: 13pt; display: block; margin-bottom: 1.5mm; }
+  .contact .url { font-size: 13pt; color: var(--blue); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="page cover">
+  <p class="kicker">カフェ向けWebアプリのご説明</p>
+  <h1>QRを読むだけで、<br>たまるポイントカード。</h1>
+  <p class="subtitle">LINE登録も、会員登録も、アプリもいりません。</p>
+  <ol class="flow" aria-label="ポイントがたまって特典券を使うまでの流れ">
+    <li><span class="n">1</span><strong>店頭のQRを読む</strong></li>
+    <li><span class="n">2</span><strong>1ポイント付く</strong></li>
+    <li><span class="n">3</span><strong>5ポイントで特典券</strong></li>
+    <li><span class="n">4</span><strong>店頭で使用済みに</strong></li>
+  </ol>
+  <div class="meta">
+    <strong>和-Node（わのーど）</strong>
+    2026年12月　|　https://www.wa-node.com/case-studies/cafe-point-card/<br>
+    和-Nodeの自主制作です。資料中の店名・特典は架空の例で、導入事例ではありません。
+  </div>
+</section>
+
+<!-- 2 できること -->
+<section class="page">
+  <p class="where"><b>1 できること</b>　2 注目ポイント　3 変えられること　4 必要な設備　5 料金と流れ　6 注意点</p>
+  <h2>QRを読むだけで1ポイント。<br>5ポイントで特典券。</h2>
+  <p class="lead">紙のカードを配る・押す・なくす手間がなくなります。お客様はスマホのカメラで店頭のQRを読むだけで、カードはスマホに表示されます。</p>
+  <ol class="flow">
+    <li><span class="n">1</span><strong>店頭のQRを読む</strong><span class="d">お客様のスマホのカメラで読みます</span></li>
+    <li><span class="n">2</span><strong>1ポイント付く</strong><span class="d">スマホにカードが表示されます</span></li>
+    <li><span class="n">3</span><strong>5ポイントで特典券</strong><span class="d">例：ドリンク1杯無料</span></li>
+    <li><span class="n">4</span><strong>店頭で使用済みにする</strong><span class="d">店員が店頭の端末で確定します</span></li>
+  </ol>
+  <dl class="specs">
+    <div><dt>お客様</dt><dd>カメラ付きのスマホがあれば使えます</dd></div>
+    <div><dt>お店</dt><dd>QRの表示と特典券の確認に、店頭の端末を1台使います</dd></div>
+    <div><dt>登録</dt><dd>会員登録・LINEの友だち登録はいりません</dd></div>
+    <div><dt>保存する情報</dt><dd>ポイントと特典券の記録をサーバーに保存。氏名・連絡先・位置情報は保存しません</dd></div>
+  </dl>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 注目ポイント -->
+<section class="page">
+  <p class="where">1 できること　<b>2 注目ポイント</b>　3 変えられること　4 必要な設備　5 料金と流れ　6 注意点</p>
+  <h2>登録なしで始められて、<br>ポイントの取りすぎも防げる。</h2>
+  <p class="lead">手軽さと、不正を防ぐ仕組みを両立しています。</p>
+  <div class="panels">
+    <div class="panel">
+      <h3>すぐ始められる</h3>
+      <ul>
+        <li>会員登録・LINEの友だち登録・アプリのインストールが不要</li>
+        <li>お客様はスマホのカメラでQRを読むだけ</li>
+        <li>機種変更のときは「引き継ぎコード」（10文字）でカードを移せる</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>ポイントの取りすぎを防ぐ</h3>
+      <ul>
+        <li>QRは30秒ごとに切り替わり、古いQRでは付かない</li>
+        <li>同じカードに付くのは1日1回まで</li>
+        <li>位置情報で、店の近くで読んだかを確かめられる（使うかはお店が選ぶ）</li>
+        <li>店頭のQR表示と特典券の使用済み操作は、店員の暗証番号でログインした端末だけ</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>特典券を使い回させない</h3>
+      <ul>
+        <li>特典券は現在時刻が動き続ける表示で、画面の写真と見分けやすい</li>
+        <li>店頭の端末で券のQRを読むか、8文字の券コードを入力して確認</li>
+        <li>使用済みにした券は、もう一度は使えない</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 変えられること -->
+<section class="page">
+  <p class="where">1 できること　2 注目ポイント　<b>3 変えられること</b>　4 必要な設備　5 料金と流れ　6 注意点</p>
+  <h2>ポイント数や見た目は、設定だけで変えられる。</h2>
+  <p class="summary" style="margin-bottom:5mm">次の項目は作り直さずに変えられます。<b>設定の変更は和-Nodeが行います</b>（お店用の管理画面はありません）。</p>
+  <table>
+    <thead><tr><th scope="col">項目</th><th scope="col">変えられる範囲</th><th scope="col">デモの設定</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">特典までのポイント数（ポイント）</th><td>2〜20</td><td>5</td></tr>
+      <tr><th scope="row">1日に付くポイントの回数（回）</th><td>1〜10</td><td>1</td></tr>
+      <tr><th scope="row">QRの切り替え間隔（秒）</th><td>5〜300</td><td>30</td></tr>
+      <tr><th scope="row">位置情報の確認</th><td>使う・使わない</td><td>使わない</td></tr>
+      <tr><th scope="row">位置情報で確かめる範囲（m）</th><td>1〜10,000</td><td>150</td></tr>
+      <tr><th scope="row">特典の内容</th><td>文言を自由に設定</td><td>ドリンク1杯無料</td></tr>
+      <tr><th scope="row">店名・ロゴ</th><td>店名と、ロゴ画像の表示・非表示</td><td>店名のみ</td></tr>
+      <tr><th scope="row">色</th><td>主な色・背景色・文字色（読みにくい組み合わせは使えない）</td><td>深緑と白</td></tr>
+      <tr><th scope="row">カードの角の丸み（px）</th><td>0〜40</td><td>14</td></tr>
+      <tr><th scope="row">スタンプの形</th><td>丸・四角・コーヒー豆</td><td>丸</td></tr>
+      <tr><th scope="row">書体</th><td>明朝・ゴシック・丸ゴシック</td><td>明朝</td></tr>
+    </tbody>
+  </table>
+  <div class="panels two">
+    <div class="panel">
+      <h3>複数の店舗も1つの仕組みで</h3>
+      <p>店舗ごとにデータと店員の暗証番号を分けます。A店のQRでB店のポイントは付きません。</p>
+    </div>
+    <div class="panel">
+      <h3>個別に開発すれば足せるもの（お見積り）</h3>
+      <ul>
+        <li>来店数や特典の利用数を見る集計画面</li>
+        <li>特典の種類を増やす（例：10ポイントでフード1品）</li>
+        <li>ポイントや特典券の有効期限</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 必要な設備 -->
+<section class="page">
+  <p class="where">1 できること　2 注目ポイント　3 変えられること　<b>4 必要な設備</b>　5 料金と流れ　6 注意点</p>
+  <h2>お店で用意するのは、<br>タブレット1台と回線だけ。</h2>
+  <p class="lead">レジとの連携や専用の機械はいりません。サーバーは和-Nodeが用意します。</p>
+  <div class="equip" role="img" aria-label="お客様のスマホと店頭タブレットが、インターネット経由で和-Nodeが用意するサーバーにつながる構成図">
+    <div class="node"><span class="who">お客様</span><strong>スマホ</strong><span class="d">QRを読む・カードと特典券を見る</span></div>
+    <div class="wire"><span>インターネット</span></div>
+    <div class="node main"><span class="who">和-Nodeが用意</span><strong>サーバー</strong><span class="d">ポイントと特典券を記録する</span></div>
+    <div class="wire"><span>インターネット</span></div>
+    <div class="node"><span class="who">お店</span><strong>店頭タブレット</strong><span class="d">QRを表示する・特典券を確認する</span></div>
+  </div>
+  <table>
+    <thead><tr><th scope="col">設備</th><th scope="col" class="who">用意する人</th><th scope="col">使い方</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">店頭タブレット 1台</th><td class="who">お店</td><td>QRを表示し続けます。特典券の確認も同じ端末でできます。ブラウザで動くので、アプリは入れません</td></tr>
+      <tr><th scope="row">インターネット回線</th><td class="who">お店</td><td>店頭タブレットをつなぎます（Wi-Fiなど）</td></tr>
+      <tr><th scope="row">カメラ付きのスマホ</th><td class="who">お客様</td><td>QRを読みます。位置情報を使う設定のときは、読む時に許可が必要です</td></tr>
+      <tr><th scope="row">サーバー</th><td class="who">和-Node</td><td>置き場所は、お店の数や運用に合わせて選びます</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 料金と導入の流れ -->
+<section class="page">
+  <p class="where">1 できること　2 注目ポイント　3 変えられること　4 必要な設備　<b>5 料金と流れ</b>　6 注意点</p>
+  <h2>料金は、初期費用と月額の2つ。<br>金額はお見積りします。</h2>
+  <p class="lead">店舗の数・変えたい内容・サーバーの置き場所を伺ってから、金額をお伝えします。</p>
+  <div class="panels three">
+    <div class="panel">
+      <h3>初期費用</h3>
+      <ul>
+        <li>店名・ロゴ・色など見た目の調整</li>
+        <li>特典・ポイント数などの設定</li>
+        <li>サーバーの準備</li>
+        <li>店頭タブレットでの動作確認と使い方の説明</li>
+      </ul>
+      <p class="price">お見積り</p>
+    </div>
+    <div class="panel">
+      <h3>月額</h3>
+      <ul>
+        <li>サーバー代</li>
+        <li>保守（動作の見守り・不具合の対応）</li>
+      </ul>
+      <p class="price">お見積り</p>
+    </div>
+    <div class="panel">
+      <h3>個別の開発</h3>
+      <ul>
+        <li>集計画面・特典の追加・有効期限など、今の版にない機能</li>
+      </ul>
+      <p class="price">内容ごとにお見積り</p>
+    </div>
+  </div>
+  <h3 style="margin-top:10mm">導入までの流れ</h3>
+  <ol class="steps">
+    <li><strong>ご相談</strong><span>今のポイントカードの運用と、やりたいことを伺います（初回30分無料）</span></li>
+    <li><strong>内容とお見積り</strong><span>特典・見た目・位置情報の使い方・サーバーの置き場所を決めます</span></li>
+    <li><strong>設定と調整</strong><span>お店の見た目に合わせて設定します</span></li>
+    <li><strong>お店で試す</strong><span>店頭タブレットとスマホで、QRの読み取りから特典券まで確かめます</span></li>
+    <li><strong>使い始める</strong><span>店員の方に操作をお伝えして、運用を始めます</span></li>
+  </ol>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 注意点 -->
+<section class="page">
+  <p class="where">1 できること　2 注目ポイント　3 変えられること　4 必要な設備　5 料金と流れ　<b>6 注意点</b></p>
+  <h2>導入の前に、防げないことと<br>お願いすることを確かめてください。</h2>
+  <div class="panels">
+    <div class="caution">
+      <h3>完全には防げないこと</h3>
+      <ul>
+        <li>位置情報の偽装</li>
+        <li>ブラウザのデータを消して、新しいカードを作ること</li>
+        <li>QRが切り替わる前（30秒以内）に、写真で他の人へ送ること</li>
+        <li>特典券のコードを他の人へ伝えること</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>お店とお客様にお願いすること</h3>
+      <ul>
+        <li>引き継ぎコードは、お客様に控えてもらう。コードとブラウザのデータを両方なくすと、氏名などを持たないためポイントを戻せません</li>
+        <li>店員の暗証番号は、店内で安全に共有し、必要に応じて変える</li>
+        <li>営業の終わりに、店頭の端末でログアウトする</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:5mm">スマホ実機のカメラ・位置情報と、本番のサーバーでの動作は、導入前にお店の端末で確かめます。</p>
+  <div class="contact">
+    <strong>デモを試す・相談する</strong>
+    <p>架空の「余白喫茶」のカードを、ブラウザで試せます（ブラウザの中だけで動く簡易版で、導入する版と一部の動きが異なります）。ご相談は初回30分無料です。</p>
+    <span class="url">https://www.wa-node.com/case-studies/cafe-point-card/</span>
+  </div>
+  <div class="foot"><span>QRを読むだけで、たまるポイントカード｜和-Node</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>
