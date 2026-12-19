@@ -5,239 +5,296 @@
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>【ポートフォリオ】なごみ整骨院 | 腰痛・肩こり専門</title>
+<title>【ポートフォリオ】なごみ整骨院 | 地域の整骨院のLPサンプル</title>
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_sekkotsu.html">
-<meta name="description" content="和-Nodeによる接骨院・整骨院向けランディングページの制作サンプルです。身体の不調を抱える方への安心感を与える優しいデザインと、信頼感を構築する論理的な施術プロセス案をご確認いただけます。">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="和-Nodeによる接骨院・整骨院向けランディングページの制作サンプルです。症状から選べる入口、初めての来院の流れ、受付時間とアクセスを分かりやすく整理しています。">
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+/* 白・深緑・からし色の3色。手本：Oravo（LB-02）の大きな写真と見出し・直下の情報の帯・番号つき一覧、
+   目と視力のこと（LP-06）の色違いカードの入口、HAPPY CAPS PROJECT（LP-26）の番号で追う流れ */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--green:#3a7d5a;--green2:#4e9d72;--cream:#f8f6f0;--beige:#ede8de;--brown:#5c4a32;--text:#2a2218;--gray:#7a7060;--white:#fff;}
+:root{--green:#1f4d3a;--green-2:#2c6650;--mustard:#c9962b;--ink:#1d2622;--muted:#5d6762;--pale:#f2f5f1;--line:#dfe5df;}
 html{scroll-behavior:smooth;}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
-.pbanner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#2e7d32,#388e3c);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px;}
-.pbanner span{background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:4px;margin-right:8px;font-size:10px;}
-.tel-float{position:fixed;bottom:24px;right:24px;z-index:500;width:56px;height:56px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 4px 20px rgba(58,125,90,0.4);transition:all 0.3s;}
-.tel-float:hover{transform:scale(1.1);}
-.back-top{position:fixed;bottom:24px;right:90px;z-index:500;width:44px;height:44px;background:var(--brown);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;opacity:0;transform:translateY(10px);transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
-.back-top.show{opacity:1;transform:translateY(0);}
-nav{position:fixed;top:33px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:12px 44px;background:rgba(248,246,240,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(58,125,90,0.15);}
-.nav-logo{font-family:'Noto Serif JP',serif;font-size:19px;color:var(--green);letter-spacing:0.08em;}
-.nav-tel-n{color:var(--green);font-weight:700;font-size:15px;text-decoration:none;}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--green);}
-.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(248,246,240,0.98);z-index:9998;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{color:var(--text);font-size:20px;text-decoration:none;font-family:'Noto Serif JP',serif;}
-.mmclose{position:absolute;top:48px;right:22px;font-size:26px;color:var(--green);cursor:pointer;background:none;border:none;}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.85;letter-spacing:.02em;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mustard);outline-offset:3px;}
+.shell{width:min(1120px,calc(100% - 48px));margin:0 auto;}
+.sample-bar{background:var(--ink);color:#d8ded9;font-size:12px;text-align:center;padding:7px 16px;}
+.sample-bar a{color:#fff;margin-left:10px;}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);}
+header .shell{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;}
+.logo{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;}
+.logo i{width:28px;height:28px;border-radius:50%;background:var(--green);position:relative;}
+.logo i::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--mustard);}
+header nav{display:flex;gap:24px;font-size:14px;}
+header nav a{text-decoration:none;color:var(--muted);}
+header nav a:hover{color:var(--ink);}
+.tel{font-weight:700;text-decoration:none;color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:6px;font:inherit;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green-2);}
+.btn-white{background:#fff;color:var(--green);border-color:#fff;}
+.btn-white:hover{background:var(--pale);}
 
-/* Hero */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:66px;}
-.hero-l{padding:80px 52px 80px 60px;display:flex;flex-direction:column;justify-content:center;background:var(--cream);}
-.hero-tag{display:inline-block;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:40px;margin-bottom:20px;letter-spacing:0.08em;}
-.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(30px,3.8vw,50px);line-height:1.45;margin-bottom:16px;}
-.hero h1 em{color:var(--green);font-style:normal;}
-.hero-sub{font-size:14px;color:var(--gray);line-height:2.1;margin-bottom:28px;font-weight:300;}
-.hero-points{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
-.hp{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;}
-.hp::before{content:'✓';color:var(--green);font-size:16px;}
-.btn-g{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:15px 36px;font-weight:700;font-size:14px;text-decoration:none;display:inline-block;border-radius:4px;transition:all 0.3s;letter-spacing:0.04em;}
-.btn-g:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(58,125,90,0.35);}
-.hero-tel-w{margin-top:16px;font-size:13px;color:var(--gray);}
-.hero-tel-w a{font-size:24px;font-weight:900;color:var(--green);text-decoration:none;}
-.hero-r{position:relative;overflow:hidden;min-height:500px;}
-.hero-r img{width:100%;height:100%;object-fit:cover;}
+/* 最初の画面：大きな写真に見出し */
+.hero{position:relative;min-height:min(640px,calc(100vh - 100px));display:flex;align-items:flex-end;background:#e7ece6 url('images/sekkotsu/hero.webp') center/cover no-repeat;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 42%,rgba(255,255,255,0) 72%);}
+.hero .shell{position:relative;padding:72px 0 56px;}
+.hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.35;font-weight:700;max-width:12em;}
+.hero h1 em{font-style:normal;color:var(--green);}
+.hero p{margin:20px 0 28px;color:var(--muted);max-width:30em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;}
 
-/* 症状 */
-.symptoms{padding:80px 44px;background:var(--white);}
-.sec-ey{font-size:11px;letter-spacing:0.22em;color:var(--green);text-align:center;margin-bottom:10px;}
-.sec-h{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3vw,36px);text-align:center;margin-bottom:8px;}
-.sec-line{width:36px;height:2px;background:var(--green);margin:0 auto 44px;}
-.symp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:0 auto 40px;}
-.symp-item{background:var(--cream);border:1px solid rgba(58,125,90,0.15);padding:22px 18px;text-align:center;border-radius:8px;transition:all 0.4s;}
-.symp-item:hover{border-color:var(--green);transform:translateY(-3px);}
-.symp-icon{font-size:36px;margin-bottom:10px;}
-.symp-name{font-size:14px;font-weight:700;color:var(--text);}
-.symp-note{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.7;}
+/* 直下の情報の帯 */
+.infobar{background:var(--green);color:#fff;}
+.infobar ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);}
+.infobar li{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18);}
+.infobar li:last-child{border-right:1px solid rgba(255,255,255,.18);}
+.infobar b{display:block;font-size:12px;color:#f0d79c;font-weight:600;letter-spacing:.08em;}
+.infobar span{font-weight:700;}
 
-/* 施術の流れ */
-.flow{padding:80px 44px;background:var(--beige);}
-.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:920px;margin:0 auto;position:relative;}
-.flow-steps::before{content:'';position:absolute;top:36px;left:calc(100%/8);right:calc(100%/8);height:2px;background:linear-gradient(90deg,var(--green),var(--green2));z-index:0;}
-.flow-step{text-align:center;padding:0 16px;position:relative;z-index:1;}
-.flow-num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 6px 20px rgba(58,125,90,0.3);}
-.flow-step h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:7px;}
-.flow-step p{font-size:12px;color:var(--gray);line-height:1.8;}
+.section{padding:96px 0;}
+.kicker{font-size:13px;font-weight:700;color:var(--mustard);letter-spacing:.14em;margin-bottom:10px;}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.5;font-weight:700;}
+.lead{margin-top:14px;color:var(--muted);max-width:36em;}
 
-/* 選ばれる理由 */
-.reasons{padding:80px 44px;background:var(--white);}
-.reasons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:960px;margin:0 auto;}
-.reason-card{border-left:4px solid var(--green);background:var(--cream);padding:28px 22px;border-radius:0 8px 8px 0;transition:all 0.3s;}
-.reason-card:hover{transform:translateX(4px);}
-.reason-num{font-family:'Noto Serif JP',serif;font-size:32px;color:var(--green);line-height:1;margin-bottom:10px;}
-.reason-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
-.reason-card p{font-size:13px;color:var(--gray);line-height:1.9;}
+/* 症状から選ぶ */
+.symptoms{background:var(--pale);}
+.symp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;}
+.symp{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:22px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s;}
+.symp:hover{border-color:var(--green);}
+.symp[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);}
+.symp .dot{grid-row:1/3;width:46px;height:46px;border-radius:50%;background:var(--pale);display:grid;place-items:center;color:var(--green);font-weight:700;}
+.symp:nth-child(3n+2) .dot{background:#f7eedb;color:#8a6516;}
+.symp:nth-child(3n+3) .dot{background:var(--green);color:#fff;}
+.symp strong{font-size:17px;}
+.symp small{color:var(--muted);}
+.symp-detail{margin-top:18px;padding:26px 28px;border-radius:8px;background:#fff;border-left:4px solid var(--mustard);display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.symp-detail b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;}
+.symp-detail p{font-size:15px;}
+
+/* メニュー：番号つき一覧 */
+.menu-list{margin-top:36px;border-top:1px solid var(--ink);list-style:none;}
+.menu-list li{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);}
+.menu-list .n{color:var(--mustard);font-weight:600;font-size:20px;}
+.menu-list h3{font-size:18px;}
+.menu-list p{color:var(--muted);font-size:14px;margin-top:4px;}
+.menu-list .price{font-weight:700;font-size:18px;white-space:nowrap;}
+.menu-note{margin-top:14px;font-size:13px;color:var(--muted);}
+
+/* 初回の流れ */
+.flow .shell{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;}
+.flow-photo{aspect-ratio:4/5;border-radius:8px;background:#e7ece6 url('images/sekkotsu/hands.webp') center/cover no-repeat;}
+.steps{list-style:none;margin-top:28px;counter-reset:s;}
+.steps li{position:relative;padding:0 0 26px 64px;}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:21px;top:48px;bottom:4px;border-left:2px dotted var(--mustard);}
+.steps h3{font-size:17px;padding-top:8px;}
+.steps p{color:var(--muted);font-size:14px;margin-top:4px;}
+
+/* アクセス */
+.access{background:var(--pale);}
+.access .shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;}
+.access-photo{aspect-ratio:4/3;border-radius:8px;background:#e7ece6 url('images/sekkotsu/entrance.webp') center/cover no-repeat;}
+.hours{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;font-size:14px;text-align:center;}
+.hours caption{text-align:left;font-weight:700;padding-bottom:8px;}
+.hours th,.hours td{padding:10px 4px;border:1px solid var(--line);}
+.hours thead th{background:var(--green);color:#fff;font-weight:600;}
+.hours tbody th{text-align:left;padding-left:12px;white-space:nowrap;}
+.hours .ok{color:var(--green);font-weight:700;}
+.hours .off{color:#a7aeaa;}
+.access dl{margin-top:20px;}
+.access dl div{display:grid;grid-template-columns:6em 1fr;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.access dt{color:var(--muted);}
 
 /* FAQ */
-.faq{padding:80px 44px;background:var(--beige);}
-.faq-inner{max-width:760px;margin:0 auto;}
-.faq-item{border-bottom:1px solid rgba(58,125,90,0.15);overflow:hidden;}
-.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-size:14px;font-weight:700;transition:color 0.3s;gap:12px;}
-.faq-q:hover{color:var(--green);}
-.faq-icon{font-size:18px;color:var(--green);transition:transform 0.3s;flex-shrink:0;}
-.faq-item.open .faq-icon{transform:rotate(45deg);}
-.faq-a{font-size:13px;color:var(--gray);line-height:1.9;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
-.faq-item.open .faq-a{max-height:200px;padding-bottom:18px;}
+.faq .shell{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;}
+.faq details{border-top:1px solid var(--line);padding:20px 0;}
+.faq details:last-child{border-bottom:1px solid var(--line);}
+.faq summary{cursor:pointer;font-weight:700;}
+.faq details p{margin-top:10px;color:var(--muted);font-size:15px;}
 
-/* CTA */
-.cta{padding:90px 44px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;text-align:center;}
-.cta h2{font-family:'Noto Serif JP',serif;font-size:clamp(24px,3.5vw,42px);margin-bottom:14px;}
-.cta p{font-size:14px;opacity:0.88;margin-bottom:32px;line-height:1.9;}
-.cta-box{background:#fff;border-radius:12px;padding:36px;max-width:480px;margin:0 auto;color:var(--text);}
-.cta-box .cta-tel{font-size:36px;font-weight:900;color:var(--green);text-decoration:none;display:block;margin-bottom:8px;}
-.cta-box .cta-hour{font-size:13px;color:var(--gray);margin-bottom:20px;}
-.btn-g-d{display:block;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:15px;font-weight:700;font-size:15px;border-radius:6px;text-decoration:none;transition:all 0.3s;}
-.btn-g-d:hover{opacity:0.9;transform:translateY(-2px);}
+.cta{background:var(--green);color:#fff;padding:80px 0;}
+.cta .shell{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;}
+.cta p{margin-top:10px;color:#d4e1da;}
+.cta .tel-big{display:block;font-size:30px;font-weight:700;color:#fff;text-decoration:none;}
+.cta small{color:#d4e1da;}
+footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
+footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+footer a{color:var(--ink);}
+.sticky{display:none;}
 
-footer{background:var(--text);padding:44px;color:rgba(255,255,255,0.55);}
-.fi{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
-.fl{font-family:'Noto Serif JP',serif;font-size:18px;color:#fff;}
-.fc{font-size:12px;text-align:right;}
-.fp{font-size:13px;color:#8bc34a;font-weight:700;margin-top:5px;}
-
-@media(max-width:900px){
-  nav{padding:10px 18px;}.nav-tel-n{display:none;}.hamburger{display:flex;}
-  .hero{grid-template-columns:1fr;}.hero-r{display:none;}.hero-l{padding:70px 20px 60px;}
-  .symptoms,.flow,.reasons,.faq,.cta{padding:60px 20px;}
-  .symp-grid,.reasons-grid{grid-template-columns:1fr 1fr;}
-  .flow-steps{grid-template-columns:1fr 1fr;}.flow-steps::before{display:none;}
-  footer{padding:36px 20px;}.fi{flex-direction:column;align-items:flex-start;}.fc{text-align:left;}
-  .back-top{right:80px;}
+@media (max-width:900px){
+  header nav{display:none;}
+  .infobar ul{grid-template-columns:repeat(2,1fr);}
+  .infobar li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18);}
+  .symp-grid{grid-template-columns:repeat(2,1fr);}
+  .symp-detail{grid-template-columns:1fr;gap:14px;}
+  .flow .shell,.access .shell,.faq .shell{grid-template-columns:1fr;gap:32px;}
 }
-@media(max-width:480px){.symp-grid,.reasons-grid{grid-template-columns:1fr;}}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s,transform 0.7s;}
-.reveal.visible{opacity:1;transform:translateY(0);}
+@media (max-width:560px){
+  .shell{width:min(100% - 32px,1120px);}
+  .hero{min-height:560px;}
+  .hero::before{background:linear-gradient(0deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 55%,rgba(255,255,255,.1) 100%);}
+  .symp-grid{grid-template-columns:1fr;}
+  .menu-list li{grid-template-columns:40px 1fr;}
+  .menu-list .price{grid-column:2;}
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(29,38,34,.25);}
+  .sticky a{display:grid;place-items:center;min-height:50px;font-weight:700;text-decoration:none;background:var(--green);color:#fff;}
+  .sticky a:last-child{background:var(--mustard);color:var(--ink);}
+  body{padding-bottom:76px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn,.symp{transition:none;}}
 </style>
 </head>
 <body>
-<div class="pbanner"><span>PORTFOLIO</span>🎨 ポートフォリオ作品 — 架空の整骨院を題材にしたデザインサンプルです</div>
-<a href="tel:03-XXXX-XXXX" class="tel-float">📞</a>
-<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<nav>
-  <div class="nav-logo">なごみ整骨院</div>
-  <a href="tel:03-XXXX-XXXX" class="nav-tel-n">📞 03-XXXX-XXXX</a>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mmclose" id="mmclose">✕</button>
-  <a href="#symptoms" onclick="mm()">お悩み</a>
-  <a href="#flow" onclick="mm()">施術の流れ</a>
-  <a href="#reasons" onclick="mm()">選ばれる理由</a>
-  <a href="#cta" onclick="mm()" style="color:var(--green)">📞 予約する</a>
+<div class="sample-bar">和-Node 制作サンプル｜架空の整骨院を題材にしたLPです。院名・料金・所在地・電話番号はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
+
+<header>
+  <div class="shell">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>なごみ整骨院</a>
+    <nav aria-label="ページ内"><a href="#symptoms">症状から選ぶ</a><a href="#menu">メニュー</a><a href="#flow">初めての方へ</a><a href="#access">アクセス</a></nav>
+    <a class="tel" href="tel:000-0000-0000">☎ 000-0000-0000</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <h1 id="hero-title">首・肩・腰のつらさを、<em>まず聞く</em>ところから。</h1>
+    <p>駅から歩いて3分の整骨院です。今の状態と、ふだんの姿勢や仕事のことをお聞きしてから、施術の内容と料金をご説明します。</p>
+    <div class="hero-actions"><a class="btn btn-green" href="#cta">空き時間を確かめて予約</a><a class="tel" href="#symptoms">症状から選ぶ ↓</a></div>
+  </div>
+</section>
+
+<div class="infobar" aria-label="院の基本情報">
+  <div class="shell">
+    <ul>
+      <li><b>ACCESS</b><span>駅から徒歩3分</span></li>
+      <li><b>HOURS</b><span>9:00–20:00（木曜休み）</span></li>
+      <li><b>RESERVATION</b><span>予約制（当日も可）</span></li>
+      <li><b>STAFF</b><span>柔道整復師が担当</span></li>
+    </ul>
+  </div>
 </div>
 
-<section class="hero">
-  <div class="hero-l">
-    <div class="hero-tag">🌿 腰痛・肩こりのご相談に</div>
-    <h1>つらい<em>腰痛・肩こり</em>、<br>原因から一緒に探す。</h1>
-    <p class="hero-sub">痛みを一時的に和らげるだけでなく、なぜ痛みが起きているのかをお伺いし、日々の生活で気をつけることも一緒に考えます。</p>
-    <div class="hero-points">
-      <div class="hp">予約制で待ち時間を短く</div>
-      <div class="hp">国家資格保有の施術師が担当</div>
-      <div class="hp">交通事故・労災対応可</div>
+<section class="section symptoms" id="symptoms" aria-labelledby="symp-title">
+  <div class="shell">
+    <p class="kicker">SYMPTOMS</p>
+    <h2 id="symp-title">気になるところを選んでください。</h2>
+    <p class="lead">選ぶと、対応するメニューと来院の目安が下に表示されます。</p>
+    <div class="symp-grid" role="group" aria-label="症状から選ぶ">
+      <button class="symp" type="button" data-s="0" aria-pressed="true"><span class="dot" aria-hidden="true">首</span><strong>首・肩のこり</strong><small>デスクワーク・スマホのあとに</small></button>
+      <button class="symp" type="button" data-s="1" aria-pressed="false"><span class="dot" aria-hidden="true">腰</span><strong>腰の重さ・痛み</strong><small>立ち上がるとき・長く座ったあと</small></button>
+      <button class="symp" type="button" data-s="2" aria-pressed="false"><span class="dot" aria-hidden="true">膝</span><strong>膝・足首</strong><small>階段・歩きはじめ</small></button>
+      <button class="symp" type="button" data-s="3" aria-pressed="false"><span class="dot" aria-hidden="true">運</span><strong>運動中のけが</strong><small>ひねった・ぶつけた</small></button>
+      <button class="symp" type="button" data-s="4" aria-pressed="false"><span class="dot" aria-hidden="true">事</span><strong>事故のあと</strong><small>交通事故によるけがの相談</small></button>
+      <button class="symp" type="button" data-s="5" aria-pressed="false"><span class="dot" aria-hidden="true">？</span><strong>どこに当てはまるか分からない</strong><small>まずは相談だけでも</small></button>
     </div>
-    <a href="#cta" class="btn-g">初回限定 ¥1,980で体験する →</a>
-    <div class="hero-tel-w">お電話でのご予約<br><a href="tel:03-XXXX-XXXX">03-XXXX-XXXX</a></div>
-  </div>
-  <div class="hero-r">
-    <img src="images/hero_sekkotsu.webp" alt="なごみ整骨院の施術室" onerror="this.style.background='linear-gradient(160deg,#c8e6c9,#a5d6a7)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.innerHTML='🌿';this.style.fontSize='100px';">
-  </div>
-</section>
-
-<section class="symptoms" id="symptoms">
-  <div class="sec-ey">SYMPTOMS</div>
-  <div class="sec-h">こんなお悩みはありませんか？</div>
-  <div class="sec-line"></div>
-  <div class="symp-grid">
-    <div class="symp-item reveal"><div class="symp-icon">😣</div><div class="symp-name">腰痛・ぎっくり腰</div><div class="symp-note">慢性的な腰の重さ、急性の激痛に対応</div></div>
-    <div class="symp-item reveal"><div class="symp-icon">🤕</div><div class="symp-name">肩こり・首こり</div><div class="symp-note">デスクワークや姿勢の悪さから来るこり</div></div>
-    <div class="symp-item reveal"><div class="symp-icon">⚡</div><div class="symp-name">坐骨神経痛</div><div class="symp-note">お尻〜足にかけてのしびれや痛み</div></div>
-    <div class="symp-item reveal"><div class="symp-icon">🦵</div><div class="symp-name">膝・関節の痛み</div><div class="symp-note">歩行時・階段昇降時の違和感・痛み</div></div>
-    <div class="symp-item reveal"><div class="symp-icon">🤸</div><div class="symp-name">スポーツ障害</div><div class="symp-note">捻挫・肉離れ・テニス肘など</div></div>
-    <div class="symp-item reveal"><div class="symp-icon">🚗</div><div class="symp-name">交通事故のむちうち</div><div class="symp-note">事故後の首・背中の痛みに対応</div></div>
-  </div>
-</section>
-
-<section class="flow" id="flow">
-  <div style="max-width:960px;margin:0 auto;">
-    <div class="sec-ey">FLOW</div>
-    <div class="sec-h">施術の流れ</div>
-    <div class="sec-line"></div>
-    <div class="flow-steps">
-      <div class="flow-step reveal"><div class="flow-num">1</div><h3>ご予約</h3><p>お電話またはWEBから24時間予約可能。初回は問診票のご記入をお願いします。</p></div>
-      <div class="flow-step reveal"><div class="flow-num">2</div><h3>問診・検査</h3><p>痛みの原因・生活習慣・姿勢などを詳しくお伺いし、身体の状態を検査します。</p></div>
-      <div class="flow-step reveal"><div class="flow-num">3</div><h3>施術</h3><p>お体の状態に合わせて施術します。姿勢や生活習慣もお伺いしたうえで施術を行います。</p></div>
-      <div class="flow-step reveal"><div class="flow-num">4</div><h3>アフターケア</h3><p>施術後のセルフケア指導・次回プランの提案で、日常生活からサポートします。</p></div>
+    <div class="symp-detail" id="sympDetail" aria-live="polite">
+      <div><b>対応するメニュー</b><p id="sdMenu">初回の検査と施術</p></div>
+      <div><b>来院の目安</b><p id="sdTime">約60分（初回）</p></div>
+      <div><b>ひとこと</b><p id="sdNote">座っている時間や画面を見る姿勢をお聞きして、施術の内容を一緒に決めます。</p></div>
     </div>
   </div>
 </section>
 
-<section class="reasons" id="reasons">
-  <div style="max-width:960px;margin:0 auto;">
-    <div class="sec-ey">WHY NAGOMI</div>
-    <div class="sec-h">選ばれる3つの理由</div>
-    <div class="sec-line"></div>
-    <div class="reasons-grid">
-      <div class="reason-card reveal"><div class="reason-num">01</div><h3>国家資格保持者のみが担当</h3><p>柔道整復師・鍼灸師などの国家資格を保有するスタッフのみが施術を担当。施術の前に、内容をご説明します。</p></div>
-      <div class="reason-card reveal"><div class="reason-num">02</div><h3>予約制で待ち時間を短く</h3><p>他の患者様と時間が重ならない完全予約制。プライバシーを守りながら、集中した施術を受けていただけます。</p></div>
-      <div class="reason-card reveal"><div class="reason-num">03</div><h3>生活習慣まで含めたご説明</h3><p>姿勢・筋肉のバランス・生活習慣をお伺いし、気をつけることを一緒に考えます。</p></div>
+<section class="section" id="menu" aria-labelledby="menu-title">
+  <div class="shell">
+    <p class="kicker">MENU</p>
+    <h2 id="menu-title">メニューと料金</h2>
+    <ol class="menu-list">
+      <li><span class="n">01</span><div><h3>初回の検査と施術</h3><p>今の状態をお聞きし、動きを確かめてから施術します。</p></div><span class="price">4,400円</span></li>
+      <li><span class="n">02</span><div><h3>2回目以降の施術</h3><p>前回からの変化を確かめて、内容を調整します。</p></div><span class="price">3,300円</span></li>
+      <li><span class="n">03</span><div><h3>けがの施術（健康保険）</h3><p>骨折・脱臼・打撲・捻挫・挫傷など、けがの場合に保険が使えます。</p></div><span class="price">窓口負担による</span></li>
+    </ol>
+    <p class="menu-note">※料金は架空のサンプルです（税込）。健康保険が使える範囲は、けがの種類や状態によって異なります。</p>
+  </div>
+</section>
+
+<section class="section flow" id="flow" aria-labelledby="flow-title">
+  <div class="shell">
+    <div class="flow-photo" role="img" aria-label="施術者が来院者の肩の状態を確かめる手元"></div>
+    <div>
+      <p class="kicker">FIRST VISIT</p>
+      <h2 id="flow-title">初めての日の流れ</h2>
+      <ol class="steps">
+        <li><h3>予約</h3><p>電話かWEBで、空いている時間を選びます。</p></li>
+        <li><h3>問診票の記入</h3><p>気になるところ、いつからか、お仕事や運動のことを書いていただきます。</p></li>
+        <li><h3>お話と検査</h3><p>動きや姿勢を確かめ、施術の内容と料金をご説明します。</p></li>
+        <li><h3>施術</h3><p>説明にご納得いただいてから始めます。</p></li>
+        <li><h3>ご自宅での過ごし方</h3><p>次に来るとよい時期と、気をつけたいことをお伝えします。</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="faq">
-  <div class="faq-inner">
-    <div class="sec-ey">FAQ</div>
-    <div class="sec-h">よくあるご質問</div>
-    <div class="sec-line"></div>
-    <div class="faq-item"><div class="faq-q">初めてでも大丈夫ですか？<span class="faq-icon">+</span></div><div class="faq-a">はい、もちろんです。初回は丁寧な問診・検査から始め、施術の内容や流れを説明した上で進めます。不安なことは何でもご質問ください。</div></div>
-    <div class="faq-item"><div class="faq-q">保険は使えますか？<span class="faq-icon">+</span></div><div class="faq-a">骨折・脱臼・捻挫・打撲・肉離れなどの急性外傷には健康保険が適用されます。慢性的な症状は自費診療となります。交通事故・労災も対応しています。</div></div>
-    <div class="faq-item"><div class="faq-q">何回くらい通うことになりますか？<span class="faq-icon">+</span></div><div class="faq-a">症状や程度により異なりますが、初回にお体の状態をみてから目安をお伝えします。</div></div>
-    <div class="faq-item"><div class="faq-q">駐車場はありますか？<span class="faq-icon">+</span></div><div class="faq-a">はい、院の隣に無料駐車場を3台分ご用意しています。満車の場合は近隣のコインパーキングをご利用ください。</div></div>
+<section class="section access" id="access" aria-labelledby="access-title">
+  <div class="shell">
+    <div>
+      <p class="kicker">ACCESS</p>
+      <h2 id="access-title">受付時間とアクセス</h2>
+      <table class="hours">
+        <caption>受付時間</caption>
+        <thead><tr><th scope="col">時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">9:00–13:00</th><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="off">－</td><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td></tr>
+          <tr><th scope="row">15:00–20:00</th><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="off">－</td><td class="ok">●</td><td class="off">－</td><td class="off">－</td></tr>
+        </tbody>
+      </table>
+      <dl>
+        <div><dt>所在地</dt><dd>○○駅から徒歩3分（架空）</dd></div>
+        <div><dt>駐車場</dt><dd>院の隣に3台</dd></div>
+        <div><dt>休み</dt><dd>木曜、土日の午後</dd></div>
+      </dl>
+    </div>
+    <div class="access-photo" role="img" aria-label="ガラス戸の入口と白い外壁"></div>
   </div>
 </section>
 
-<section class="cta" id="cta">
-  <h2>まずは、初回体験から。</h2>
-  <p>初めての方限定の体験施術を実施中。<br>「続けなければいけない」はありません。まずは一度、お体の状態を確かめてください。</p>
-  <div class="cta-box">
-    <div style="font-size:13px;color:var(--gray);margin-bottom:4px;">お電話でのご予約</div>
-    <a href="tel:03-XXXX-XXXX" class="cta-tel">03-XXXX-XXXX</a>
-    <div class="cta-hour">受付時間：平日 9:00〜20:00 ／ 土日 9:00〜18:00</div>
-    <a href="#" class="btn-g-d">WEBから24時間予約する →</a>
-    <div style="font-size:12px;color:var(--gray);margin-top:12px;">初回体験 ¥1,980（通常 ¥5,500）</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <div><p class="kicker">FAQ</p><h2 id="faq-title">よくあるご質問</h2></div>
+    <div>
+      <details><summary>初めてでも大丈夫ですか？</summary><p>大丈夫です。最初にお話を聞き、施術の内容と料金をご説明してから始めます。</p></details>
+      <details><summary>健康保険は使えますか？</summary><p>骨折・脱臼・打撲・捻挫・挫傷など、けがの場合に使えます。日常の疲れや慢性的なこりは保険の対象外で、自費の施術になります。</p></details>
+      <details><summary>何回くらい通えばよいですか？</summary><p>状態によって異なります。初回にお体の状態を確かめてから、目安をお伝えします。</p></details>
+      <details><summary>着替えは必要ですか？</summary><p>動きやすい服装でお越しください。着替えもご用意しています。</p></details>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="fi">
-    <div><div class="fl">なごみ整骨院</div><div style="font-size:12px;margin-top:7px;">〒XXX-XXXX 東京都XX区XX X-X-X（架空）／ 03-XXXX-XXXX</div></div>
-    <div class="fc"><div>© 2024 なごみ整骨院. All Rights Reserved.</div><div class="fp">和-Node プロデュース</div></div>
+<section class="cta" id="cta" aria-labelledby="cta-title">
+  <div class="shell">
+    <div><h2 id="cta-title">まずは、お話を聞かせてください。</h2><p>予約制です。空いていれば当日のご予約もできます。</p></div>
+    <div><a class="tel-big" href="tel:000-0000-0000">☎ 000-0000-0000</a><small>受付：月火水金 9:00–13:00・15:00–20:00／土日 9:00–13:00（架空）</small><div style="margin-top:14px"><a class="btn btn-white" href="#">WEBで空き時間を見る</a></div></div>
   </div>
-</footer>
+</section>
+</main>
+
+<footer><div class="shell"><span>なごみ整骨院（架空）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div></footer>
+<nav class="sticky" aria-label="予約"><a href="tel:000-0000-0000">電話で予約</a><a href="#cta">WEBで予約</a></nav>
+
 <script>
-document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
-document.getElementById('mmclose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
-function mm(){document.getElementById('mobileMenu').classList.remove('open');}
-window.addEventListener('scroll',()=>document.getElementById('backTop').classList.toggle('show',window.scrollY>400));
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click',()=>{
-    const item=q.parentElement,isOpen=item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
-    if(!isOpen)item.classList.add('open');
-  });
-});
-const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=`${(i%4)*80}ms`;io.observe(el);});
+(function(){
+  var data=[
+    ['初回の検査と施術','約60分（初回）','座っている時間や画面を見る姿勢をお聞きして、施術の内容を一緒に決めます。'],
+    ['初回の検査と施術','約60分（初回）','いつから、どんな動きでつらいかをお聞きし、無理のない範囲で施術します。'],
+    ['初回の検査と施術','約60分（初回）','歩き方や階段での様子を確かめます。腫れや強い痛みがあるときは、医療機関の受診をご案内することがあります。'],
+    ['けがの施術（健康保険）','約40分','いつ・どこで・どのように痛めたかをお聞きします。けがの場合は保険が使えます。'],
+    ['けがの施術','約60分（初回）','事故の状況と、保険会社とのやりとりの状況をお聞きします。医療機関の受診とあわせてご相談ください。'],
+    ['相談だけでも可','約20分','どこに当てはまるか分からなくても大丈夫です。お話をお聞きして、合う進め方をご説明します。']
+  ];
+  var btns=document.querySelectorAll('.symp');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var d=data[+b.dataset.s];
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    document.getElementById('sdMenu').textContent=d[0];
+    document.getElementById('sdTime').textContent=d[1];
+    document.getElementById('sdNote').textContent=d[2];
+  });});
+})();
 </script>
-</body></html>
+</body>
+</html>
 <!-- 和-Node プロデュース -->

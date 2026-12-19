@@ -5,290 +5,266 @@
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【ポートフォリオ】Café Irodori | 地域密着カフェ</title>
-<meta name="description" content="和-Nodeによる地域密着型カフェ向けランディングページの制作サンプルです。あたたかみのある配色と、お店のこだわりを丁寧に伝える構成で、再来店を促す心理設計をご確認いただけます。">
+<title>【ポートフォリオ】Café Irodori | 自家焙煎の喫茶店のLPサンプル</title>
+<meta name="description" content="和-Nodeによる地域のカフェ・喫茶店向けランディングページの制作サンプルです。豆を選ぶ楽しさを主役に、メニューと値段、お店の場所と時間を分かりやすく整理しています。">
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_local.html">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+/* 白・焦茶・空色の3色。手本：びっくりドンキーのスペシャルティコーヒー（LP-03）の縦書きと「2種類を問いかけで比べる」、
+   生姜の商店（BT-07）の素材の大きな写真と画面いっぱいの文字、くまくまデニッシュ（LP-22）の冒頭に商品と値段を集める */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--terra:#c4693a;--terra2:#e07a4a;--cream:#fdf5ec;--beige:#f0e0cc;--brown:#5c3820;--darkbrown:#2e1a0e;--green:#5a7a4a;--gray:#9a8070;--white:#fffdf8;}
+:root{--koge:#4a2c1d;--koge-2:#6e4a36;--sky:#8ec5e0;--sky-pale:#e6f3f9;--muted:#7a6a60;--line:#eadfd6;--paper:#fffdfa;}
 html{scroll-behavior:smooth;}
-body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--cream);color:var(--brown);overflow-x:hidden;}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--koge);background:var(--paper);line-height:1.9;letter-spacing:.03em;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px;}
+.mincho{font-family:'Yu Mincho','Hiragino Mincho ProN','Shippori Mincho',serif;}
+.shell{width:min(1120px,calc(100% - 48px));margin:0 auto;}
+.photo{background:#efe6dd var(--img) center/cover no-repeat;}
+.sample-bar{background:var(--koge);color:#eadfd6;font-size:12px;text-align:center;padding:7px 16px;}
+.sample-bar a{color:#fff;margin-left:10px;}
+header{border-bottom:1px solid var(--line);background:var(--paper);}
+header .shell{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:20px;}
+.logo{text-decoration:none;font-size:20px;letter-spacing:.06em;}
+.logo small{margin-left:10px;font-size:12px;color:var(--muted);}
+header nav{display:flex;gap:24px;font-size:14px;}
+header nav a{text-decoration:none;color:var(--muted);}
+header nav a:hover{color:var(--koge);}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--koge);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,color .2s;}
+.btn-koge{background:var(--koge);color:#fff;}
+.btn-koge:hover{background:var(--koge-2);border-color:var(--koge-2);}
+.btn-line{background:transparent;}
+.btn-line:hover{background:var(--koge);color:#fff;}
 
-.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#ff8f00,#ffc107);color:#3e2000;font-size:12px;font-weight:700;text-align:center;padding:7px 16px;letter-spacing:0.04em;}
-.portfolio-banner span{background:#3e2000;color:#ffc107;padding:2px 8px;border-radius:4px;margin-right:8px;font-size:10px;}
+/* 最初の画面：豆のアップと大きな一文字、縦書きのコピー */
+.hero{position:relative;min-height:min(680px,calc(100vh - 100px));}
+.hero .photo{position:absolute;inset:0;--img:url('images/cafe/beans.webp');}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,253,250,.96) 0%,rgba(255,253,250,.85) 38%,rgba(255,253,250,0) 62%);}
+.hero .shell{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;min-height:inherit;padding:48px 0;}
+.big-char{font-size:clamp(160px,22vw,300px);line-height:1;font-weight:600;color:var(--koge);}
+.big-char small{display:block;font-size:14px;letter-spacing:.3em;color:var(--muted);margin-top:8px;font-family:'Outfit',sans-serif;}
+.hero-copy{display:flex;gap:28px;align-items:flex-start;}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1.8;letter-spacing:.16em;height:12.8em;}
+.hero h1 span{display:block;}
+.hero h1 span+span{margin-top:2em;}
+.hero-side{max-width:16em;padding-top:8px;}
+.hero-side p{font-size:15px;color:var(--muted);margin-bottom:20px;}
+.hero-side .btn{width:100%;margin-bottom:8px;}
 
-/* 電話フローティング */
-.tel-float{position:fixed;bottom:24px;right:24px;z-index:998;background:var(--terra);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 24px rgba(196,105,58,0.5);animation:telPulse 2s infinite;}
-@keyframes telPulse{0%,100%{box-shadow:0 6px 24px rgba(196,105,58,0.5);}50%{box-shadow:0 6px 44px rgba(196,105,58,0.8);}}
+/* 冒頭のメニューと値段 */
+.quick{background:var(--koge);color:#fff;}
+.quick ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);}
+.quick li{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18);}
+.quick li:last-child{border-right:1px solid rgba(255,255,255,.18);}
+.quick b{display:block;font-size:12px;color:var(--sky);letter-spacing:.14em;}
+.quick span{font-weight:600;}
+.quick em{font-style:normal;float:right;}
 
-/* ナビ */
-nav{position:fixed;top:33px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:14px 44px;background:rgba(253,245,236,0.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,105,58,0.18);}
-.nav-logo{display:flex;align-items:center;gap:8px;}
-.nav-logo-icon{font-size:24px;}
-.nav-logo-text{font-family:'Noto Serif JP',serif;font-size:18px;color:var(--brown);letter-spacing:0.07em;}
-.nav-links{display:flex;gap:24px;list-style:none;}
-.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;transition:color 0.3s;}
-.nav-links a:hover{color:var(--terra);}
-.nav-tel{color:var(--terra);font-size:15px;font-weight:700;text-decoration:none;letter-spacing:0.04em;}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--terra);}
-.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(253,245,236,0.97);z-index:9998;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{color:var(--brown);font-size:20px;text-decoration:none;font-family:'Noto Serif JP',serif;}
-.mobile-menu-close{position:absolute;top:48px;right:22px;font-size:26px;color:var(--terra);cursor:pointer;background:none;border:none;}
+.section{padding:104px 0;}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--koge-2);margin-bottom:12px;}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:600;line-height:1.5;}
 
-/* ヒーロー */
-.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
-.hero-bg-img{position:absolute;inset:0;background-image:url('images/hero_cafe.webp');background-size:cover;background-position:center;}
-.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(46,26,14,0.92) 0%,rgba(46,26,14,0.4) 50%,rgba(46,26,14,0.1) 100%);}
-.hero-content{position:relative;z-index:2;padding:0 60px 80px;color:#fff;max-width:700px;}
-.hero-eyebrow{font-size:11px;letter-spacing:0.26em;color:var(--terra2);margin-bottom:20px;display:block;}
-.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(36px,5vw,64px);line-height:1.3;margin-bottom:18px;}
-.hero h1 em{color:var(--terra2);font-style:normal;}
-.hero-sub{font-size:15px;line-height:2.0;opacity:0.8;margin-bottom:36px;max-width:480px;}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
-.btn-terra{background:var(--terra);color:#fff;padding:14px 36px;font-size:14px;font-weight:700;text-decoration:none;display:inline-block;letter-spacing:0.08em;transition:all 0.3s;border-radius:2px;}
-.btn-terra:hover{background:var(--terra2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(196,105,58,0.4);}
-.btn-tel{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.6);color:#fff;padding:12px 28px;font-size:14px;font-weight:700;text-decoration:none;display:inline-block;letter-spacing:0.06em;transition:all 0.3s;border-radius:2px;}
-.btn-tel:hover{background:rgba(255,255,255,0.25);}
-.hero-info-bar{display:flex;gap:32px;flex-wrap:wrap;}
-.info-item{display:flex;align-items:center;gap:8px;font-size:13px;opacity:0.85;}
-.info-item span{opacity:0.6;}
-
-/* セクション共通 */
-.section-eyebrow{font-size:11px;letter-spacing:0.2em;color:var(--terra);text-align:center;margin-bottom:10px;}
-.section-title{font-family:'Noto Serif JP',serif;font-size:clamp(26px,3vw,42px);text-align:center;color:var(--brown);margin-bottom:12px;}
-.section-line{width:38px;height:2px;background:var(--terra);margin:0 auto 52px;}
-
-/* 選ばれる理由 */
-.reasons{padding:90px 60px;background:var(--white);}
-.reasons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1000px;margin:0 auto;}
-.reason-card{text-align:center;padding:36px 24px;border:1px solid rgba(196,105,58,0.15);background:var(--cream);transition:all 0.4s;}
-.reason-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(92,56,32,0.1);border-color:var(--terra);}
-.reason-num{font-family:'Noto Serif JP',serif;font-size:44px;color:var(--terra);line-height:1;margin-bottom:8px;}
-.reason-card h3{font-family:'Noto Serif JP',serif;font-size:17px;color:var(--brown);margin-bottom:10px;}
-.reason-card p{font-size:13px;color:var(--gray);line-height:1.9;}
+/* 浅煎り派？深煎り派？ */
+.choose{background:var(--sky-pale);}
+.choose h2{text-align:center;}
+.choose .q{text-align:center;color:var(--muted);margin-top:10px;}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:48px;}
+.versus .vs{font-size:28px;color:var(--koge-2);}
+.cup{background:#fff;border-radius:18px;overflow:hidden;}
+.cup .photo{aspect-ratio:9/11;}
+.cup-body{padding:24px 26px 28px;}
+.cup-body b{display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;}
+.cup.light b{background:var(--sky);color:var(--koge);}
+.cup.dark b{background:var(--koge);color:#fff;}
+.cup-body h3{font-size:24px;font-weight:600;}
+.cup-body p{color:var(--muted);font-size:15px;margin-top:8px;}
+.taste{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:13px;}
+.taste li{display:grid;grid-template-columns:4em 1fr;align-items:center;gap:10px;}
+.taste i{display:block;height:8px;border-radius:999px;background:var(--line);overflow:hidden;position:relative;}
+.taste i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--koge-2);border-radius:999px;}
+.pair{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;}
 
 /* メニュー */
-.menu{padding:90px 60px;background:var(--cream);}
-.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1100px;margin:0 auto;}
-.menu-card{background:var(--white);overflow:hidden;border-radius:4px;transition:all 0.4s;cursor:default;}
-.menu-card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(92,56,32,0.14);}
-.menu-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:64px;}
-.menu-img.a{background:linear-gradient(160deg,#e8c890,#d0a060);}
-.menu-img.b{background:linear-gradient(160deg,#c8d8a0,#a0b870);}
-.menu-img.c{background:linear-gradient(160deg,#f0d0c0,#e0b090);}
-.menu-img.d{background:linear-gradient(160deg,#d0c8e0,#b0a8c0);}
-.menu-info{padding:18px;}
-.menu-tag{font-size:10px;letter-spacing:0.15em;color:var(--terra);margin-bottom:4px;}
-.menu-name{font-family:'Noto Serif JP',serif;font-size:15px;color:var(--brown);margin-bottom:5px;}
-.menu-desc{font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:8px;}
-.menu-price{font-size:17px;color:var(--terra);font-family:'Noto Serif JP',serif;}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:40px;}
+.menu-col h3{font-size:14px;letter-spacing:.2em;color:var(--koge-2);border-bottom:2px solid var(--koge);padding-bottom:8px;margin-bottom:4px;}
+.menu-col dl div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line);}
+.menu-col dt{font-weight:600;}
+.menu-col dd.price{font-weight:600;}
+.menu-col dd.desc{grid-column:1/-1;color:var(--muted);font-size:13px;}
+.menu-note{margin-top:14px;font-size:12px;color:var(--muted);}
 
-/* アクセス */
-.access{padding:90px 60px;background:var(--white);}
-.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;max-width:1100px;margin:0 auto;align-items:center;}
-.access-info h2{font-family:'Noto Serif JP',serif;font-size:32px;color:var(--brown);margin-bottom:28px;}
-.access-table{width:100%;border-collapse:collapse;}
-.access-table tr{border-bottom:1px solid rgba(196,105,58,0.14);}
-.access-table th{padding:13px 0;text-align:left;font-size:13px;color:var(--gray);width:80px;font-weight:400;}
-.access-table td{padding:13px 0;font-size:14px;color:var(--brown);}
-.tel-btn{display:flex;align-items:center;gap:10px;margin-top:28px;background:var(--terra);color:#fff;padding:16px 32px;text-decoration:none;font-weight:700;font-size:14px;border-radius:2px;transition:all 0.3s;width:fit-content;}
-.tel-btn:hover{background:var(--terra2);transform:translateY(-2px);}
-.map-box{height:380px;background:linear-gradient(160deg,#d4c8b8,#c0b0a0);display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden;position:relative;}
-.map-pin{font-size:48px;animation:bounce 1.5s ease-in-out infinite;}
-@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-.map-label{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);padding:8px 16px;font-size:13px;color:var(--brown);font-weight:700;border-radius:2px;}
+/* こだわり */
+.story .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;}
+.story .photo{aspect-ratio:1;border-radius:18px;--img:url('images/cafe/roast.webp');}
+.story ol{list-style:none;margin-top:24px;}
+.story li{display:grid;grid-template-columns:3em 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);}
+.story li b{font-size:28px;color:var(--sky);line-height:1;}
+.story li strong{display:block;font-size:17px;}
+.story li span{color:var(--muted);font-size:14px;}
 
-/* Instagramグリッド */
-.insta{padding:80px 60px;background:var(--cream);}
-.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:1100px;margin:0 auto;border-radius:4px;overflow:hidden;}
-.insta-item{aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;}
-.insta-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
-.insta-bg{width:100%;height:100%;transition:transform 0.4s;}
-.insta-item:nth-child(1) .insta-bg{background:linear-gradient(135deg,#c8a060,#a06040);display:flex;align-items:center;justify-content:center;font-size:80px;}
-.insta-item:nth-child(2) .insta-bg{background:linear-gradient(135deg,#a0b870,#809050);display:flex;align-items:center;justify-content:center;font-size:44px;}
-.insta-item:nth-child(3) .insta-bg{background:linear-gradient(135deg,#f0d0c0,#d0a880);display:flex;align-items:center;justify-content:center;font-size:44px;}
-.insta-item:nth-child(4) .insta-bg{background:linear-gradient(135deg,#c8c8e0,#a0a0c0);display:flex;align-items:center;justify-content:center;font-size:44px;}
-.insta-item:nth-child(5) .insta-bg{background:linear-gradient(135deg,#e8c0a0,#c09070);display:flex;align-items:center;justify-content:center;font-size:44px;}
-.insta-item:nth-child(6) .insta-bg{background:linear-gradient(135deg,#b8d0b0,#90b080);display:flex;align-items:center;justify-content:center;font-size:44px;}
-.insta-item:hover .insta-bg{transform:scale(1.07);}
-.insta-overlay{position:absolute;inset:0;background:rgba(92,56,32,0.0);display:flex;align-items:center;justify-content:center;transition:background 0.3s;}
-.insta-item:hover .insta-overlay{background:rgba(92,56,32,0.35);}
-.insta-overlay span{color:#fff;font-size:12px;font-weight:700;letter-spacing:0.1em;opacity:0;transition:opacity 0.3s;}
-.insta-item:hover .insta-overlay span{opacity:1;}
+/* お店 */
+.shop{background:var(--sky-pale);}
+.shop .shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;}
+.shop .photo{aspect-ratio:7/5;border-radius:18px;--img:url('images/cafe/seat.webp');}
+.shop dl{margin-top:20px;background:#fff;border-radius:14px;padding:8px 22px;}
+.shop dl div{display:grid;grid-template-columns:6em 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;}
+.shop dl div:last-child{border-bottom:0;}
+.shop dt{color:var(--muted);}
+.shop .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
 
-/* 口コミ */
-.reviews-cafe{padding:80px 60px;background:var(--white);}
-.reviews-cafe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto;}
-.review-cafe-card{background:var(--cream);border:1px solid rgba(196,105,58,0.15);padding:28px;border-radius:4px;transition:all 0.4s;}
-.review-cafe-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(92,56,32,0.1);}
-.review-stars-c{color:var(--terra);font-size:14px;margin-bottom:8px;}
-.review-text-c{font-size:13px;color:var(--gray);line-height:1.9;margin-bottom:14px;}
-.review-author-c{font-size:13px;font-weight:700;color:var(--brown);}
-.review-via{font-size:11px;color:var(--gray);margin-top:2px;}
+footer{padding:28px 0;background:var(--koge);color:#eadfd6;font-size:13px;}
+footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+footer a{color:#fff;}
 
-/* ページトップ */
-.back-top-l{position:fixed;bottom:90px;right:24px;z-index:497;width:44px;height:44px;background:var(--terra);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;opacity:0;transform:translateY(10px);transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
-.back-top-l.show{opacity:1;transform:translateY(0);}
-.back-top-l:hover{background:var(--terra2);transform:translateY(-3px);}
-
-/* フッター */
-footer{background:var(--darkbrown);padding:52px 60px;color:rgba(255,255,255,0.6);}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
-.footer-logo{font-family:'Noto Serif JP',serif;font-size:24px;color:var(--terra2);}
-.footer-copy{font-size:12px;text-align:right;}
-.footer-produce{font-size:13px;color:var(--terra2);font-weight:700;margin-top:5px;}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav{padding:10px 18px;}
-  .nav-links,.nav-tel{display:none;}
-  .hamburger{display:flex;}
-  .hero-content{padding:0 24px 64px;}
-  .reasons,.menu,.access,.insta,.reviews-cafe{padding:64px 20px;}
-  .reasons-grid{grid-template-columns:1fr;}
-  .menu-grid{grid-template-columns:repeat(2,1fr);}
-  .access-grid{grid-template-columns:1fr;}
-  .insta-grid{grid-template-columns:repeat(3,1fr);}
-  .insta-item:nth-child(1){grid-column:span 1;grid-row:span 1;}
-  .reviews-cafe-grid{grid-template-columns:1fr;}
-  footer{padding:40px 20px;}
-  .footer-inner{flex-direction:column;align-items:flex-start;}
-  .footer-copy{text-align:left;}
-  .tel-float{width:52px;height:52px;font-size:22px;bottom:16px;right:16px;}
-  .back-top-l{bottom:80px;right:16px;width:38px;height:38px;font-size:16px;}
+@media (max-width:900px){
+  header nav{display:none;}
+  .quick ul{grid-template-columns:repeat(2,1fr);}
+  .quick li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18);}
+  .versus{grid-template-columns:1fr;}
+  .versus .vs{text-align:center;}
+  .menu-grid,.story .shell,.shop .shell{grid-template-columns:1fr;gap:32px;}
 }
-@media(max-width:480px){
-  .hero h1{font-size:32px;}
-  .hero-btns{flex-direction:column;}
-  .menu-grid{grid-template-columns:1fr 1fr;}
-  .menu-img{height:130px;font-size:48px;}
+@media (max-width:600px){
+  .shell{width:min(100% - 32px,1120px);}
+  .logo small{display:none;}
+  header .btn{white-space:nowrap;padding:0 18px;}
+  .hero::after{background:linear-gradient(0deg,rgba(255,253,250,.97) 0%,rgba(255,253,250,.9) 60%,rgba(255,253,250,.2) 100%);}
+  .hero .shell{grid-template-columns:1fr;align-items:end;padding-top:160px;}
+  .big-char{font-size:120px;}
+  .hero h1{height:auto;writing-mode:horizontal-tb;letter-spacing:.06em;}
+  .hero h1 span+span{margin-top:0;}
+  .hero-copy{flex-direction:column;gap:12px;}
 }
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
 </style>
 </head>
 <body>
+<div class="sample-bar">和-Node 制作サンプル｜架空の喫茶店のLPです。店名・メニュー・値段・所在地はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
 
-<div class="portfolio-banner"><span>PORTFOLIO</span>🎨 ポートフォリオ作品 — 架空のカフェを題材にしたデザインサンプルです</div>
+<header>
+  <div class="shell">
+    <a class="logo mincho" href="#top">Café Irodori<small>自家焙煎の喫茶店</small></a>
+    <nav aria-label="ページ内"><a href="#choose">豆を選ぶ</a><a href="#menu">メニュー</a><a href="#story">焙煎のこと</a><a href="#shop">お店</a></nav>
+    <a class="btn btn-koge" href="#shop">席を予約</a>
+  </div>
+</header>
 
-<a href="tel:0x-xxxx-xxxx" class="tel-float" title="電話予約">📞</a>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="photo" role="img" aria-label="焙煎したてのコーヒー豆のアップ"></div>
+  <div class="shell">
+    <p class="big-char mincho" aria-hidden="true">豆<small>HOME ROASTED</small></p>
+    <div class="hero-copy">
+      <h1 id="hero-title" class="mincho"><span>今朝焼いた豆で、</span><span>一杯ずつ淹れます。</span></h1>
+      <div class="hero-side">
+        <p>店の奥の小さな焙煎機で、毎朝その日の分だけ焼いています。浅煎りと深煎り、どちらから試しますか。</p>
+        <a class="btn btn-koge" href="#choose">豆を選ぶ</a>
+        <a class="btn btn-line" href="#menu">メニューと値段</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<nav>
-  <div class="nav-logo"><div class="nav-logo-icon">☕</div><div class="nav-logo-text">Café Irodori</div></div>
-  <ul class="nav-links">
-    <li><a href="#reasons">こだわり</a></li>
-    <li><a href="#menu">メニュー</a></li>
-    <li><a href="#access">アクセス</a></li>
-  </ul>
-  <a href="tel:0x-xxxx-xxxx" class="nav-tel">📞 0X-XXXX-XXXX</a>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" id="menuClose">✕</button>
-  <a href="#reasons" onclick="closeMobileMenu()">こだわり</a>
-  <a href="#menu" onclick="closeMobileMenu()">メニュー</a>
-  <a href="#access" onclick="closeMobileMenu()">アクセス</a>
-  <a href="tel:0x-xxxx-xxxx" onclick="closeMobileMenu()" style="color:var(--terra)">📞 電話で予約する</a>
+<div class="quick" aria-label="主なメニューと値段">
+  <div class="shell">
+    <ul>
+      <li><b>COFFEE</b><span>浅煎り・深煎り</span><em>550円</em></li>
+      <li><b>SWEETS</b><span>季節のタルト</span><em>580円</em></li>
+      <li><b>LUNCH</b><span>野菜のプレート</span><em>1,200円</em></li>
+      <li><b>BEANS</b><span>豆の量り売り（100g）</span><em>800円</em></li>
+    </ul>
+  </div>
 </div>
 
-<!-- ヒーロー -->
-<section class="hero" style="padding-top:33px;">
-  <div class="hero-bg-img"></div>
-  <div class="hero-bg-overlay"></div>
-  <div class="hero-content">
-    <span class="hero-eyebrow">SINCE 2015 ｜ 地元で愛されて9年</span>
-    <h1>一杯に込める、<br><em>ぬくもりと</em><br><em>丁寧さ</em>。</h1>
-    <p class="hero-sub">自家焙煎コーヒーと、旬の食材にこだわったフードで、あなたの「いつもの場所」になる喫茶店を目指しています。</p>
-    <div class="hero-btns">
-      <a href="#access" class="btn-terra">席を予約する →</a>
-      <a href="tel:0x-xxxx-xxxx" class="btn-tel">📞 電話で予約</a>
-    </div>
-    <div class="hero-info-bar">
-      <div class="info-item">⏰ <span>営業時間:</span> 8:00〜21:00</div>
-      <div class="info-item">📍 <span>アクセス:</span> ○○駅 徒歩5分</div>
-      <div class="info-item">🚗 <span>駐車場:</span> 10台完備</div>
-    </div>
-  </div>
-</section>
-
-<!-- 選ばれる理由 -->
-<section class="reasons" id="reasons">
-  <div class="section-eyebrow">WHY IRODORI</div>
-  <div class="section-title">選ばれる3つの理由</div>
-  <div class="section-line"></div>
-  <div class="reasons-grid">
-    <div class="reason-card reveal"><div class="reason-num">01</div><h3>自家焙煎の香り高いコーヒー</h3><p>世界5カ国から厳選した生豆を、店舗内で毎日少量ずつ丁寧に焙煎。豆の鮮度と個性を最大限に引き出した一杯をお届けします。</p></div>
-    <div class="reason-card reveal"><div class="reason-num">02</div><h3>地元農家直送の旬の食材</h3><p>地元の農家さんと直接取引した新鮮な野菜・果物を使用。フードはすべて添加物なしの手作り。季節ごとに変わるメニューも魅力です。</p></div>
-    <div class="reason-card reveal"><div class="reason-num">03</div><h3>ゆっくりできる居心地の良さ</h3><p>木を基調としたあたたかみのある空間で、ゆっくりとした時間をお過ごしください。Wi-Fi・電源完備でリモートワークにも最適です。</p></div>
-  </div>
-</section>
-
-<!-- メニュー -->
-<section class="menu" id="menu">
-  <div class="section-eyebrow">OUR MENU</div>
-  <div class="section-title">人気メニュー</div>
-  <div class="section-line"></div>
-  <div class="menu-grid">
-    <div class="menu-card reveal"><div class="menu-img a">☕</div><div class="menu-info"><div class="menu-tag">DRINK</div><div class="menu-name">いろどりブレンド</div><p class="menu-desc">お店のイチオシ。3種のブレンドで生まれる深みとフルーティな余韻。</p><div class="menu-price">¥550</div></div></div>
-    <div class="menu-card reveal"><div class="menu-img b">🥗</div><div class="menu-info"><div class="menu-tag">FOOD</div><div class="menu-name">季節の野菜プレート</div><p class="menu-desc">地元農家直送の旬野菜を使ったヘルシーランチセット。</p><div class="menu-price">¥1,280</div></div></div>
-    <div class="menu-card reveal"><div class="menu-img c">🧇</div><div class="menu-info"><div class="menu-tag">SWEETS</div><div class="menu-name">ふわふわパンケーキ</div><p class="menu-desc">地元の卵を使ったフワフワ食感のパンケーキ。SNSで話題！</p><div class="menu-price">¥980</div></div></div>
-    <div class="menu-card reveal"><div class="menu-img d">🍵</div><div class="menu-info"><div class="menu-tag">DRINK</div><div class="menu-name">抹茶ラテ</div><p class="menu-desc">京都産一番摘み抹茶を使用したまろやかで香り高い一杯。</p><div class="menu-price">¥680</div></div></div>
-  </div>
-</section>
-
-<!-- アクセス -->
-<section class="access" id="access">
-  <div class="section-eyebrow">ACCESS</div>
-  <div class="section-title">アクセス</div>
-  <div class="section-line"></div>
-  <div class="access-grid">
-    <div class="reveal">
-      <h2>Café Irodori</h2>
-      <table class="access-table">
-        <tr><th>住所</th><td>〒XXX-XXXX<br>○○県○○市○○町1-2-3</td></tr>
-        <tr><th>TEL</th><td>0X-XXXX-XXXX</td></tr>
-        <tr><th>営業時間</th><td>8:00〜21:00（LO 20:30）</td></tr>
-        <tr><th>定休日</th><td>毎週火曜日・年末年始</td></tr>
-        <tr><th>アクセス</th><td>○○駅 徒歩5分<br>駐車場10台完備</td></tr>
-      </table>
-      <a href="tel:0x-xxxx-xxxx" class="tel-btn">📞 今すぐ電話で予約する</a>
-    </div>
-    <div class="map-box reveal">
-      <div class="map-pin">📍</div>
-      <div class="map-label">Café Irodori</div>
+<section class="section choose" id="choose" aria-labelledby="choose-title">
+  <div class="shell">
+    <p class="kicker" style="text-align:center">TWO ROASTS</p>
+    <h2 id="choose-title" class="mincho">浅煎り派？　深煎り派？</h2>
+    <p class="q">同じ豆でも、焼き方で味が変わります。今日の気分で選んでください。</p>
+    <div class="versus">
+      <article class="cup light">
+        <div class="photo" role="img" aria-label="明るい色のコーヒーと果物のタルト" style="--img:url('images/cafe/light.webp')"></div>
+        <div class="cup-body">
+          <b>浅煎り</b><h3 class="mincho">朝のいろどり</h3>
+          <p>果物のような酸味と、軽い口あたり。</p>
+          <ul class="taste"><li>酸味<i style="--v:80%"></i></li><li>苦味<i style="--v:25%"></i></li><li>コク<i style="--v:40%"></i></li></ul>
+          <p class="pair">合わせるなら：季節の果物のタルト</p>
+        </div>
+      </article>
+      <p class="vs mincho" aria-hidden="true">or</p>
+      <article class="cup dark">
+        <div class="photo" role="img" aria-label="濃い色のコーヒーとチョコレートのケーキ" style="--img:url('images/cafe/dark.webp')"></div>
+        <div class="cup-body">
+          <b>深煎り</b><h3 class="mincho">夜のいろどり</h3>
+          <p>ほろ苦さと、長く残る甘い香り。</p>
+          <ul class="taste"><li>酸味<i style="--v:20%"></i></li><li>苦味<i style="--v:80%"></i></li><li>コク<i style="--v:85%"></i></li></ul>
+          <p class="pair">合わせるなら：チョコレートのケーキ</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- フッター -->
-<footer>
-  <div class="footer-inner">
+<section class="section" id="menu" aria-labelledby="menu-title">
+  <div class="shell">
+    <p class="kicker">MENU</p>
+    <h2 id="menu-title" class="mincho">メニュー</h2>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <h3>DRINK</h3>
+        <dl>
+          <div><dt>浅煎り「朝のいろどり」</dt><dd class="price">550円</dd><dd class="desc">ハンドドリップで一杯ずつ。</dd></div>
+          <div><dt>深煎り「夜のいろどり」</dt><dd class="price">550円</dd><dd class="desc">ミルクを足しても負けない濃さ。</dd></div>
+          <div><dt>カフェオレ</dt><dd class="price">600円</dd><dd class="desc">深煎りに温めた牛乳を合わせて。</dd></div>
+        </dl>
+      </div>
+      <div class="menu-col">
+        <h3>FOOD ＆ SWEETS</h3>
+        <dl>
+          <div><dt>季節の果物のタルト</dt><dd class="price">580円</dd><dd class="desc">果物は季節ごとに替わります。</dd></div>
+          <div><dt>チョコレートのケーキ</dt><dd class="price">550円</dd><dd class="desc">深煎りと合わせるのがおすすめ。</dd></div>
+          <div><dt>野菜のプレート（11:30–14:00）</dt><dd class="price">1,200円</dd><dd class="desc">スープとパンが付きます。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="menu-note">※値段は架空のサンプルです（税込）。</p>
+  </div>
+</section>
+
+<section class="section story" id="story" aria-labelledby="story-title">
+  <div class="shell">
+    <div class="photo" role="img" aria-label="焙煎機から豆を出す手元"></div>
     <div>
-      <div class="footer-logo">☕ Café Irodori</div>
-      <div style="font-size:12px;margin-top:7px;">〒XXX-XXXX ○○県○○市○○町1-2-3</div>
-    </div>
-    <div class="footer-copy">
-      <div>© 2024 Café Irodori. All Rights Reserved.</div>
-      <div class="footer-produce">和-Node プロデュース</div>
+      <p class="kicker">ROASTING</p>
+      <h2 id="story-title" class="mincho">焼いて、冷まして、<br>その日のうちに。</h2>
+      <ol>
+        <li><b class="mincho">1</b><div><strong>朝7時に、その日の分だけ焼く</strong><span>焼きたての香りが残るうちに使い切ります。</span></div></li>
+        <li><b class="mincho">2</b><div><strong>豆の量り売りもしています</strong><span>家での淹れ方も、お会計のときにお伝えします。</span></div></li>
+        <li><b class="mincho">3</b><div><strong>焙煎の見学ができる日も</strong><span>土曜の朝は、焙煎機の近くの席が空いていれば見学できます。</span></div></li>
+      </ol>
     </div>
   </div>
-</footer>
+</section>
 
-<script>
-document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
-document.getElementById('menuClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
-function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+<section class="section shop" id="shop" aria-labelledby="shop-title">
+  <div class="shell">
+    <div class="photo" role="img" aria-label="窓際の木の席とコーヒーカップ"></div>
+    <div>
+      <p class="kicker">SHOP</p>
+      <h2 id="shop-title" class="mincho">お店の場所と時間</h2>
+      <dl>
+        <div><dt>営業時間</dt><dd>8:00–18:00（ランチ 11:30–14:00）</dd></div>
+        <div><dt>定休日</dt><dd>水曜</dd></div>
+        <div><dt>場所</dt><dd>○○駅から徒歩5分（架空）</dd></div>
+        <div><dt>席</dt><dd>カウンター4席・テーブル12席</dd></div>
+      </dl>
+      <div class="btns"><a class="btn btn-koge" href="#">席を予約する</a><a class="btn btn-line" href="/contact/?source=lp_local">このLPの制作を相談する</a></div>
+    </div>
+  </div>
+</section>
+</main>
 
-const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=`${(i%4)*80}ms`;io.observe(el);});
-
-window.addEventListener('scroll',()=>document.getElementById('backTopL').classList.toggle('show',window.scrollY>400));
-</script>
+<footer><div class="shell"><span>Café Irodori（架空の喫茶店）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div></footer>
 </body>
 </html>
 <!-- 和-Node プロデュース -->

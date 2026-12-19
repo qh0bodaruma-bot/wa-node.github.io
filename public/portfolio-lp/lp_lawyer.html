@@ -4,157 +4,324 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【ポートフォリオ】法律事務所・士業サンプル | 高品質LP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>【ポートフォリオ】ひらき法律事務所 | 町の法律事務所のLPサンプル</title>
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_lawyer.html">
-<meta name="description" content="和-Nodeによる法律事務所・士業向けランディングページの制作サンプルです。士業に求められる厳格な信頼感と、相談者の不安を和らげる安心感を両立させたデザイン構成をご確認いただけます。">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<meta name="description" content="和-Nodeによる法律事務所向けランディングページの制作サンプルです。相談のテーマを選ぶと、相談の前にそろえるものと費用の内訳の例が切り替わり、初めての人でも相談の準備ができる構成にしています。">
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+/* 白・黒・ワインレッドの3色。見出しはゴシック。手本：有本昌虎公認会計士税理士事務所（LN-016）の大きな言葉とやわらかい色面・札のようなメニュー・目立つ相談ボタン、
+   V7（OS-04）の黒地と細い罫線の格子で手順と数字を整理する見せ方。テーマ別の準備リストと費用の内訳は和-Nodeの独自の工夫 */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--main:#1a2a3a;--accent:#c0a060;--bg:#f8f9fa;--text:#2c3e50;--white:#ffffff;}
+:root{--ink:#161616;--muted:#5c5658;--wine:#8a1c3c;--wine-2:#6f1530;--wine-pale:#f8eaee;--line:#e6e0e2;}
 html{scroll-behavior:smooth;}
-body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;background:#fff;}
-.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--main);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:10px 0;letter-spacing:0.04em;}
-nav{position:fixed;top:32px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:15px 60px;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #eee;}
-.nav-logo{font-family:'Noto Serif JP',serif;font-weight:700;font-size:20px;color:var(--main);}
-.nav-links{display:flex;gap:30px;list-style:none;}
-.nav-links a{color:var(--text);text-decoration:none;font-size:14px;font-weight:500;}
-.btn-cta{background:var(--accent);color:#fff;padding:12px 30px;font-weight:700;text-decoration:none;border-radius:4px;transition:0.3s;}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.85;letter-spacing:.02em;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:3px;}
+.shell{width:min(1160px,calc(100% - 48px));margin:0 auto;}
+.en{font-family:'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;}
+.sample-bar{background:var(--ink);color:#d6d6d6;font-size:12px;text-align:center;padding:7px 16px;}
+.sample-bar a{color:#fff;margin-left:10px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--wine);cursor:pointer;transition:background .2s,color .2s;}
+.btn-wine{background:var(--wine);color:#fff;}
+.btn-wine:hover{background:var(--wine-2);border-color:var(--wine-2);}
+.btn-line{background:#fff;color:var(--wine);}
+.btn-line:hover{background:var(--wine-pale);}
 
-.hero{height:100vh;background:linear-gradient(rgba(26,42,58,0.8),rgba(26,42,58,0.8)),url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=2000');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px;}
-.hero-content h1{font-family:'Noto Serif JP',serif;font-size:clamp(32px,5vw,60px);line-height:1.3;margin-bottom:20px;}
-.hero-content p{font-size:18px;margin-bottom:40px;opacity:0.9;}
+/* 最初の画面：やわらかい色面に大きな言葉、左上に札のようなメニュー */
+.hero{background:var(--wine-pale);position:relative;overflow:hidden;}
+.hero .shell{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:start;padding:28px 0 64px;}
+.tag-menu{background:#fff;border:2px solid var(--ink);padding:14px 18px;position:sticky;top:16px;}
+.tag-menu b{display:block;font-size:17px;line-height:1.4;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+.tag-menu b small{display:block;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.16em;}
+.tag-menu ul{list-style:none;margin-top:6px;}
+.tag-menu li a{display:block;padding:8px 0;border-bottom:1px dashed #bdb3b6;text-decoration:none;font-size:14px;font-weight:700;}
+.tag-menu li:last-child a{border-bottom:0;}
+.tag-menu li a:hover{color:var(--wine);}
+.hero-copy{padding-top:48px;}
+.hero-copy .en{font-size:12px;color:var(--wine);font-weight:700;}
+.hero h1{word-break:auto-phrase;font-size:clamp(34px,4vw,52px);line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:18px 0 22px;}
+.hero h1 em{font-style:normal;color:var(--wine);}
+.hero-copy p{color:var(--muted);max-width:30em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.hero-photo{margin-top:48px;aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:#eadde1 url('images/lawyer/room.webp') center/cover no-repeat;border:2px solid var(--ink);}
+.hero-note{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:700;}
+.hero-note span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wine);margin-right:8px;vertical-align:middle;}
 
-.section{padding:100px 60px;}
-.sec-h2{text-align:center;font-family:'Noto Serif JP',serif;font-size:36px;margin-bottom:15px;color:var(--main);}
-.sec-sub{text-align:center;color:var(--accent);font-weight:700;margin-bottom:60px;letter-spacing:0.1em;}
+.section{padding:104px 0;}
+.kicker{font-size:12px;color:var(--wine);font-weight:700;margin-bottom:10px;}
+h2{word-break:auto-phrase;text-wrap:balance;font-size:clamp(28px,3.4vw,42px);line-height:1.45;font-weight:800;letter-spacing:-.01em;}
+.lead{margin-top:14px;color:var(--muted);max-width:38em;}
 
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1200px;margin:0 auto;}
-.service-card{padding:40px;border:1px solid #eee;transition:0.3s;background:var(--bg);}
-.service-card:hover{border-color:var(--accent);transform:translateY(-5px);}
-.service-card h3{margin-bottom:15px;font-family:'Noto Serif JP',serif;}
+/* テーマから選ぶ */
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;}
+.theme{font:inherit;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px 20px 18px;cursor:pointer;color:var(--ink);transition:background .2s;}
+.theme strong{display:block;font-size:20px;}
+.theme small{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+.theme:hover{background:var(--wine-pale);}
+.theme[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff;}
+.theme[aria-pressed="true"] small{color:#f3d6de;}
+.prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px;}
+.panel{border:2px solid var(--ink);border-radius:14px;padding:28px;}
+.panel h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.panel h3 small{font-size:13px;color:var(--muted);font-weight:400;}
+.checks{list-style:none;margin-top:14px;}
+.checks li{border-top:1px solid var(--line);}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;}
+.checks input{width:20px;height:20px;margin-top:4px;accent-color:var(--wine);flex:none;}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through;}
+.reset{margin-top:12px;font:inherit;font-size:13px;background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;color:var(--ink);}
+/* 費用の内訳：黒地と細い罫線（V7） */
+.fees{background:var(--ink);color:#fff;border-color:var(--ink);}
+.fees h3 small{color:#bdbdbd;}
+.fee-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;}
+.fee-table th,.fee-table td{padding:12px 10px;border:1px solid #3a3a3a;text-align:left;vertical-align:top;}
+.fee-table th{width:6.5em;color:#cfcfcf;font-weight:400;}
+.fee-table td b{font-size:17px;}
+.fee-note{margin-top:12px;font-size:12px;color:#bdbdbd;}
 
-.philosophy{background:var(--main);color:#fff;}
-.philosophy-inner{max-width:900px;margin:0 auto;text-align:center;}
+/* 相談の流れ：罫線の格子 */
+.flow{background:var(--ink);color:#fff;}
+.flow .kicker{color:#e7a3b6;}
+.flow .lead{color:#c9c9c9;}
+.grid-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid #3d3d3d;border-left:1px solid #3d3d3d;counter-reset:s;}
+.grid-steps li{padding:26px 24px 30px;border-right:1px solid #3d3d3d;border-bottom:1px solid #3d3d3d;}
+.grid-steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:13px;color:#e7a3b6;letter-spacing:.14em;margin-bottom:28px;}
+.grid-steps h3{font-size:19px;}
+.grid-steps p{color:#c9c9c9;font-size:14px;margin-top:6px;}
 
-.price-table{max-width:1000px;margin:0 auto;width:100%;border-collapse:collapse;}
-.price-table th,.price-table td{padding:25px;border-bottom:1px solid #eee;text-align:left;}
-.price-table th{background:#fcfcfc;font-family:'Noto Serif JP',serif;width:40%;}
+/* 事務所 */
+.office .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;}
+.lawyers{list-style:none;margin-top:28px;display:grid;gap:14px;}
+.lawyers li{border:2px solid var(--ink);border-radius:14px;padding:20px 22px;}
+.lawyers b{font-size:18px;}
+.lawyers small{display:block;color:var(--muted);font-size:13px;}
+.lawyers p{font-size:14px;color:var(--muted);margin-top:6px;}
+.office-photo{aspect-ratio:4/3;border-radius:16px;border:2px solid var(--ink);background:#eadde1 url('images/lawyer/entrance.webp') center/cover no-repeat;}
+.office dl{margin-top:20px;}
+.office dl div{display:grid;grid-template-columns:7em 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.office dt{color:var(--muted);}
 
-.faq-list{max-width:800px;margin:0 auto;}
-.faq-item{margin-bottom:30px;padding:30px;background:var(--bg);border-radius:8px;}
-.faq-q{font-weight:700;color:var(--accent);margin-bottom:10px;font-size:18px;}
+/* FAQ */
+.faq{background:var(--wine-pale);}
+.faq .shell{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;}
+.faq details{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 20px;margin-bottom:10px;}
+.faq summary{cursor:pointer;font-weight:700;}
+.faq details p{margin-top:10px;color:var(--muted);font-size:15px;}
 
-@media(max-width:900px){
-  nav{padding:10px 20px;}.nav-links{display:none;}
-  .section{padding:80px 20px;}
-  .service-grid{grid-template-columns:1fr;}
+.cta{padding:88px 0;}
+.cta .box{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;background:var(--wine);color:#fff;border-radius:24px;padding:48px 52px;}
+.cta p{margin-top:8px;color:#f3d6de;}
+.cta .tel-big{display:block;font-size:30px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.04em;}
+.cta small{color:#f3d6de;}
+.cta .btn{background:#fff;color:var(--wine);border-color:#fff;margin-top:12px;}
+.cta .btn:hover{background:var(--wine-pale);}
+footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
+footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+.sticky{display:none;}
+
+@media (max-width:1000px){
+  .hero .shell{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);}
+  .tag-menu{grid-column:1/3;position:static;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;}
+  .tag-menu b{border-bottom:0;padding:0 18px 0 0;border-right:2px solid var(--ink);}
+  .tag-menu ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;}
+  .tag-menu li a{border-bottom:0;padding:4px 0;}
+  .hero-copy{padding-top:12px;}
+  .hero-photo{margin-top:12px;}
+  .hero-note{grid-column:1/3;}
+  .themes{grid-template-columns:repeat(2,1fr);}
+  .prep,.office .shell,.faq .shell{grid-template-columns:1fr;}
+  .grid-steps{grid-template-columns:repeat(2,1fr);}
 }
-.reveal{opacity:0;transform:translateY(30px);transition:1s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
+@media (max-width:600px){
+  .shell{width:min(100% - 32px,1160px);}
+  .hero .shell{grid-template-columns:1fr;gap:24px;padding-bottom:48px;}
+  .tag-menu{grid-column:1;}
+  .tag-menu ul{display:none;}
+  .tag-menu b{border-right:0;}
+  .hero-photo{aspect-ratio:4/3;border-radius:120px 120px 16px 16px;}
+  .hero-note{grid-column:1;}
+  .hero-actions .btn{flex:1 1 100%;}
+  .section{padding:72px 0;}
+  .panel{padding:22px 18px;}
+  .grid-steps{grid-template-columns:1fr;}
+  .cta .box{padding:36px 24px;}
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:grid;grid-template-columns:1fr 1fr;border-radius:999px;overflow:hidden;box-shadow:0 10px 24px rgba(22,22,22,.25);}
+  .sticky a{display:grid;place-items:center;min-height:52px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;}
+  .sticky a:last-child{background:var(--wine);}
+  body{padding-bottom:80px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn,.theme{transition:none;}}
 </style>
-<link rel="stylesheet" href="premium_upgrade.css">
 </head>
 <body>
-<div class="portfolio-banner"><span>PORTFOLIO</span>🎨 法律事務所・士業LP デザインサンプル</div>
-<nav>
-  <div class="nav-logo">誠和法律事務所</div>
-  <ul class="nav-links">
-    <li><a href="#services">取扱分野</a></li>
-    <li><a href="#price">料金案内</a></li>
-    <li><a href="#faq">よくある質問</a></li>
-  </ul>
-  <a href="#contact" class="btn-cta">お問い合わせ</a>
-</nav>
+<div class="sample-bar">和-Node 制作サンプル｜架空の法律事務所を題材にしたLPです。事務所名・弁護士名・費用・所在地・電話番号はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>あなたの正義を、<br>確かな未来へ。</h1>
-    <p>困難な状況にこそ、最善の対話を。法律のプロフェッショナルがあなたの権利を守ります。</p>
-    <a href="#contact" class="btn-cta" style="font-size:18px; padding:15px 50px;">無料相談を予約する</a>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <h2 class="sec-h2">取扱分野</h2>
-  <p class="sec-sub">PRACTICE AREAS</p>
-  <div class="service-grid">
-    <div class="service-card reveal"><h3>企業法務</h3><p>契約書の作成・リーガルチェックから、労務トラブルの解決まで、企業の健全な成長をバックアップします。</p></div>
-    <div class="service-card reveal"><h3>相続・遺言</h3><p>円満な遺産分割協議のサポートや、トラブルを未然に防ぐ遺言書作成のお手伝いをいたします。</p></div>
-    <div class="service-card reveal"><h3>離婚・男女問題</h3><p>プライバシーを厳守し、感情的な対立を整理。有利な条件での解決を目指し伴走します。</p></div>
-  </div>
-</section>
-
-<section class="section philosophy">
-  <div class="philosophy-inner reveal">
-    <h2 class="sec-h2" style="color:var(--accent);">Justice with Empathy</h2>
-    <p style="font-size:20px; margin-bottom:30px;">「法律」を、もっと身近で温かいものに。</p>
-    <p>私たちは、単に法律知識を提供するだけでなく、ご相談者様の心に寄り添い、真の解決を目指します。専門用語を避け、常に分かりやすい説明を心がけています。一人で抱え込まず、まずはその重荷を私たちに分かせてください。</p>
-  </div>
-</section>
-
-<section class="section" id="price">
-  <h2 class="sec-h2">料金プラン</h2>
-  <p class="sec-sub">PRICE PLAN</p>
-  <table class="price-table reveal">
-    <tr><th>法律相談料</th><td>初回60分無料</td></tr>
-    <tr><th>着手金</th><td>220,000円〜</td></tr>
-    <tr><th>成功報酬</th><td>獲得利益の10%〜</td></tr>
-    <tr><th>顧問契約</th><td>月額 55,000円〜</td></tr>
-  </table>
-</section>
-
-<section class="section" style="background:var(--bg);">
-  <h2 class="sec-h2">相談の流れ</h2>
-  <p class="sec-sub">FLOW</p>
-  <div style="max-width:800px; margin:0 auto; display:grid; gap:40px;">
-    <div style="display:flex; gap:30px; align-items:center;">
-      <div style="font-size:40px; color:var(--accent); font-weight:700;">01</div>
-      <div><h3>受付・予約</h3><p>お電話またはフォームより、お悩みをお聞かせください。担当者より折り返しご連絡し、相談日時を調整します。</p></div>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <nav class="tag-menu" aria-label="ページ内">
+      <b>ひらき法律事務所<small class="en">Hiraki Law Office</small></b>
+      <ul>
+        <li><a href="#themes">相談の準備</a></li>
+        <li><a href="#flow">相談の流れ</a></li>
+        <li><a href="#office">事務所と弁護士</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <div class="hero-copy">
+      <p class="en">Law office for everyday life</p>
+      <h1 id="hero-title">弁護士に<br>相談するのは、<br><em>まだ早い</em>と<br>思っていませんか。</h1>
+      <p>相続、離婚、お金の問題、交通事故。こじれる前に聞いておくと、選べる道が増えることがあります。何を持っていけばよいかも、このページで確かめられます。</p>
+      <div class="hero-actions"><a class="btn btn-wine" href="#cta">ご相談はこちら</a><a class="btn btn-line" href="#themes">相談の準備をする</a></div>
     </div>
-    <div style="display:flex; gap:30px; align-items:center;">
-      <div style="font-size:40px; color:var(--accent); font-weight:700;">02</div>
-      <div><h3>初回ヒアリング</h3><p>対面またはオンラインにて、詳しい状況をお聞きし、解決の方針と概算費用を提示します。</p></div>
+    <div class="hero-photo" role="img" aria-label="窓のある相談室の、木の机と2脚の椅子"></div>
+    <p class="hero-note"><span>平日夜・土曜も相談できます</span><span>オンライン相談可</span><span>費用は契約の前に書面でご説明</span></p>
+  </div>
+</section>
+
+<section class="section" id="themes" aria-labelledby="themes-title">
+  <div class="shell">
+    <p class="kicker en">Before you come</p>
+    <h2 id="themes-title">相談のテーマを選んでください。</h2>
+    <p class="lead">選ぶと、相談の前にそろえておくと話が早いものと、費用の内訳の例が表示されます。そろっていなくても相談はできます。</p>
+    <div class="themes" role="group" aria-label="相談のテーマ">
+      <button class="theme" type="button" data-t="0" aria-pressed="true"><strong>相続</strong><small>遺産の分け方・遺言</small></button>
+      <button class="theme" type="button" data-t="1" aria-pressed="false"><strong>離婚</strong><small>財産・養育費・親権</small></button>
+      <button class="theme" type="button" data-t="2" aria-pressed="false"><strong>お金の問題</strong><small>借金の返済・督促</small></button>
+      <button class="theme" type="button" data-t="3" aria-pressed="false"><strong>交通事故</strong><small>けが・示談・保険</small></button>
     </div>
-    <div style="display:flex; gap:30px; align-items:center;">
-      <div style="font-size:40px; color:var(--accent); font-weight:700;">03</div>
-      <div><h3>委任契約・着手</h3><p>提案内容にご納得いただけましたら、契約を締結し、速やかに実務（交渉・手続き等）を開始します。</p></div>
+    <div class="prep">
+      <div class="panel">
+        <h3><span id="prepTitle">相続の相談でそろえるもの</span><small id="prepCount">0 / 0</small></h3>
+        <ul class="checks" id="checks"></ul>
+        <button class="reset" type="button" id="reset">チェックを外す</button>
+      </div>
+      <div class="panel fees" aria-live="polite">
+        <h3><span>費用の内訳の例</span><small>税込・架空の例</small></h3>
+        <table class="fee-table">
+          <tbody>
+            <tr><th scope="row">相談料</th><td><b>5,500円</b> ／30分ごと</td></tr>
+            <tr><th scope="row">着手金</th><td id="feeStart"></td></tr>
+            <tr><th scope="row">報酬金</th><td id="feeEnd"></td></tr>
+            <tr><th scope="row">実費</th><td id="feeCost"></td></tr>
+          </tbody>
+        </table>
+        <p class="fee-note">※金額は表示の形を示すための架空の例です。実際の費用は事務所の報酬基準にもとづき、ご依頼の前に書面でご説明します。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="faq">
-  <h2 class="sec-h2">よくある質問</h2>
-  <p class="sec-sub">FAQ</p>
-  <div class="faq-list">
-    <div class="faq-item reveal">
-      <p class="faq-q">Q. 相談内容が漏れることはありませんか？</p>
-      <p>A. 弁護士には厳格な守秘義務がございます。ご相談内容が外部に漏れることは一切ありませんので、ご安心ください。</p>
+<section class="section flow" id="flow" aria-labelledby="flow-title">
+  <div class="shell">
+    <p class="kicker en">Flow</p>
+    <h2 id="flow-title">相談から、依頼するかを決めるまで。</h2>
+    <p class="lead">相談したら依頼しなければいけない、ということはありません。見通しと費用を聞いてから決めてください。</p>
+    <ol class="grid-steps">
+      <li><h3>予約</h3><p>電話かフォームで、相談したいテーマと都合のよい日時をお知らせください。</p></li>
+      <li><h3>相談</h3><p>事情をお聞きし、考えられる進め方と、それぞれの見通しをご説明します。</p></li>
+      <li><h3>費用の説明</h3><p>依頼する場合の着手金・報酬金・実費を、書面でお渡しします。</p></li>
+      <li><h3>依頼するかを決める</h3><p>持ち帰って考えてからで大丈夫です。依頼する場合は委任契約を結びます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section office" id="office" aria-labelledby="office-title">
+  <div class="shell">
+    <div>
+      <p class="kicker en">Office</p>
+      <h2 id="office-title">事務所と弁護士</h2>
+      <ul class="lawyers">
+        <li><b>平木 さやか</b><small>弁護士（○○弁護士会所属・架空）</small><p>相続と離婚の相談を多く受けています。話を整理するところから一緒に進めます。</p></li>
+        <li><b>木村 拓</b><small>弁護士（○○弁護士会所属・架空）</small><p>交通事故とお金の問題の相談を受けています。保険会社とのやりとりも含めてご説明します。</p></li>
+      </ul>
     </div>
-    <div class="faq-item reveal">
-      <p class="faq-q">Q. 費用がいくらかかるか不安です。</p>
-      <p>A. 着手前に、詳細なお見積もりを書面でお示しします。追加費用が発生する場合も、事前の合意なしに進めることはありません。</p>
+    <div>
+      <div class="office-photo" role="img" aria-label="ビルの2階にある事務所の入口と、明るい受付"></div>
+      <dl>
+        <div><dt>所在地</dt><dd>○○駅 北口から徒歩3分 ○○ビル2階（架空）</dd></div>
+        <div><dt>相談の時間</dt><dd>平日 10:00–20:00／土曜 10:00–16:00</dd></div>
+        <div><dt>休み</dt><dd>日曜・祝日</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="section" style="text-align:center; background:var(--main); color:#fff;" id="contact">
-  <h2 class="sec-h2" style="color:#fff;">初回相談 60分無料</h2>
-  <p style="margin-bottom:40px; opacity:0.8;">一人で悩まず、まずは専門家にご相談ください。夜間・休日の相談も柔軟に調整可能です。</p>
-  <a href="#" class="btn-cta" style="font-size:20px; padding:20px 60px;">お問い合わせはこちら</a>
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <div><p class="kicker en">FAQ</p><h2 id="faq-title">よくあるご質問</h2></div>
+    <div>
+      <details><summary>相談したら、必ず依頼しないといけませんか？</summary><p>いいえ。相談だけで終えていただいてかまいません。</p></details>
+      <details><summary>相談の内容が家族や相手に伝わることはありますか？</summary><p>弁護士には守秘義務があります。ご本人の了解なく、相談の内容を外部に伝えることはありません。</p></details>
+      <details><summary>費用が払えるか不安です。</summary><p>依頼の前に費用を書面でご説明します。分割払いや、収入などの条件によっては公的な立替えの制度を使える場合があるため、相談のときにお尋ねください。</p></details>
+      <details><summary>家族のことでも相談できますか？</summary><p>ご家族からの相談もお受けします。ただし、依頼はご本人の意思を確かめてからになります。</p></details>
+    </div>
+  </div>
 </section>
 
-<footer style="padding:60px; background:#111; color:rgba(255,255,255,0.4); text-align:center;">
-  <p>© 2026 誠和法律事務所. All Rights Reserved.</p>
-  <p style="margin-top:10px; color:var(--accent);">和-Node プロデュース</p>
-</footer>
+<section class="cta" id="cta" aria-labelledby="cta-title">
+  <div class="shell">
+    <div class="box">
+      <div><h2 id="cta-title">まずは、話を聞かせてください。</h2><p>相談のテーマと都合のよい日時をお知らせください。</p></div>
+      <div><a class="tel-big" href="tel:000-0000-0000">☎ 000-0000-0000</a><small>受付：平日 10:00–20:00／土曜 10:00–16:00（架空）</small><div><a class="btn" href="#">フォームで予約する</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
 
-<a href="/works/" style="position:fixed; bottom:20px; left:20px; background:#2c2c2a; color:#fff; padding:10px 20px; border-radius:30px; text-decoration:none; z-index:9999; font-size:14px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.3s;" onmouseover="this.style.background='#d14d3a'" onmouseout="this.style.background='#2c2c2a'">← 制作例・デモに戻る</a>
+<footer><div class="shell"><span>ひらき法律事務所（架空）｜○○弁護士会所属（架空）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div></footer>
+<nav class="sticky" aria-label="相談"><a href="tel:000-0000-0000">電話で相談</a><a href="#cta">フォームで予約</a></nav>
 
 <script>
-const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function(){
+  // テーマごとの準備リストと費用の例（すべて架空）。チェックはこの端末のブラウザだけに保存する
+  var themes=[
+    {name:'相続',checks:['亡くなった方の戸籍（分かる範囲で）','相続人の一覧（メモで可）','財産のメモ（預金・不動産・借金）','遺言書があれば、その写し','ほかの相続人とのやりとりの記録'],
+     start:'<b>330,000円</b>〜（遺産の分け方の交渉）',end:'得られた遺産の額に応じて、契約のときに書面で決めます',cost:'戸籍の取り寄せ・郵送の費用など'},
+    {name:'離婚',checks:['結婚した時期・別居した時期のメモ','収入が分かるもの（源泉徴収票など）','財産と借金のメモ','子どものことについての希望','相手とのやりとりの記録'],
+     start:'<b>330,000円</b>〜（話し合い・調停）',end:'<b>330,000円</b>〜。取り決めた内容に応じて、契約のときに書面で決めます',cost:'調停の申立ての費用・郵送の費用など'},
+    {name:'お金の問題',checks:['借入先と残高の一覧','契約書や毎月の明細','届いている督促の手紙','収入と毎月の支出のメモ'],
+     start:'<b>44,000円</b>〜（1社あたり・返済の交渉）',end:'減った額に応じて、契約のときに書面で決めます',cost:'郵送の費用など'},
+    {name:'交通事故',checks:['交通事故証明書（あれば）','診断書・通院の記録','保険会社とのやりとりの記録','車の修理の見積もり','事故の状況のメモ'],
+     start:'<b>0円</b>〜（弁護士費用の特約が使える場合は、保険から支払われることがあります）',end:'得られた額に応じて、契約のときに書面で決めます',cost:'資料の取り寄せの費用など'}
+  ];
+  var KEY='hiraki-prep-v1', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+  var cur=0, list=document.getElementById('checks');
+  function count(){
+    var boxes=list.querySelectorAll('input'), n=0;
+    boxes.forEach(function(b){if(b.checked)n++;});
+    document.getElementById('prepCount').textContent=n+' / '+boxes.length;
+  }
+  function show(i){
+    cur=i;var t=themes[i];
+    document.querySelectorAll('.theme').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.t===i));});
+    document.getElementById('prepTitle').textContent=t.name+'の相談でそろえるもの';
+    list.textContent='';
+    var done=saved[i]||[];
+    t.checks.forEach(function(c,k){
+      var li=document.createElement('li'),lb=document.createElement('label'),ip=document.createElement('input'),sp=document.createElement('span');
+      ip.type='checkbox';ip.checked=done.indexOf(k)>-1;sp.textContent=c;
+      ip.addEventListener('change',function(){
+        var arr=saved[cur]||[];
+        if(ip.checked){if(arr.indexOf(k)<0)arr.push(k);}else{arr=arr.filter(function(x){return x!==k;});}
+        saved[cur]=arr;save();count();
+      });
+      lb.appendChild(ip);lb.appendChild(sp);li.appendChild(lb);list.appendChild(li);
+    });
+    // 費用の例は固定の文字列のみ（利用者の入力は入らない）
+    document.getElementById('feeStart').innerHTML=t.start;
+    document.getElementById('feeEnd').innerHTML=t.end;
+    document.getElementById('feeCost').textContent=t.cost;
+    count();
+  }
+  document.querySelectorAll('.theme').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.t);});});
+  document.getElementById('reset').addEventListener('click',function(){saved[cur]=[];save();show(cur);});
+  show(0);
+})();
 </script>
-<script src="premium_upgrade.js"></script>
 </body>
 </html>
+<!-- 和-Node プロデュース -->

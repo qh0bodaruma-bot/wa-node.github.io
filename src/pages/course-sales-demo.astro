@@ -1,21 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MaterialIcon from '../components/MaterialIcon.astro';
 import {
   createBreadcrumbSchema,
   createWebPageSchema,
   organizationSchema,
 } from '../data/structuredData';
 
-const title = '講座販売サイト ワイヤーフレーム｜制作例・デモ｜和-Node';
-const description = '講座比較、講座詳細、申込み、受講案内までの流れを確認できる、架空の講座販売サイトワイヤーフレームです。';
+const title = '講座販売サイト｜制作例・デモ｜和-Node';
+const description = '目的から講座を選び、比較・詳細・申込み・受講案内まで進める、架空の大人向け講座販売サイトのデモです。';
 const structuredData = [
   organizationSchema,
   createWebPageSchema({ name: title, description, path: '/course-sales-demo/' }),
   createBreadcrumbSchema([
     { name: 'ホーム', path: '/' },
     { name: '制作例・デモ', path: '/works/' },
-    { name: '講座販売サイト ワイヤーフレーム', path: '/course-sales-demo/' },
+    { name: '講座販売サイト', path: '/course-sales-demo/' },
   ]),
 ];
 
@@ -26,6 +25,16 @@ const courses = [
   { id: 'automation', label: '業務改善', title: '小さな業務自動化\nはじめの一歩', period: '5週間', price: '24,800円', status: '募集準備中', text: '繰り返し作業を洗い出し、ツール導入前に確認したい業務整理を学ぶ講座。', curriculum: ['作業を棚卸しする', '自動化の向き不向きを判断する', '小さく試して改善する'] },
 ];
 
+// 写真は Codex で生成（仕様：output/portfolio-renewal/20261217_講座販売サイト_写真の仕様とプロンプト_V01.md）
+const photo = (name: string) => `/images/demos/learnory/${name}.webp`;
+
+const purposes = [
+  { id: 'marketing', shape: 'circle', text: '集客を始めたい', sub: 'まず何から整えるか' },
+  { id: 'design', shape: 'triangle', text: '見た目を整えたい', sub: '迷わない情報の置き方' },
+  { id: 'line', shape: 'square', text: 'LINEを使いたい', sub: '案内と予約確認に' },
+  { id: 'automation', shape: 'arc', text: '作業を減らしたい', sub: '繰り返し作業の整理' },
+];
+
 const faqItems = [
   ['オンラインだけでも受講できますか？', 'はい。ライブ配信と録画視聴を組み合わせる想定です。講座ごとの受講方法は詳細ページで確認できます。'],
   ['途中で参加できなくなった場合はどうなりますか？', '録画の有無、資料の閲覧期限、振替対応の可否を講座ごとに明記する設計です。'],
@@ -33,58 +42,56 @@ const faqItems = [
 ];
 ---
 
-<BaseLayout noindex={true} showSiteChrome={false} title={title} description={description} structuredData={structuredData}>
-  <main id="main" class="course-demo" data-glossary-skip>
-    <div class="demo-banner">
-      <div class="course-shell"><MaterialIcon name="architecture" /> 和-Node 制作例: 架空の講座販売サイト ワイヤーフレーム</div>
+<BaseLayout noindex={true} showSiteChrome={false} title={title} description={description} image={photo('hero-desk')} structuredData={structuredData}>
+  <main id="main" class="lr" data-glossary-skip>
+    <div class="lr-sample">
+      <span>和-Node 制作例</span>架空の講座販売サイトです。講座・料金・講師はすべて架空です。<a href="/works/">制作例一覧へ</a>
     </div>
 
-    <section class="course-hero">
-      <div class="course-shell course-hero-grid">
-        <div>
-          <p class="demo-kicker">ONLINE LEARNING PLATFORM</p>
-          <h1><span>学びたいことを、</span><span>迷わず選べる</span><span>講座サイト。</span></h1>
-          <p class="course-lead">対象者・学べること・期間・料金・受講方法を比較し、納得して申込みへ進める講座販売サイトの構成例です。</p>
-          <div class="course-actions">
-            <a href="#courses" class="course-button course-button-primary">講座を比較する <MaterialIcon name="arrow_downward" /></a>
-            <a href="#flow" class="course-button course-button-secondary">受講までの流れを見る</a>
+    <header class="lr-header">
+      <div class="lr-shell">
+        <a class="lr-logo" href="#main">Learnory<small>大人のための小さな講座</small></a>
+        <nav aria-label="サイト内"><a href="#purpose">目的から選ぶ</a><a href="#courses">講座一覧</a><a href="#flow">受講の流れ</a><a href="#faq">よくある質問</a></nav>
+      </div>
+    </header>
+
+    <section class="lr-hero" aria-labelledby="lr-title">
+      <svg class="lr-arc lr-arc--hero" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="none"><path d="M-20 360 C 220 120, 420 420, 640 250 S 1000 40, 1220 140" /></svg>
+      <div class="lr-shell">
+        <div class="lr-hero__photos">
+          <div class="lr-photo lr-photo--desk" role="img" aria-label="ノートパソコンとノートが置かれた机" style={`--img:url(${photo('hero-desk')})`}></div>
+          <div class="lr-photo lr-photo--hands" role="img" aria-label="ノートに図を書く手元" style={`--img:url(${photo('hero-hands')})`}></div>
+        </div>
+        <div class="lr-hero__copy">
+          <h1 id="lr-title"><span>学びたいことを、</span><span>迷わず選べる。</span></h1>
+          <div>
+            <p>仕事の合間に、4週間前後で身につく小さな講座。目的から探して、期間・料金・受講方法を比べてから申し込めます。</p>
+            <div class="lr-actions">
+              <a href="#purpose" class="lr-btn">目的から講座を探す</a>
+              <a href="#flow" class="lr-textlink">受講までの流れ</a>
+            </div>
           </div>
-          <ul class="course-trust-list" aria-label="サイトの設計ポイント">
-            <li><MaterialIcon name="compare_arrows" /> 比較しやすい</li>
-            <li><MaterialIcon name="visibility" /> 受講方法が見える</li>
-            <li><MaterialIcon name="support_agent" /> 申込み前に相談できる</li>
-          </ul>
-        </div>
-        <div class="hero-wireframe" aria-label="講座比較画面のイメージ">
-          <div class="wireframe-top"><span></span><span></span><span></span></div>
-          <div class="wireframe-heading"><span></span><b></b></div>
-          <div class="wireframe-cards"><i></i><i></i><i></i></div>
-          <div class="wireframe-line"></div>
-          <div class="wireframe-cta"></div>
-          <p>COURSE LIST / DETAIL / APPLY</p>
         </div>
       </div>
     </section>
 
-    <section class="course-overview" aria-label="サイトの構成">
-      <div class="course-shell">
-        <p class="section-kicker">USER FLOW</p>
-        <h2>受講者が、次に何を見ればいいか分かる構成。</h2>
-        <ol class="course-flow-mini">
-          <li><span>01</span><strong>講座を知る</strong><small>対象者と学べること</small></li>
-          <li><span>02</span><strong>比較する</strong><small>期間・料金・受講方法</small></li>
-          <li><span>03</span><strong>詳細を読む</strong><small>カリキュラム・講師・FAQ</small></li>
-          <li><span>04</span><strong>申込む</strong><small>フォーム・外部決済へ</small></li>
-          <li><span>05</span><strong>受講する</strong><small>メール・学習サービスで案内</small></li>
-        </ol>
+    <section class="lr-section lr-purpose" id="purpose" aria-labelledby="purpose-title">
+      <div class="lr-shell">
+        <p class="lr-kicker">Find by purpose</p>
+        <h2 id="purpose-title">いま、何をしたいですか。</h2>
+        <ul class="lr-purpose__list">
+          {purposes.map((item) => (
+            <li><button type="button" data-course-select={item.id}><i class={`lr-shape lr-shape--${item.shape}`} aria-hidden="true"></i><strong>{item.text}</strong><small>{item.sub}</small><span aria-hidden="true">→</span></button></li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <section class="course-section" id="courses">
-      <div class="course-shell">
-        <div class="section-heading-row">
-          <div><p class="section-kicker">COURSE LIST</p><h2>自分に合う講座を、<br />比べて選ぶ。</h2></div>
-          <p>講座名だけでなく、対象者、期間、料金、募集状況を同じ位置で見せる想定です。</p>
+    <section class="lr-section lr-courses" id="courses" aria-labelledby="courses-title">
+      <div class="lr-shell">
+        <div class="lr-head-row">
+          <div><p class="lr-kicker">Courses</p><h2 id="courses-title">講座を、並べて比べる。</h2></div>
+          <p>対象・期間・受講料・募集状況を、どの講座も同じ位置に置いています。</p>
         </div>
         <div class="course-grid">
           {courses.map((course, index) => (
@@ -93,90 +100,98 @@ const faqItems = [
               <h3>{course.title}</h3>
               <p>{course.text}</p>
               <dl><div><dt>期間</dt><dd>{course.period}</dd></div><div><dt>受講料</dt><dd>{course.price}</dd></div></dl>
-              <button type="button" class="course-detail-button" data-course-select={course.id}>詳細を見る <MaterialIcon name="arrow_forward" /></button>
+              <button type="button" class="course-detail-button" data-course-select={course.id}>詳細を見る <span aria-hidden="true">→</span></button>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="course-section course-detail-section" id="detail">
-      <div class="course-shell detail-layout">
-        <div class="detail-copy">
-          <p class="section-kicker">COURSE DETAIL</p>
+    <section class="lr-section lr-detail" id="detail" aria-labelledby="detail-title">
+      <div class="lr-shell lr-detail__grid">
+        <div>
+          <p class="lr-kicker">Course detail</p>
           <p class="detail-label" id="detail-label">マーケティング</p>
           <h2 id="detail-title">はじめてのWeb集客設計</h2>
-          <p id="detail-text">発信、LP、問い合わせ導線をつなげて、まず何から整えるかを学ぶ入門講座。</p>
-          <div class="detail-meta"><span><MaterialIcon name="calendar_month" /> <b id="detail-period">4週間</b></span><span><MaterialIcon name="payments" /> <b id="detail-price">19,800円</b></span></div>
-          <button type="button" class="course-button course-button-primary" data-apply-button>この講座を申し込む <MaterialIcon name="open_in_new" /></button>
-          <p class="detail-note">申込みボタンは、外部決済または既存の申込みフォームへ接続する想定です。</p>
+          <p id="detail-text" class="lr-detail__text">発信、LP、問い合わせ導線をつなげて、まず何から整えるかを学ぶ入門講座。</p>
+          <dl class="lr-detail__meta"><div><dt>期間</dt><dd id="detail-period">4週間</dd></div><div><dt>受講料</dt><dd id="detail-price">19,800円</dd></div></dl>
+          <button type="button" class="lr-btn" data-apply-button>この講座を申し込む</button>
+          <p class="lr-note">申込みボタンは、外部決済または既存の申込みフォームへ接続する想定です。</p>
         </div>
-        <div class="curriculum-panel">
-          <p>CURRICULUM</p>
-          <h3>この講座で学ぶこと</h3>
+        <div class="lr-curriculum">
+          <p class="lr-kicker">Curriculum</p>
+          <h3>この講座で学ぶ3つのこと</h3>
           <ol id="detail-curriculum">
             {courses[0].curriculum.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
           </ol>
-          <a href="#faq">よくある質問を見る <MaterialIcon name="arrow_downward" /></a>
         </div>
       </div>
     </section>
 
-    <section class="course-section course-feature-section">
-      <div class="course-shell">
-        <p class="section-kicker">WHAT THE ADMIN UPDATES</p>
-        <h2>運営者が更新する情報を、<br />最初から整理する。</h2>
-        <div class="admin-grid">
-          <article><MaterialIcon name="edit_note" /><h3>講座の基本情報</h3><p>講座名、対象者、説明文、画像、カリキュラム</p></article>
-          <article><MaterialIcon name="event_available" /><h3>開催・募集情報</h3><p>開催日、期間、料金、募集状況、申込み先URL</p></article>
-          <article><MaterialIcon name="manage_accounts" /><h3>受講後の案内</h3><p>メール文面、学習サービス、資料、問い合わせ先</p></article>
+    <section class="lr-section lr-flow" id="flow" aria-labelledby="flow-title">
+      <svg class="lr-arc lr-arc--flow" viewBox="0 0 1200 300" aria-hidden="true" preserveAspectRatio="none"><path d="M-20 80 C 260 280, 520 -20, 780 160 S 1080 260, 1220 60" /></svg>
+      <div class="lr-shell lr-flow__grid">
+        <div class="lr-photo lr-photo--room" role="img" aria-label="窓際の小さな教室" style={`--img:url(${photo('classroom')})`}></div>
+        <div>
+          <p class="lr-kicker">How to enroll</p>
+          <h2 id="flow-title">申し込んだあとまで、<br />先に見せる。</h2>
+          <ol class="lr-steps">
+            <li><span>1</span><div><h3>講座を選ぶ</h3><p>対象、内容、料金、日程を確認します。</p></div></li>
+            <li><span>2</span><div><h3>申込み・決済</h3><p>フォームまたは外部サービスで手続きします。</p></div></li>
+            <li><span>3</span><div><h3>受講案内を受け取る</h3><p>メールまたは学習サービスから案内が届きます。</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="course-section course-flow-section" id="flow">
-      <div class="course-shell flow-layout">
-        <div><p class="section-kicker">HOW TO ENROLL</p><h2>申込み後まで、<br />不安を残さない。</h2><p>購入の前後で「何が起きるか」を短く明示します。受講方法や案内の時期が分かると、申込み前の迷いを減らせます。</p></div>
-        <ol class="enroll-steps">
-          <li><span>1</span><div><h3>講座を選ぶ</h3><p>対象者、内容、料金、日程を確認します。</p></div></li>
-          <li><span>2</span><div><h3>申込み・決済</h3><p>フォームまたは外部サービスで手続きします。</p></div></li>
-          <li><span>3</span><div><h3>受講案内を受け取る</h3><p>メールまたは学習サービスから案内が届きます。</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="course-section" id="faq">
-      <div class="course-shell faq-layout">
-        <div><p class="section-kicker">FAQ</p><h2>よくある質問</h2></div>
-        <div class="course-faqs">
-          {faqItems.map(([question, answer]) => <details><summary>{question}<MaterialIcon name="add" /></summary><p>{answer}</p></details>)}
+    <section class="lr-section lr-faq" id="faq" aria-labelledby="faq-title">
+      <div class="lr-shell lr-faq__grid">
+        <div><p class="lr-kicker">FAQ</p><h2 id="faq-title">よくある質問</h2></div>
+        <div class="lr-faq__list">
+          {faqItems.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
         </div>
       </div>
     </section>
 
-    <section class="course-section instructor-section">
-      <div class="course-shell instructor-grid">
-        <div class="instructor-avatar" aria-hidden="true"><MaterialIcon name="school" /></div>
-        <div><p class="section-kicker">INSTRUCTOR</p><h2>講師・運営者情報も、判断材料として見せる。</h2><p>専門分野、実務経験、講座づくりの方針、問い合わせ先を明記する想定です。初めての受講者が「誰から学ぶのか」を確認できます。</p><a href="#contact">運営者への問い合わせ <MaterialIcon name="arrow_forward" /></a></div>
+    <section class="lr-section lr-teacher" aria-labelledby="teacher-title">
+      <div class="lr-shell lr-teacher__grid">
+        <div class="lr-photo lr-photo--teacher" role="img" aria-label="ホワイトボードに図を書く講師の手元" style={`--img:url(${photo('instructor')})`}></div>
+        <div>
+          <p class="lr-kicker">Instructor</p>
+          <h2 id="teacher-title">誰から学ぶのかも、<br />判断の材料に。</h2>
+          <p>専門分野、実務経験、講座づくりの方針、問い合わせ先を明記する想定です。はじめての受講者が、申込み前に確かめられます。</p>
+          <a href="#contact" class="lr-textlink">運営者への問い合わせ</a>
+        </div>
       </div>
     </section>
 
-    <section class="course-cta" id="contact">
-      <div class="course-shell course-cta-inner">
-        <div><p class="section-kicker">APPLICATION</p><h2>必要な情報を確認してから、<br />申込みへ。</h2><p>このワイヤーフレームでは、フォーム、外部決済、会員機能などを段階的に接続する想定です。</p></div>
-        <div class="cta-actions"><button type="button" class="course-button course-button-primary" data-apply-button>講座に申し込む <MaterialIcon name="open_in_new" /></button><a href="/contact/?source=course_sales_demo" class="course-button course-button-secondary">この構成で制作を相談する</a></div>
+    <section class="lr-notes" aria-labelledby="notes-title">
+      <div class="lr-shell">
+        <p class="lr-kicker">Wa-Node design notes</p>
+        <h2 id="notes-title">運営者が更新する情報を、最初から分けておく。</h2>
+        <div class="lr-notes__grid">
+          <article><h3>講座の基本情報</h3><p>講座名、対象者、説明文、画像、カリキュラム</p></article>
+          <article><h3>開催・募集情報</h3><p>開催日、期間、料金、募集状況、申込み先URL</p></article>
+          <article><h3>受講後の案内</h3><p>メール文面、学習サービス、資料、問い合わせ先</p></article>
+        </div>
       </div>
     </section>
 
-    <footer class="course-demo-footer"><div class="course-shell"><strong>Learnory</strong><span>架空の講座販売サイトワイヤーフレーム</span><small>利用規約　プライバシーポリシー　特定商取引法に基づく表記</small></div></footer>
+    <section class="lr-cta" id="contact" aria-labelledby="cta-title">
+      <div class="lr-shell lr-cta__inner">
+        <div><h2 id="cta-title">必要な情報を確かめてから、申込みへ。</h2><p>フォーム、外部決済、会員機能などを段階的につなぐ構成です。</p></div>
+        <div class="lr-actions"><button type="button" class="lr-btn lr-btn--light" data-apply-button>講座に申し込む</button><a href="/contact/?source=course_sales_demo" class="lr-textlink lr-textlink--light">この構成で制作を相談する</a></div>
+      </div>
+    </section>
+
+    <footer class="lr-footer"><div class="lr-shell"><strong>Learnory</strong><span>架空の講座販売サイト（和-Nodeの制作例）</span><small>利用規約・プライバシーポリシー・特定商取引法に基づく表記（デモのため未掲載）</small></div></footer>
   </main>
 
   <dialog class="application-dialog" id="application-dialog" aria-labelledby="application-dialog-title">
-    <button type="button" class="dialog-close" data-dialog-close aria-label="閉じる"><MaterialIcon name="close" /></button>
-    <p class="section-kicker">DEMO ACTION</p>
+    <p class="lr-kicker">Demo action</p>
     <h2 id="application-dialog-title">申込み先へ進む前の確認画面</h2>
     <p>実案件では、この位置から既存フォーム、外部決済、会員登録などへ接続できます。講座名、金額、受講方法、キャンセル規定を確認してから進む設計です。</p>
-    <button type="button" class="course-button course-button-primary" data-dialog-close>デモを閉じる</button>
+    <button type="button" class="lr-btn" data-dialog-close>デモを閉じる</button>
   </dialog>
 
   <script define:vars={{ courses }}>
@@ -216,42 +231,161 @@ const faqItems = [
 </BaseLayout>
 
 <style>
-  .course-demo { --course-ink: #18323b; --course-muted: #607078; --course-paper: #f8faf8; --course-warm: #e8a65a; --course-lime: #b7d77c; --course-line: #d7e2de; background: var(--course-paper); color: var(--course-ink); }
-  .course-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-  .demo-banner { background: #18323b; color: #fff; font-size: .82rem; letter-spacing: .04em; padding: 10px 0; }
-  .demo-banner .course-shell { display: flex; align-items: center; gap: 8px; }
-  .demo-banner :global(.material-icon) { color: var(--course-lime); }
-  .course-hero { padding: 100px 0 88px; background: linear-gradient(125deg, #f7f8f4 0%, #ecf5ef 68%, #dceee9 100%); border-bottom: 1px solid var(--course-line); }
-  .course-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 62px; }
-  .demo-kicker, .section-kicker { color: #518b76; font-size: .76rem; font-weight: 800; letter-spacing: .16em; margin: 0 0 15px; }
-  .course-hero h1, .course-demo h2, .course-demo h3, .course-demo p { margin-top: 0; }
-  .course-hero h1 { font-size: clamp(2.55rem, 5vw, 4.6rem); line-height: 1.17; letter-spacing: .01em; margin-bottom: 26px; }.course-hero h1 span { display: block; white-space: nowrap; }
-  .course-lead { max-width: 620px; color: var(--course-muted); font-size: 1.08rem; line-height: 1.9; margin-bottom: 31px; }
-  .course-actions, .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .course-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 20px; border: 1px solid transparent; border-radius: 7px; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-  .course-button:hover { transform: translateY(-2px); opacity: 1; }
-  .course-button-primary { background: var(--course-ink); color: #fff; box-shadow: 0 10px 20px rgba(24,50,59,.17); }
-  .course-button-primary:hover { color: #fff; box-shadow: 0 14px 28px rgba(24,50,59,.22); }
-  .course-button-secondary { background: #fff; color: var(--course-ink); border-color: #b8cdc5; }
-  .course-button-secondary:hover { color: var(--course-ink); }
-  .course-trust-list { display: flex; flex-wrap: wrap; gap: 14px 20px; list-style: none; padding: 0; margin: 31px 0 0; color: #48615c; font-size: .88rem; font-weight: 700; }
-  .course-trust-list li { display: inline-flex; align-items: center; gap: 5px; }
-  .course-trust-list :global(.material-icon) { color: #669b80; font-size: 1.1rem; }
-  .hero-wireframe { min-height: 360px; padding: 24px; background: #fff; border: 1px solid #bfd3cb; border-radius: 12px; box-shadow: 20px 22px 0 #d7e8dd; transform: rotate(1.7deg); }
-  .wireframe-top { display: flex; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid #e3ece7; }
-  .wireframe-top span { display: block; width: 8px; height: 8px; border-radius: 50%; background: #bfd4c8; }.wireframe-top span:first-child { background: var(--course-warm); }
-  .wireframe-heading { margin: 30px 0 26px; }.wireframe-heading span, .wireframe-heading b { display: block; height: 13px; border-radius: 999px; background: #dce9e2; }.wireframe-heading span { width: 28%; margin-bottom: 12px; }.wireframe-heading b { width: 76%; height: 26px; background: #315a5c; }
-  .wireframe-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.wireframe-cards i { display: block; height: 104px; border: 1px solid #dce7e1; border-radius: 6px; background: linear-gradient(180deg, #eff7f1 0 22%, transparent 22% 46%, #dfece5 46% 55%, transparent 55%); }.wireframe-cards i:nth-child(2) { background-color: #fff4e5; }
-  .wireframe-line { width: 45%; height: 9px; background: #e1ebe6; margin: 25px 0 14px; border-radius: 999px; }.wireframe-cta { width: 36%; height: 34px; background: var(--course-warm); border-radius: 5px; }.hero-wireframe p { margin: 24px 0 0; color: #739187; font-size: .64rem; letter-spacing: .13em; text-align: right; }
-  .course-overview { padding: 50px 0; background: #fff; }.course-overview h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); margin-bottom: 28px; }.course-flow-mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; }.course-flow-mini li { position: relative; min-height: 106px; padding: 13px 14px; background: #f4f8f5; border-left: 3px solid #7db391; }.course-flow-mini span { display: block; color: #7eaa7b; font-size: .75rem; font-weight: 800; margin-bottom: 8px; }.course-flow-mini strong { display: block; font-size: .98rem; }.course-flow-mini small { display: block; margin-top: 7px; color: var(--course-muted); line-height: 1.5; }
-  .course-section { padding: 92px 0; }.section-heading-row { display: grid; grid-template-columns: 1fr .72fr; gap: 50px; align-items: end; margin-bottom: 36px; }.course-demo h2 { font-size: clamp(1.9rem, 3.6vw, 3.15rem); line-height: 1.3; margin-bottom: 0; }.section-heading-row > p { color: var(--course-muted); line-height: 1.8; margin-bottom: 5px; }
-  .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }.course-card { display: flex; flex-direction: column; padding: 22px; min-height: 365px; background: #fff; border: 1px solid var(--course-line); border-radius: 9px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }.course-card:hover, .course-card.is-selected { border-color: #619b80; transform: translateY(-3px); box-shadow: 0 16px 28px rgba(31,65,56,.08); }.course-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }.course-card-top > span { color: #477b70; font-size: .75rem; font-weight: 800; }.course-card-top small { padding: 4px 8px; color: #497b61; background: #e6f0e7; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap; }.course-card-top small.is-limited { color: #9b6318; background: #fff0d9; }.course-card-top small.is-closed { color: #66777a; background: #e9eeee; }.course-card h3 { font-size: 1.35rem; line-height: 1.45; margin: 25px 0 12px; white-space: pre-line; }.course-card > p { color: var(--course-muted); font-size: .9rem; line-height: 1.75; flex: 1; }.course-card dl { display: flex; margin: 12px 0 20px; border-top: 1px solid #e1e9e5; border-bottom: 1px solid #e1e9e5; }.course-card dl div { flex: 1; padding: 11px 0; }.course-card dl div + div { padding-left: 14px; border-left: 1px solid #e1e9e5; }.course-card dt { color: #778783; font-size: .7rem; }.course-card dd { margin: 2px 0 0; font-size: .88rem; font-weight: 800; }.course-detail-button { display: inline-flex; justify-content: space-between; align-items: center; width: 100%; padding: 0; color: var(--course-ink); background: transparent; border: 0; font: inherit; font-weight: 800; cursor: pointer; }.course-detail-button :global(.material-icon) { color: #609c82; }
-  .course-detail-section { background: #eaf3ee; }.detail-layout { display: grid; grid-template-columns: 1fr .85fr; gap: 70px; align-items: center; }.detail-copy > p:not(.section-kicker):not(.detail-label):not(.detail-note) { max-width: 560px; color: var(--course-muted); line-height: 1.9; }.detail-label { margin: 26px 0 6px; color: #518b76; font-size: .85rem; font-weight: 800; }.detail-meta { display: flex; gap: 22px; margin: 28px 0; }.detail-meta span { display: inline-flex; align-items: center; gap: 7px; color: #49605a; }.detail-meta :global(.material-icon) { color: #639a7d; }.detail-note { margin: 13px 0 0; color: #6e7f79; font-size: .8rem; }.curriculum-panel { padding: 35px; background: #fff; border: 1px solid #c8dad1; border-radius: 9px; }.curriculum-panel > p { color: #619679; font-size: .72rem; font-weight: 800; letter-spacing: .14em; }.curriculum-panel h3 { font-size: 1.35rem; margin-bottom: 24px; }.curriculum-panel ol { list-style: none; padding: 0; margin: 0 0 26px; }.curriculum-panel li { display: flex; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid #e2eae5; font-weight: 700; }.curriculum-panel li span { color: #7fac86; font-size: .77rem; }.curriculum-panel a, .instructor-grid a { display: inline-flex; align-items: center; gap: 6px; color: #3f7e68; font-weight: 800; }
-  .course-feature-section { background: #fff; }.course-feature-section > .course-shell > h2 { max-width: 680px; margin-bottom: 36px; }.admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }.admin-grid article { padding: 28px; background: #f7faf8; border: 1px solid #dce8e1; border-radius: 8px; }.admin-grid :global(.material-icon) { color: #5e9a7a; font-size: 2rem; }.admin-grid h3 { margin: 20px 0 10px; font-size: 1.2rem; }.admin-grid p { margin: 0; color: var(--course-muted); line-height: 1.75; }
-  .course-flow-section { background: #193b3c; color: #fff; }.course-flow-section .section-kicker { color: #c6e7a2; }.course-flow-section p { color: #d6e4e0; line-height: 1.85; }.flow-layout { display: grid; grid-template-columns: .8fr 1fr; gap: 90px; align-items: center; }.enroll-steps { list-style: none; padding: 0; margin: 0; }.enroll-steps li { display: flex; gap: 20px; padding: 21px 0; border-top: 1px solid rgba(255,255,255,.2); }.enroll-steps span { display: grid; flex: 0 0 33px; width: 33px; height: 33px; place-items: center; color: #18323b; background: #c5e6a4; border-radius: 50%; font-size: .8rem; font-weight: 900; }.enroll-steps h3 { margin: 0 0 5px; font-size: 1.15rem; }.enroll-steps p { margin: 0; font-size: .92rem; }
-  .faq-layout { display: grid; grid-template-columns: .75fr 1fr; gap: 72px; }.course-faqs details { border-top: 1px solid #d9e4de; }.course-faqs summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; color: var(--course-ink); font-weight: 800; cursor: pointer; list-style: none; }.course-faqs summary::-webkit-details-marker { display: none; }.course-faqs summary :global(.material-icon) { color: #619b7f; }.course-faqs details[open] summary :global(.material-icon) { transform: rotate(45deg); }.course-faqs p { max-width: 660px; color: var(--course-muted); padding: 0 0 20px; margin: 0; line-height: 1.8; }
-  .instructor-section { padding-top: 20px; }.instructor-grid { display: grid; grid-template-columns: 210px 1fr; gap: 48px; align-items: center; padding: 48px; background: #fff6ea; border-radius: 11px; }.instructor-avatar { display: grid; width: 180px; aspect-ratio: 1; place-items: center; background: #f0bc77; border-radius: 50%; color: #fff; }.instructor-avatar :global(.material-icon) { font-size: 5.4rem; }.instructor-grid h2 { max-width: 710px; margin-bottom: 18px; }.instructor-grid p:not(.section-kicker) { max-width: 750px; color: #675d50; line-height: 1.85; }.course-cta { padding: 80px 0; background: #dceee4; }.course-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 44px; }.course-cta h2 { margin-bottom: 15px; }.course-cta p:not(.section-kicker) { margin-bottom: 0; color: #556a63; }.course-demo-footer { padding: 28px 0; color: #fff; background: #18323b; }.course-demo-footer .course-shell { display: flex; align-items: center; justify-content: space-between; gap: 18px; }.course-demo-footer strong { font-size: 1.25rem; }.course-demo-footer span, .course-demo-footer small { color: #bfd1ca; font-size: .78rem; }.application-dialog { width: min(560px, calc(100% - 40px)); padding: 38px; color: var(--course-ink); border: 0; border-radius: 12px; box-shadow: 0 25px 70px rgba(0,0,0,.28); }.application-dialog::backdrop { background: rgba(13,29,30,.55); }.application-dialog h2 { font-size: 1.7rem; margin-bottom: 15px; }.application-dialog p:not(.section-kicker) { color: var(--course-muted); line-height: 1.8; }.dialog-close { position: absolute; top: 13px; right: 13px; display: grid; width: 38px; height: 38px; place-items: center; color: var(--course-ink); background: #edf3ef; border: 0; border-radius: 50%; cursor: pointer; }
-  @media (max-width: 900px) { .course-hero-grid, .detail-layout, .flow-layout, .faq-layout, .section-heading-row { grid-template-columns: 1fr; gap: 34px; }.course-grid { grid-template-columns: repeat(2, 1fr); }.course-flow-mini { grid-template-columns: repeat(3, 1fr); }.course-cta-inner { display: block; }.cta-actions { margin-top: 25px; } }
-  @media (max-width: 640px) { .course-shell { width: min(100% - 36px, 1120px); }.course-hero { padding: 70px 0 58px; }.course-hero h1 { font-size: 2.55rem; }.hero-wireframe { min-height: 290px; transform: none; box-shadow: 10px 11px 0 #d7e8dd; }.course-section { padding: 64px 0; }.course-flow-mini, .course-grid, .admin-grid { grid-template-columns: 1fr; }.course-flow-mini li { min-height: auto; }.course-card { min-height: 0; }.instructor-grid { grid-template-columns: 1fr; padding: 30px; gap: 25px; }.instructor-avatar { width: 122px; }.course-demo-footer .course-shell { display: grid; gap: 10px; }.course-actions .course-button, .cta-actions .course-button { width: 100%; }.application-dialog { padding: 30px 24px; } }
-  @media print { @page { size: A4; margin: 10mm; }.course-demo, .course-demo * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }.course-hero { padding: 64px 0 58px; }.course-section { padding: 54px 0; }.course-cta { padding: 56px 0; }.course-demo-footer { padding: 20px 0; break-before: avoid-page; }.course-card, .admin-grid article, .curriculum-panel, .instructor-grid, .course-faqs details { break-inside: avoid-page; } }
+  /* 白・オレンジ・紺の3色。見出しはゴシック。手本：ラフ（CP-08・LN-085）の写真2枚と手書き風の弧、
+     ガイアエデュケーション（CP-05）の「目的から探す」入口と小さな図形、元素化思考（LP-19・LN-031）の図形と短文 */
+  .lr { --pale: #f3f5f9; --sumi: #1b2a4a; --orange: #ff7a1a; --orange-ink: #c2410c; --muted: #5a6478; --line: #dfe4ec; background: #fff; color: var(--sumi); font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+  .lr h1, .lr h2, .lr h3, .lr p { margin-top: 0; letter-spacing: .02em; }
+  .lr-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; position: relative; }
+  .lr-sample { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: var(--sumi); color: #d5dbe6; font-size: .76rem; }
+  .lr-sample span { color: #ffb27a; font-weight: 700; }
+  .lr-sample a { color: #fff; }
+  .lr-header { padding: 22px 0; }
+  .lr-header .lr-shell { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .lr-logo { color: var(--sumi); font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.6rem; font-weight: 600; text-decoration: none; }
+  .lr-logo small { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: .7rem; font-weight: 500; color: var(--muted); }
+  .lr-header nav { display: flex; gap: 26px; font-size: .88rem; font-weight: 700; }
+  .lr-header nav a { color: var(--sumi); text-decoration: none; }
+  .lr-header nav a:hover { color: var(--orange-ink); }
+  .lr a:focus-visible, .lr button:focus-visible, .lr summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+  .lr-kicker { margin-bottom: 12px; color: var(--orange-ink); font-size: .9rem; font-weight: 700; letter-spacing: .08em; }
+  .lr h2 { font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.5; margin-bottom: 0; }
+
+  /* 手書き風の弧 */
+  .lr-arc { position: absolute; left: 0; width: 100%; pointer-events: none; }
+  .lr-arc path { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+  .lr-arc--hero { top: 120px; height: 420px; }
+  .lr-arc--flow { top: 0; height: 300px; opacity: .7; }
+  /* スマホでは弧が本文に重なるため出さない */
+  @media (max-width: 720px) { .lr-arc { display: none; } }
+
+  .lr-hero { position: relative; padding: 8px 0 72px; overflow: hidden; }
+  .lr-hero__photos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; position: relative; }
+  .lr-photo { border-radius: 6px; background: #e6eaf0 var(--img) center / cover no-repeat; }
+  .lr-photo--desk { aspect-ratio: 4 / 3; }
+  .lr-photo--hands { aspect-ratio: 4 / 5; margin-top: 64px; }
+  .lr-hero__copy { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-top: 40px; position: relative; }
+  .lr-hero h1 { margin: 0; font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 700; line-height: 1.45; }
+  .lr-hero h1 span { display: block; white-space: nowrap; }
+  .lr-hero__copy p { color: var(--muted); line-height: 2; }
+  .lr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 24px; }
+  .lr-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--orange); color: var(--sumi); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s; }
+  .lr-btn:hover { background: #ff9447; }
+  .lr-btn--light { background: #fff; color: var(--sumi); }
+  .lr-btn--light:hover { background: #eef1f6; }
+  .lr-textlink { color: var(--sumi); font-weight: 700; text-underline-offset: 6px; }
+  .lr-textlink--light { color: #fff; }
+
+  .lr-section { padding: clamp(72px, 9vw, 116px) 0; position: relative; }
+
+  /* 目的から選ぶ */
+  .lr-purpose { background: #fff; }
+  .lr-purpose__list { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lr-purpose__list button { width: 100%; height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 26px 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--pale); color: var(--sumi); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .lr-purpose__list button:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .lr-purpose__list strong { margin-top: 18px; font-size: 1.05rem; }
+  .lr-purpose__list small { color: var(--muted); }
+  .lr-purpose__list button > span { justify-self: end; color: var(--orange-ink); font-size: 1.2rem; }
+  .lr-shape { display: block; width: 34px; height: 34px; }
+  .lr-shape--circle { border-radius: 50%; background: var(--orange); }
+  .lr-shape--triangle { background: var(--sumi); clip-path: polygon(50% 4%, 96% 92%, 4% 92%); }
+  .lr-shape--square { border: 3px solid var(--sumi); transform: rotate(8deg); }
+  .lr-shape--arc { border: 3px solid var(--orange); border-radius: 50% 50% 0 0; border-bottom: 0; height: 17px; margin-top: 17px; }
+
+  /* 講座一覧（既存のクラス名を使う） */
+  .lr-head-row { display: grid; grid-template-columns: 1fr .7fr; gap: 40px; align-items: end; margin-bottom: 36px; }
+  .lr-head-row > p { color: var(--muted); line-height: 1.9; margin: 0; }
+  .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .course-card { display: flex; flex-direction: column; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 6px; transition: border-color .2s; }
+  .course-card.is-selected { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+  .course-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; }
+  .course-card-top span { color: var(--orange-ink); }
+  .course-card-top small { padding: 3px 8px; border-radius: 999px; background: #eef1f6; color: var(--sumi); }
+  .course-card-top small.is-limited { background: var(--orange); color: var(--sumi); }
+  .course-card-top small.is-closed { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .course-card h3 { margin: 18px 0 10px; font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.2rem; line-height: 1.5; white-space: pre-line; }
+  .course-card p { color: var(--muted); font-size: .88rem; line-height: 1.8; flex: 1; }
+  .course-card dl { margin: 12px 0 18px; border-top: 1px solid var(--line); }
+  .course-card dl div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
+  .course-card dt { color: var(--muted); }
+  .course-card dd { margin: 0; font-weight: 700; }
+  .course-detail-button { display: inline-flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--sumi); border-radius: 999px; background: transparent; color: var(--sumi); font: inherit; font-weight: 700; cursor: pointer; }
+  .course-detail-button:hover { background: var(--sumi); color: #fff; }
+
+  /* 講座の詳細：図形と短文 */
+  .lr-detail { background: #fff; }
+  .lr-detail__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .detail-label { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--pale); font-size: .8rem; font-weight: 700; }
+  .lr-detail #detail-title { white-space: pre-line; }
+  .lr-detail__text { margin-top: 18px; color: var(--muted); line-height: 2; }
+  .lr-detail__meta { display: flex; gap: 32px; margin: 0 0 28px; }
+  .lr-detail__meta dt { color: var(--muted); font-size: .8rem; }
+  .lr-detail__meta dd { margin: 0; font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.5rem; }
+  .lr-note { margin-top: 12px; color: var(--muted); font-size: .8rem; }
+  .lr-curriculum { padding: 36px; border-radius: 6px; background: var(--pale); }
+  .lr-curriculum h3 { font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+  #detail-curriculum { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: c; }
+  #detail-curriculum li { display: flex; gap: 14px; align-items: center; padding: 16px 18px; background: #fff; border-radius: 6px; font-weight: 700; }
+  #detail-curriculum li::before { content: ''; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); }
+  #detail-curriculum li:nth-child(2)::before { border-radius: 0; background: var(--sumi); clip-path: polygon(50% 4%, 96% 92%, 4% 92%); }
+  #detail-curriculum li:nth-child(3)::before { border-radius: 0; background: transparent; border: 3px solid var(--sumi); transform: rotate(8deg); width: 24px; height: 24px; }
+  #detail-curriculum li span { color: var(--orange-ink); font-weight: 700; }
+
+  /* 受講の流れ */
+  .lr-flow { overflow: hidden; }
+  .lr-flow__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .lr-photo--room { aspect-ratio: 16 / 10; }
+  .lr-steps { margin: 32px 0 0; padding: 0; list-style: none; }
+  .lr-steps li { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .lr-steps li:last-child { border-bottom: 1px solid var(--line); }
+  .lr-steps span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--orange); color: var(--orange-ink); font-weight: 700; }
+  .lr-steps h3 { margin: 4px 0 4px; font-size: 1rem; }
+  .lr-steps p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  .lr-faq { background: #fff; }
+  .lr-faq__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 56px; }
+  .lr-faq__list details { border-top: 1px solid var(--line); padding: 20px 0; }
+  .lr-faq__list details:last-child { border-bottom: 1px solid var(--line); }
+  .lr-faq__list summary { cursor: pointer; font-weight: 700; }
+  .lr-faq__list p { margin: 12px 0 0; color: var(--muted); line-height: 1.9; }
+
+  .lr-teacher__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .lr-photo--teacher { aspect-ratio: 1; }
+  .lr-teacher p { margin-top: 18px; color: var(--muted); line-height: 2; }
+
+  .lr-notes { padding: clamp(64px, 8vw, 96px) 0; background: #eef1f6; }
+  .lr-notes h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+  .lr-notes__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .lr-notes__grid article { padding: 24px; background: #fff; border-radius: 6px; }
+  .lr-notes__grid h3 { font-size: 1rem; margin-bottom: 8px; }
+  .lr-notes__grid p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.8; }
+
+  .lr-cta { padding: clamp(64px, 8vw, 96px) 0; background: var(--sumi); color: #fff; }
+  .lr-cta__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  .lr-cta p { margin: 12px 0 0; color: #d5dbe6; }
+  .lr-footer { padding: 28px 0; background: #14203a; color: #d5dbe6; font-size: .8rem; }
+  .lr-footer .lr-shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+  .lr-footer strong { color: #fff; font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.1rem; }
+
+  .application-dialog { width: min(520px, calc(100% - 32px)); padding: 32px; border: 0; border-radius: 8px; background: var(--pale); color: var(--sumi); }
+  .application-dialog::backdrop { background: rgba(42,42,40,.5); }
+  .application-dialog h2 { font-family: 'Outfit', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: -.01em; font-size: 1.4rem; }
+  .application-dialog p { color: var(--muted); line-height: 1.9; }
+
+  @media (max-width: 900px) {
+    .lr-header nav { display: none; }
+    .lr-hero__copy, .lr-head-row, .lr-detail__grid, .lr-flow__grid, .lr-faq__grid, .lr-teacher__grid { grid-template-columns: 1fr; gap: 28px; }
+    .lr-purpose__list, .course-grid { grid-template-columns: repeat(2, 1fr); }
+    .lr-notes__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .lr-shell { width: min(100% - 32px, 1120px); }
+    .lr-hero__photos { grid-template-columns: 1fr .7fr; gap: 10px; }
+    .lr-photo--hands { margin-top: 36px; }
+    .lr-purpose__list, .course-grid { grid-template-columns: 1fr; }
+    .lr-curriculum { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lr-btn, .lr-purpose__list button, .course-card { transition: none; }
+    .lr-purpose__list button:hover { transform: none; }
+  }
 </style>
