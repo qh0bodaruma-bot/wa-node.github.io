@@ -16,16 +16,6 @@ export const workCatalog: WorkItem[] = [
     href: '/case-studies/line-seminar-booking-demo/', image: '', id: 'work-24', priceKey: 'lineHubspot', featured: false,
   },
   {
-    category: 'app',
-    title: { ja: 'カフェのポイントカード（Webアプリ）', en: 'Café point card (web app)', fr: 'Carte de fidélité de café (application web)' },
-    description: {
-      ja: '店頭に表示した30秒ごとに変わるQRを読むと1ポイント。1日1回の制限、5ポイントで特典券、店員による使用済み処理まで、架空のカフェで試せます。会員登録は不要です。',
-      en: 'Scan a QR code that changes every 30 seconds to earn a point, with a once-a-day limit and a reward ticket at five points. The demo is in Japanese.',
-      fr: 'Scanner un QR code renouvelé toutes les 30 secondes pour gagner un point, avec une limite quotidienne et un bon à cinq points. Démo en japonais.',
-    },
-    href: '/case-studies/cafe-point-card/', image: '/images/works/captures/work-25.webp', id: 'work-25', featured: false,
-  },
-  {
     "category": "line",
     "title": {
       "ja": "LINE × kintone 問い合わせ管理",
