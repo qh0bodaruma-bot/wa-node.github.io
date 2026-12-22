@@ -76,6 +76,7 @@ import { routes, companyProfile, parentCompany, brandOrigin } from '../../../../
               <div><dt>所在地</dt><dd>{clinic.address}</dd></div>
               <div><dt>TEL</dt><dd class="pl-num-face">{clinic.tel}</dd></div>
             </dl>
+            {clinic.note && <p class="pl-note" style="margin:0 0 8px">{clinic.note}</p>}
             <p style="margin:0 0 16px"><a class="pl-more" href={clinic.url} data-astro-reload>医療機関のサイトを見る</a></p>
           </div>
         ))}
