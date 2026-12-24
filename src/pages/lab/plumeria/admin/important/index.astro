@@ -1,0 +1,83 @@
+---
+import PlumeriaAdminLayout from '../../../../../layouts/PlumeriaAdminLayout.astro';
+import { routes } from '../../../../../data/plumeria';
+
+const base = routes.admin;
+
+// 画面イメージのため固定値。本番（plumeria-admin）ではサービスごとに PDF を掲載・差し替えする
+const docs = [
+  { name: '居宅介護支援（ケアマネ）', file: '重要事項説明書_居宅介護支援.pdf', size: '420KB', updated: '12月20日 10:15 山本' },
+  { name: '訪問介護（ヘルパー）', file: '重要事項説明書_訪問介護.pdf', size: '388KB', updated: '12月20日 10:16 山本' },
+  { name: '訪問看護', file: '重要事項説明書_訪問看護.pdf', size: '512KB', updated: '12月18日 16:40 武藤' },
+  { name: '福祉用具', file: null, size: '', updated: '' },
+  { name: 'ショートステイ', file: '重要事項説明書_ショートステイ.pdf', size: '465KB', updated: '12月18日 16:42 武藤' },
+];
+
+const history = [
+  { at: '12月20日 10:16', who: '山本', what: '訪問介護（ヘルパー）', file: '重要事項説明書_訪問介護.pdf' },
+  { at: '12月20日 10:15', who: '山本', what: '居宅介護支援（ケアマネ）', file: '重要事項説明書_居宅介護支援.pdf' },
+  { at: '12月18日 16:42', who: '武藤', what: 'ショートステイ', file: '重要事項説明書_ショートステイ.pdf' },
+];
+---
+<PlumeriaAdminLayout
+  title="プルメリア 管理画面（重要事項）｜画面イメージ｜和-Node"
+  description="プルメリア様のホームページ更新機能について、重要事項説明書の掲載・差し替え画面の画面イメージです。実際には動作しません。"
+  currentPath={`${base}important/`}
+  hello="重要事項説明書を掲載・差し替える"
+  showTop={false}
+>
+  <section class="pa-sec">
+    <div class="pa-card">
+      <div class="pa-card-head">
+        <div>
+          <h2 class="pa-h2">重要事項説明書</h2>
+          <p class="pa-lead">サービスごとに PDF を選んで送るだけです。差し替えると、ホームページの「重要事項説明」ページのリンク先が新しい PDF に変わります（1ファイル 10MB まで）。</p>
+        </div>
+        <span class="pa-badge pa-badge-now">最終確認は不要</span>
+      </div>
+
+      <table class="pa-table">
+        <thead>
+          <tr><th>サービス</th><th>状態</th><th>掲載中のファイル</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          {docs.map((d) => (
+            <tr>
+              <td class="pa-ttl">{d.name}</td>
+              <td>{d.file ? <span class="pa-badge pa-badge-live">掲載中</span> : <span class="pa-badge pa-badge-off">準備中</span>}</td>
+              <td>{d.file ? <>{d.file}（{d.size}）<br /><small>最終更新：{d.updated}</small></> : '—'}</td>
+              <td><div class="pa-btn-row"><button type="button" class="pa-btn">{d.file ? '差し替える' : '掲載する'}</button></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="pa-note">
+        <strong>受け付けるのは PDF だけです。</strong>
+        別の形式のファイルや 10MB を超えるファイルを選んだときは、理由を表示して掲載しません。
+      </div>
+    </div>
+  </section>
+
+  <section class="pa-sec">
+    <div class="pa-card">
+      <h2 class="pa-h2">差し替えの記録</h2>
+      <p class="pa-lead" style="margin-bottom:14px">いつ・誰が・どのファイルに差し替えたかが残ります。</p>
+      <table class="pa-table">
+        <thead>
+          <tr><th>日時</th><th>担当</th><th>サービス</th><th>ファイル</th></tr>
+        </thead>
+        <tbody>
+          {history.map((h) => (
+            <tr>
+              <td>{h.at}</td>
+              <td>{h.who}</td>
+              <td class="pa-ttl">{h.what}</td>
+              <td>{h.file}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</PlumeriaAdminLayout>
