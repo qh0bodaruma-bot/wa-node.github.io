@@ -7,48 +7,52 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
 ---
 
 <BaseLayout title={title} description={description} image="/portfolio-lp/images/hero_sekkotsu.webp" noindex={true}>
-  <main id="main" class="ops-demo" data-glossary-skip>
+  <main id="main" class="ops-demo" data-reveal="off" data-glossary-skip>
     <div class="demo-notice">
       <span>自主制作・架空店舗デモ</span>
       <p>保存先はこのブラウザだけです。実名・電話番号などの個人情報は入力しないでください。</p>
       <a href="/case-studies/reservation-operations/">設計意図を見る →</a>
     </div>
 
-    <section class="ops-head" aria-labelledby="ops-title">
-      <div class="ops-shell ops-head__grid">
+    <section class="ops-head fv-hold" aria-labelledby="ops-title">
+      <div class="fv-hold__photo" aria-hidden="true"><img src="/portfolio-lp/images/hero_sekkotsu.webp" alt="" width="1200" height="900" /><div class="fv-hold__dim"></div></div>
+      <div class="fv-hold__first">
         <h1 id="ops-title" class="ops-head__copy"><span>からだの声を、</span><span>ゆっくり聞く。</span></h1>
-        <div class="ops-head__photos" aria-hidden="true">
-          <div class="photo photo--main"></div>
-          <div class="photo photo--sub"></div>
-        </div>
-        <div class="ops-head__info">
-          <p class="kicker">RESERVATION OPERATIONS DEMO</p>
-          <p class="ops-head__store">みなも整体サロン<small>架空店舗</small></p>
-          <p class="ops-head__lead">はじめての方も、空いている日時を見て、そのまま予約できます。予約を受けた店舗側の確認・状態の更新・CSV出力まで、二つの画面をこのページで試せます。</p>
-          <table class="ops-hours">
-            <caption>営業時間</caption>
-            <thead><tr><th scope="col">時間</th>{['月','火','水','木','金','土','日'].map((d) => <th scope="col">{d}</th>)}</tr></thead>
-            <tbody><tr><th scope="row">10:00–18:00</th>{['●','●','●','－','●','●','●'].map((v) => <td>{v === '●' ? <span aria-label="営業">●</span> : <span aria-label="定休">－</span>}</td>)}</tr></tbody>
-          </table>
-          <p class="ops-hours__note">木曜定休・駅から徒歩5分想定</p>
+        <a class="fv-hold__more" href="#ops-lead">続きを読む</a>
+      </div>
+      <div class="fv-hold__lead" id="ops-lead">
+        <p>はじめての方も、<br />空いている日時を見て、</p>
+        <p>そのまま予約できます。<br />予約を受けた店舗側の</p>
+        <p>確認・状態の更新・<br />CSV出力まで、</p>
+        <p>二つの画面を<br />このページで試せます。</p>
+      </div>
+    </section>
+
+    <section class="ops-flow ops-curve" aria-labelledby="ops-flow-title">
+      <div class="ops-edge" aria-hidden="true"></div>
+      <div class="ops-shell tate-sticky tate-sticky--right">
+        <h2 id="ops-flow-title" class="tate-sticky__heading">予約のあとの<br />流れ</h2>
+        <div class="tate-sticky__body">
+          <ol class="flow__list">
+            {[
+              ['メニューと日時を選ぶ','料金と所要時間を見て、空いている枠から選びます。','25% center'],
+              ['店舗が予約を確認','店舗側の画面で受付待ちから確認済みへ更新します。','70% center'],
+              ['当日、来店','来店済みにすると、業務用にCSVで書き出せます。','center'],
+            ].map((step,i)=>(<li class="flow__step">
+              <div class="flow__photo"><img src="/portfolio-lp/images/hero_sekkotsu.webp" alt={step[0]} width="343" height="235" loading="lazy" style={`object-position:${step[2]}`} /><span class="flow__num" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><span class="flow__label">{step[0]}</span></div>
+              <p class="flow__text">{step[1]}</p>
+            </li>))}
+          </ol>
+          <p class="ops-flow__hint">下の「お客様の予約」と「店舗管理」を切り替えて、同じ予約を両方の画面で確かめられます。</p>
         </div>
       </div>
     </section>
 
-    <section class="ops-flow" aria-labelledby="ops-flow-title">
-      <div class="ops-shell">
-        <h2 id="ops-flow-title">予約のあとの流れ</h2>
-        <ol>
-          <li><b>01</b><strong>メニューと日時を選ぶ</strong><small>料金と所要時間を見て、空いている枠から選びます。</small></li>
-          <li><b>02</b><strong>店舗が予約を確認</strong><small>店舗側の画面で受付待ちから確認済みへ更新します。</small></li>
-          <li><b>03</b><strong>当日、来店</strong><small>来店済みにすると、業務用にCSVで書き出せます。</small></li>
-        </ol>
-        <p class="ops-flow__hint">下の「お客様の予約」と「店舗管理」を切り替えて、同じ予約を両方の画面で確かめられます。</p>
-      </div>
-    </section>
-
-    <section class="ops-workspace">
-      <div class="ops-shell">
+    <section class="ops-workspace ops-curve" aria-labelledby="ops-workspace-title">
+      <div class="ops-edge" aria-hidden="true"></div>
+      <div class="ops-shell tate-sticky tate-sticky--left">
+        <h2 id="ops-workspace-title" class="tate-sticky__heading">予約と管理の<br />操作体験</h2>
+        <div class="tate-sticky__body">
         <div class="workspace-tabs" role="tablist" aria-label="操作画面の切り替え">
           <button type="button" id="booking-tab" role="tab" aria-selected="true" aria-controls="booking-panel" data-workspace-tab="booking">
             <MaterialIcon name="event_available" /> お客様の予約
@@ -65,7 +69,7 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
               <span>架空店舗</span>
               <h2>みなも整体サロン</h2>
               <p>料金と所要時間を確認して、空いている日時を選べます。</p>
-              <dl><div><dt>営業時間</dt><dd>10:00–18:00</dd></div><div><dt>場所</dt><dd>駅から徒歩5分想定</dd></div></dl>
+              <dl><div><dt>営業時間</dt><dd>10:00–18:00・木曜定休</dd></div><div><dt>場所</dt><dd>駅から徒歩5分想定</dd></div></dl>
             </div>
           </div>
 
@@ -145,8 +149,15 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
           <div class="reservation-list" id="reservation-list"></div>
           <p class="admin-status" id="admin-status" role="status"></p>
         </section>
+        </div>
       </div>
     </section>
+    <noscript><style>
+      .ops-demo [hidden] { display:block!important; }
+      .ops-demo .booking-complete { display:none!important; }
+
+
+</style><p class="ops-nojs">予約の登録・状態変更・CSV出力は JavaScript が有効なときに操作できます。</p></noscript>
   </main>
 </BaseLayout>
 
@@ -315,6 +326,86 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
     :global(.reservation-row) { grid-template-columns:1fr; }
     :global(.reservation-row > div:nth-child(3)),:global(.reservation-row .status-badge),:global(.reservation-row .row-actions) { grid-column:auto; }
   }
+  :global(html:has(.ops-demo)),:global(body:has(.ops-demo)) { overflow-x:clip; }
+  .ops-demo { --muted:#58635e; }
+  :global(body:has(.ops-demo) .connect-signal) { animation:none!important; }
+  .ops-head.fv-hold { position:relative;overflow:clip;padding:0;background:#1b3029; }
+  .fv-hold__photo { position:sticky;top:0;height:100svh;z-index:0; }
+  .fv-hold__photo img { width:100%;height:100%;object-fit:cover;object-position:60% center; }
+  .fv-hold__photo::after { content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,#0009 35%,#0004 50%,#0004 62%,#0009 75%,#0009 100%); }
+  .fv-hold__first { position:relative;z-index:1;margin-top:-100svh;height:calc(100svh - var(--ops-first-offset,204px));display:flex;justify-content:center;align-items:center; }
+  .fv-hold__first .ops-head__copy { display:flex;writing-mode:horizontal-tb;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between;width:min(calc(100% - 48px),1100px);gap:28px;color:white;font-size:clamp(64px,6vw,76px);font-weight:700;line-height:1.1;letter-spacing:.02em; }
+  .fv-hold__first .ops-head__copy span { margin:0;writing-mode:vertical-rl; }
+  .fv-hold__first .ops-head__copy span+span { margin-top:140px; }
+  .fv-hold__more { position:absolute;bottom:60px;left:50%;transform:translateX(-50%);padding:10px 24px;border:1px solid #ffffff40;border-radius:20px;background:#ffffffe6;color:#172a23;font-size:14px;white-space:nowrap; }
+  .fv-hold__more { z-index:0;border:0;border-radius:0;background:transparent;padding-top:14px; }
+  .fv-hold__more::before { content:'';position:absolute;inset:0;z-index:-1;background:#ffffffe6;mask-image:var(--ops-wave),linear-gradient(#000,#000);mask-size:100% 8px,100% calc(100% - 7px);mask-position:top,bottom;mask-repeat:no-repeat; }
+  .fv-hold__lead { position:relative;z-index:1;padding:78px 33px 120px;background:linear-gradient(to bottom,transparent 0,#000b 70px,#000b 100%);color:white; }
+  .fv-hold__lead p { margin:0 0 28px;font-family:'Shippori Mincho',serif;font-size:25px;font-weight:400;line-height:1.6;letter-spacing:.025em; }
+  .fv-hold__lead p:last-child { margin-bottom:0; }
+  :global(html.js-fv-hold) .fv-hold__dim { position:absolute;inset:0;background:#000;opacity:var(--ops-dim,0); }
+  .ops-curve { position:relative; }
+  .ops-demo { --ops-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 58' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C21 10 43 10 65 30 S108 50 130 30 S173 10 195 30 S238 50 260 30 S303 10 325 30 S368 50 390 30 V58 H0 Z'/%3E%3C/svg%3E"); }
+  .ops-edge { position:absolute;left:0;bottom:100%;width:100%;height:58px;margin-bottom:-1px;pointer-events:none;z-index:0;background:var(--edge-back);mask-image:var(--ops-wave);mask-size:100% 100%; }
+  .ops-edge::after { content:'';position:absolute;inset:10px 0 0;background:var(--edge-front);mask-image:var(--ops-wave);mask-size:100% 100%; }
+  .ops-flow { --edge-front:#314e45;--edge-back:#647f75;padding:70px 0 100px;background:var(--edge-front);color:white;border:0; }
+  .ops-workspace { --edge-front:var(--kinari);--edge-back:#e4e8dd;padding-top:70px; }
+  .tate-sticky { display:flex;align-items:flex-start;gap:0; }
+  .tate-sticky__heading { position:sticky;top:calc(var(--ops-header-height,80px) + 16px);writing-mode:vertical-rl;text-orientation:mixed;flex:none;width:54px;line-height:27px!important;font-size:22px!important;font-weight:500!important;margin:0!important;font-family:'Shippori Mincho',serif; }
+  .ops-flow .tate-sticky__heading { color:white; }
+  .tate-sticky__body { flex:1;min-width:0; }
+  .tate-sticky--right > h2 { order:2;margin-left:10px!important; }
+  .tate-sticky--left > h2 { order:1;margin-right:10px!important; }
+  .tate-sticky--left > .tate-sticky__body { order:2; }
+  .tate-sticky--right > .tate-sticky__body { order:1; }
+  .ops-flow .flow__list { display:flex;flex-direction:column;gap:48px;max-width:650px;margin:auto; }
+  .ops-flow ol::before { content:none; }
+  .ops-flow .flow__step { display:block;width:100%; }
+  .ops-flow .flow__step:nth-child(even) { width:82%;margin-inline:auto; }
+  .flow__photo { position:relative; }
+  .flow__photo img { width:100%;aspect-ratio:343/235;object-fit:cover;border-radius:25px; }
+  .flow__step:nth-child(even) img { aspect-ratio:281/212; }
+  .flow__num { position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:white;color:#314e45;font-size:12px;font-weight:700;box-shadow:0 1px 4px #0003; }
+  .flow__label { position:absolute;left:-10px;top:78%;padding:6px 14px;border-radius:999px;background:#e8debd;color:#2b3633;font-size:14px;font-weight:700;line-height:1.5; }
+  .flow__label::after { content:'';position:absolute;left:16px;bottom:-7px;border-top:8px solid #e8debd;border-right:8px solid transparent; }
+  .flow__text { margin:22px 12px 0;color:white;font-size:14px;line-height:1.8;font-weight:500; }
+  .flow__step:nth-child(even) .flow__text { margin:20px 20px 0; }
+  .ops-flow .ops-flow__hint { color:white;font-size:13px; }
+  .ops-demo .booking-brand dl { display:block; }
+  .ops-nojs { padding:24px;font-size:14px; }
+  @media(min-width:768px) { .ops-edge { height:80px; } }
+  @media(max-width:600px) {
+   .ops-demo .ops-shell { width:calc(100% - 42px); }
+   .ops-workspace .booking-form { padding:24px 12px; }
+   .workspace-tabs button { padding:6px;font-size:12px;gap:2px; }
+   .workspace-tabs :global(.material-icon) { font-size:16px; }
+   .booking-brand > div:last-child { padding:18px 12px; }
+   .booking-brand h2 { font-size:22px; }
+   .service-option { padding:12px 8px;gap:6px; }
+   .booking-summary { padding:14px; }
+   .service-option :global(.material-icon) { font-size:18px; }
+   .ops-workspace .service-option strong { font-size:13px; }
+   .ops-workspace .service-option small { font-size:12px; }
+   .booking-summary button { padding:10px 6px;font-size:13px; }
+   .date-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+   .time-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+   .service-options { min-width:0; }
+   .ops-workspace .admin-actions { flex-wrap:wrap; }
+   .flow__label { padding:6px 10px;font-size:13px; }
+  }
+  @media(max-width:353px) {
+   .fv-hold__lead { padding-inline:24px; }
+   .fv-hold__lead p { font-size:21px; }
+   .ops-workspace .booking-form legend { font-size:15px;gap:6px; }
+   .ops-workspace .service-option > :global(.material-icon):last-child { display:none; }
+   .workspace-tabs button { font-size:11px; }
+   .booking-brand dl div { grid-template-columns:1fr;gap:4px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+   :global(html:has(.ops-demo)) { scroll-behavior:auto; }
+   :global(body:has(.ops-demo) *),:global(body:has(.ops-demo) *::before),:global(body:has(.ops-demo) *::after) { animation:none!important;transition:none!important; }
+  }
+
 </style>
 
 <script is:inline>
@@ -483,4 +574,22 @@ const description = '小規模サロンを想定し、予約受付、店舗側�
     const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
     renderAdmin();
   })();
+</script>
+
+<script>
+ const root=document.querySelector<HTMLElement>('.ops-demo');
+ const hero=root?.querySelector<HTMLElement>('.fv-hold');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const header=document.querySelector('#site-header');
+ if(root && header) {
+  const notice=root.querySelector('.demo-notice');
+  const updateHeader=()=>{root.style.setProperty('--ops-header-height',`${header.getBoundingClientRect().height}px`);root.style.setProperty('--ops-first-offset',`${header.getBoundingClientRect().height+(notice?.getBoundingClientRect().height||0)}px`);};
+  updateHeader();const resize=new ResizeObserver(updateHeader);resize.observe(header);if(notice)resize.observe(notice);
+ }
+ if(root && hero && !reduced.matches && 'IntersectionObserver' in window) {
+  const update=()=>{const length=hero.querySelector<HTMLElement>('.fv-hold__lead')?.offsetTop||innerHeight;root.style.setProperty('--ops-dim',String(Math.max(0,Math.min(.3,-hero.getBoundingClientRect().top/Math.max(1,length)*.3))));};
+  const observer=new IntersectionObserver(()=>{if(reduced.matches)return;document.documentElement.classList.add('js-fv-hold');update();});observer.observe(hero);
+  addEventListener('scroll',update,{passive:true});
+  reduced.addEventListener('change',()=>{if(reduced.matches)document.documentElement.classList.remove('js-fv-hold');});
+ }
 </script>

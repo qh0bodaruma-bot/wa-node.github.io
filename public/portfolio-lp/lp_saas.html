@@ -168,9 +168,59 @@ footer a{color:var(--ink);}
   .try-row{flex-direction:column;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
+
+/* 節は元の順番を保ち、4px の地だけで区切る。 */
+body.page { background:#e1e1e1;padding-bottom:4px; }
+.panel-stack { display:flex;flex-direction:column;gap:4px;padding-bottom:4px; }
+.panel { width:100%;border:0;border-radius:8px;overflow:hidden;background:white;box-shadow:none; }
+.panel-stack > .panel:first-child { border-radius:0 0 8px 8px; }
+.panel.logos { border:0; }
+.panel.problems,.panel.pricing { background:var(--pale); }
+.panel.cta { background:var(--ink); }
+.panel--footer { background:white;border:0; }
+.hero h1,.problems h2 { --hd-em:clamp(29px,4.2vw,52px);--hd-joint:clamp(25px,3.6vw,45px);text-align:center;line-height:1.4; }
+.hero h1 .em,.problems h2 .em { font-size:var(--hd-em);font-weight:700;color:var(--blue); }
+.hero h1 .joint,.problems h2 .joint { font-size:var(--hd-joint);font-weight:400;color:var(--ink);display:inline;white-space:normal; }
+.hero h1 .em--latin { font-size:calc(var(--hd-em)*1.07);font-weight:400; }
+.logos ul { color:#596475; }
+.plan li.no { color:#626b78; }
+.stats.results { background:#f3f4f5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='.7' fill='%2316191f' opacity='.25'/%3E%3C/svg%3E");background-size:24px 24px; }
+.stats .results-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px; }
+.stats .result__label { display:table;padding:8px;margin:0;border-radius:4px 4px 0 0;background:var(--blue-ink);color:white;font-size:16px;font-weight:700; }
+.stats .result__value { display:inline-flex;align-items:baseline;padding:8px;margin:0;background:white;border-radius:0 4px 4px 4px;color:var(--blue);line-height:1.1; }
+.stats .result__value strong { font-size:clamp(56px,18vw,80px);font-weight:700; }
+.stats .result__value span { font-size:clamp(32px,10.5vw,46px);color:var(--blue);font-weight:400; }
+.stats .result:nth-child(n+2) .result__value strong { font-size:clamp(50px,16vw,72px); }
+.stats .result:nth-child(n+2) .result__value span { font-size:clamp(25px,8vw,36px); }
+.stats .result__note { margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink); }
+.try.tour { padding:56px 20px; }
+.try.tour .shell { display:block;width:min(760px,100%); }
+.tour__heading { display:flex;justify-content:center;align-items:center;gap:12px; }
+.tour__heading h2 { font-size:24px; }
+.tour__badge { border:1px solid var(--blue-ink);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--blue-ink);white-space:nowrap; }
+.tour__description { margin:12px 0 0;text-align:center;font-size:14px;line-height:1.8; }
+.tour__guide { margin:8px 0 18px;text-align:center;font-size:13px; }
+.tour__frame { position:relative;aspect-ratio:351/277;border-radius:12px;background:var(--pale);box-shadow:0 6px 28px #0000001f;overflow:hidden; }
+.tour__frame iframe { position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--pale); }
+.tour__loading { position:absolute;inset:0;display:grid;place-items:center;font-size:13px; }
+.tour__note { margin:12px 0 0;font-size:12px;text-align:center; }
+.tour__note a { color:var(--blue-ink);text-decoration:underline; }
+.cta-buttons { display:flex;flex-direction:column;gap:16px;width:min(440px,100%);padding:10px 0 0; }
+.cta-doc { position:relative;display:flex;align-items:flex-end;min-height:63px;height:63px;border-radius:999px;background:var(--blue);color:white;text-decoration:none; }
+.cta-doc__cover { display:grid;align-content:center;flex:none;width:116px;height:58px;margin:5px -14px 0 0;background:repeating-linear-gradient(135deg,#e5e7eb 0 5px,#d2d6dd 5px 6px);color:#283445;text-align:center;font-size:11px;line-height:1.4; }
+.cta-doc__text { flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.4; }
+.cta-doc__text > span { font-size:20px; }
+.cta-doc__badge { position:absolute;top:-10px;left:116px;padding:3px 10px;border-radius:6px 6px 6px 0;background:#dbe8ff;color:var(--blue-ink);font-size:12px;font-weight:700;line-height:1.5; }
+.cta-sub { display:flex;align-items:center;justify-content:center;gap:16px;min-height:54px;border-radius:999px;background:white;color:var(--blue-ink);border:1px solid #d3dae5;font-size:15px;font-weight:700;text-decoration:none; }
+.cta-sub > span { display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:white; }
+@media(max-width:900px){.stats .results-grid{grid-template-columns:1fr;}.stats .result:nth-child(3){margin-left:29%;}}
+@media(max-width:560px){.cta-doc__text{font-size:14px;}.cta .shell{display:block;}.cta-buttons{margin-top:32px;}.hero h1 .joint{white-space:normal;}.section{padding:64px 0;}}
+@media(min-width:768px){body.page{padding-inline:4px;}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
 </style>
 </head>
-<body>
+<body class="page">
 <div class="sample-bar">和-Node 制作サンプル｜架空のSaaSを題材にしたLPです。サービス名・料金・数値・企業名はすべて架空です。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
 
 <header>
@@ -181,12 +231,12 @@ footer a{color:var(--ink);}
   </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
+<main id="top" class="panel-stack">
+<section class="panel hero" aria-labelledby="hero-title">
   <div class="shell">
     <div>
       <p class="hero-tag">チームのタスク整理SaaS</p>
-      <h1 id="hero-title"><span>タスクの洗い出しは、</span><span><em>AIに</em>任せる。</span></h1>
+      <h1 id="hero-title"><strong class="em">タスクの洗い出し</strong><span class="joint">は、</span><br><strong class="em em--latin">AI</strong><span class="joint">に</span><strong class="em">任せる</strong><span class="joint">。</span></h1>
       <p class="hero-lead">目標を一行書くと、TaskFlowが必要な作業に分け、期限と優先度の案を出します。チームは決めることだけに時間を使えます。</p>
       <div class="hero-actions"><a class="btn btn-blue" href="#cta">14日間無料で試す</a><a class="btn btn-line" href="#try">画面で試してみる</a></div>
       <p class="hero-note">クレジットカードの登録は不要です（架空のサービスです）</p>
@@ -208,28 +258,25 @@ footer a{color:var(--ink);}
   </div>
 </section>
 
-<div class="logos" aria-label="導入企業ロゴの表示例">
+<div class="logos panel" aria-label="導入企業ロゴの表示例">
   <div class="shell">
     <p>導入企業ロゴの表示例（企業名はすべて架空のサンプルです）</p>
     <ul><li>Sample Co. A</li><li>Sample Co. B</li><li>Sample Co. C</li><li>Sample Co. D</li><li>Sample Co. E</li></ul>
   </div>
 </div>
 
-<section class="stats" aria-label="数字で見るTaskFlow（架空）">
-  <div class="shell">
-    <ul>
-      <li><b>5<small>分</small></b><span>最初のプロジェクトを作るまで</span></li>
-      <li><b>3<small>ステップ</small></b><span>目標の入力から、タスクの割り当てまで</span></li>
-      <li><b>30<small>種類</small></b><span>つなげられる外部ツール</span></li>
-    </ul>
-    <p>※数値は架空のサービスの設定値のサンプルです。実在の調査・実績ではありません。</p>
-  </div>
+<section class="panel stats results" aria-label="数字で見るTaskFlow（架空）">
+ <div class="shell results-grid">
+  <div class="result"><h3 class="result__label">最初のプロジェクト</h3><p class="result__value"><strong>5</strong><span>分</span></p><p class="result__note">プロジェクトを作るまでを想定した、架空の設定値です。</p></div>
+  <div class="result"><h3 class="result__label">タスクの割り当て</h3><p class="result__value"><strong>3</strong><span>ステップ</span></p><p class="result__note">目標の入力から担当の決定まで。仮のサービス設定で、実績ではありません。</p></div>
+  <div class="result"><h3 class="result__label">外部ツールとの連携</h3><p class="result__value"><strong>30</strong><span>種類</span></p><p class="result__note">連携先の数は仮の設定です。実在の連携サービス数ではありません。</p></div>
+ </div>
 </section>
 
-<section class="section problems" id="problems" aria-labelledby="problems-title">
+<section class="panel section problems" id="problems" aria-labelledby="problems-title">
   <div class="shell">
     <p class="kicker">PROBLEMS &amp; SOLUTIONS</p>
-    <h2 id="problems-title">進捗会議が、タスクの確認だけで終わっていませんか。</h2>
+    <h2 id="problems-title"><strong class="em">進捗会議</strong><span class="joint">が、</span><br><strong class="em">タスクの確認</strong><span class="joint">だけで終わっていませんか。</span></h2>
     <div class="pain">
       <article><b>課題 01</b><h3>作業の洗い出しに時間がかかる</h3><p>新しい案件のたびに、必要な作業を一から書き出している。</p><p class="arrow">目標を一行書くと、作業の候補をAIが出します。</p></article>
       <article><b>課題 02</b><h3>何から手を付けるか決まらない</h3><p>期限と担当が曖昧なまま、急ぎの作業が後回しになる。</p><p class="arrow">期限と作業のつながりから、優先度の案を出します。</p></article>
@@ -238,26 +285,32 @@ footer a{color:var(--ink);}
   </div>
 </section>
 
-<section class="section try" id="try" aria-labelledby="try-title">
+<section class="panel section try tour" id="try" aria-labelledby="try-title">
   <div class="shell">
-    <div>
-      <p class="kicker">TRY IT</p>
-      <h2 id="try-title">目標を一行。<br>作業に分ける様子を試す。</h2>
-      <p class="section-lead">右の欄に目標を入れて「作業に分ける」を押してください。このページの中だけで動く見本で、入力は送信されません。</p>
-    </div>
-    <div class="try-box">
-      <form id="tryForm">
-        <label for="tryInput">プロジェクトの目標</label>
-        <div class="try-row"><input id="tryInput" type="text" maxlength="40" value="新サービスのLPを公開する" autocomplete="off"><button class="btn btn-blue" type="submit">作業に分ける</button></div>
-      </form>
-      <div class="try-presets" aria-label="目標の例"><button type="button" data-preset="新サービスのLPを公開する">LPを公開する</button><button type="button" data-preset="展示会の出展を準備する">展示会を準備する</button><button type="button" data-preset="新しいメンバーを受け入れる">新メンバーを受け入れる</button></div>
-      <div class="try-out" id="tryOut" aria-live="polite"><p class="empty">ここに作業の案が表示されます。</p></div>
-      <p class="try-note">※決まった文例から作る見本です。実際のAIの処理ではありません。</p>
-    </div>
+    <div class="tour__heading"><h2 id="try-title">操作を体験する</h2><span class="tour__badge">登録不要</span></div>
+    <p class="tour__description">タスクを未着手から進行中、完了へ。このページの中で、チームの作業を動かす感覚を試せます。</p>
+    <p class="tour__guide">「はじめる」を押し、カードをドラッグするか「次へ →」で進めてください。</p>
+    <div class="tour__frame"><p class="tour__loading">体験の画面を読み込んでいます。</p><iframe id="taskflow-frame" title="TaskFlow タスク移動体験（デモ）" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;TaskFlow タスク移動体験（デモ）&lt;/title&gt;&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:12px;font:12px/1.5 system-ui,sans-serif;background:#f3f5f8;color:#16191f}button{font:inherit;min-height:44px;cursor:pointer;border:1px solid #1f5bd8;border-radius:6px;background:white;color:#16449f;padding:6px 8px}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #16449f;outline-offset:2px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.toolbar strong{font-size:clamp(14px,2.6vw,20px)}.toolbar button{background:#1f5bd8;color:white}.board{min-height:max(170px,calc(100vh - 104px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lane{padding:6px;background:#e4e9f1;border-radius:6px;min-height:170px}.lane h2{font-size:clamp(11px,2vw,14px);margin:0 0 8px;color:#37465c}.cards{min-height:125px}.card{position:relative;padding:8px;margin-bottom:8px;border:1px solid #c2cad6;border-radius:6px;background:white;font-size:clamp(11px,1.8vw,14px);box-shadow:0 2px 4px #152a4b10;touch-action:none}.card p{margin:0 0 6px;overflow-wrap:anywhere}.card button{width:100%;font-size:inherit;padding:3px;min-height:44px}.card.dragging{z-index:10;pointer-events:none;box-shadow:0 6px 20px #152a4b40}.card.done{border-color:#1f5bd8;background:#eef4ff}.card.done p::before{content:&#x27;✓ &#x27;;color:#16449f;font-weight:bold}.card.just-done{animation:done .3s ease-out}@keyframes done{from{transform:scale(.96)}to{transform:none}}#status{font-size:clamp(11px,1.6vw,13px);min-height:17px;margin:8px 0 0;color:#37465c}button:disabled{color:#586679;border-color:#a2b1c5;background:#e8edf3;cursor:default}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;toolbar&quot;&gt;&lt;strong&gt;TaskFlow 操作体験&lt;/strong&gt;&lt;button id=&quot;start&quot; type=&quot;button&quot;&gt;はじめる&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;board&quot; aria-label=&quot;タスクの進み具合&quot;&gt;
+&lt;section class=&quot;lane&quot; data-lane=&quot;0&quot;&gt;&lt;h2&gt;未着手&lt;/h2&gt;&lt;div class=&quot;cards&quot;&gt;&lt;div class=&quot;card&quot; tabindex=&quot;-1&quot; role=&quot;group&quot; aria-label=&quot;文章を確認。左右キーで移動、Enterで完了&quot;&gt;&lt;p&gt;文章を確認&lt;/p&gt;&lt;button type=&quot;button&quot; disabled&gt;次へ →&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;card&quot; tabindex=&quot;-1&quot; role=&quot;group&quot; aria-label=&quot;画像を用意。左右キーで移動、Enterで完了&quot;&gt;&lt;p&gt;画像を用意&lt;/p&gt;&lt;button type=&quot;button&quot; disabled&gt;次へ →&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;lane&quot; data-lane=&quot;1&quot;&gt;&lt;h2&gt;進行中&lt;/h2&gt;&lt;div class=&quot;cards&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;lane&quot; data-lane=&quot;2&quot;&gt;&lt;h2&gt;完了&lt;/h2&gt;&lt;div class=&quot;cards&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/div&gt;&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;「はじめる」のあと、カードをドラッグ。ボタンや左右キーでも動かせます。&lt;/p&gt;
+&lt;noscript&gt;&lt;p&gt;デモ用のタスク一覧です。操作には JavaScript が必要です。&lt;/p&gt;&lt;/noscript&gt;
+&lt;script&gt;
+(()=&gt;{let started=false,drag=null;const start=document.getElementById(&#x27;start&#x27;),status=document.getElementById(&#x27;status&#x27;),cards=[...document.querySelectorAll(&#x27;.card&#x27;)];
+function move(card,lane){const current=Number(card.closest(&#x27;[data-lane]&#x27;).dataset.lane);lane=Math.max(0,Math.min(2,lane));document.querySelector(&#x27;[data-lane=&quot;&#x27;+lane+&#x27;&quot;] .cards&#x27;).append(card);card.classList.toggle(&#x27;done&#x27;,lane===2);card.classList.toggle(&#x27;just-done&#x27;,lane===2&amp;&amp;current!==2);card.querySelector(&#x27;button&#x27;).textContent=lane===2?&#x27;戻す ←&#x27;:&#x27;次へ →&#x27;;status.textContent=card.querySelector(&#x27;p&#x27;).textContent+&#x27;を「&#x27;+[&#x27;未着手&#x27;,&#x27;進行中&#x27;,&#x27;完了&#x27;][lane]+&#x27;」へ移動しました。&#x27;;}
+start.addEventListener(&#x27;click&#x27;,()=&gt;{started=true;start.textContent=&#x27;やり直す&#x27;;cards.forEach(card=&gt;{move(card,0);card.tabIndex=0;card.querySelector(&#x27;button&#x27;).disabled=false;});status.textContent=&#x27;カードをドラッグ、または「次へ →」で動かしてください。&#x27;;});
+cards.forEach(card=&gt;{card.addEventListener(&#x27;click&#x27;,e=&gt;{if(started&amp;&amp;e.target.closest(&#x27;button&#x27;)){const n=Number(card.closest(&#x27;[data-lane]&#x27;).dataset.lane);move(card,n===2?0:n+1);card.querySelector(&#x27;button&#x27;).focus();}});card.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(!started||e.target!==card)return;const n=Number(card.closest(&#x27;[data-lane]&#x27;).dataset.lane);if([&#x27;ArrowRight&#x27;,&#x27;ArrowLeft&#x27;,&#x27;Enter&#x27;,&#x27; &#x27;].includes(e.key)){e.preventDefault();move(card,e.key===&#x27;ArrowRight&#x27;?n+1:e.key===&#x27;ArrowLeft&#x27;?n-1:2);card.focus();}});card.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(!started||e.target.closest(&#x27;button&#x27;)||e.button!==0)return;drag={card,x:e.clientX,y:e.clientY,moved:false};card.setPointerCapture(e.pointerId);});card.addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(!drag||drag.card!==card)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x)+Math.abs(y)&gt;8)drag.moved=true;if(drag.moved){card.classList.add(&#x27;dragging&#x27;);card.style.transform=&#x27;translate(&#x27;+x+&#x27;px,&#x27;+y+&#x27;px)&#x27;;}});card.addEventListener(&#x27;pointerup&#x27;,e=&gt;{if(!drag||drag.card!==card)return;const lane=document.elementFromPoint(e.clientX,e.clientY)?.closest(&#x27;[data-lane]&#x27;);if(drag.moved&amp;&amp;lane)move(card,Number(lane.dataset.lane));card.classList.remove(&#x27;dragging&#x27;);card.style.transform=&#x27;&#x27;;drag=null;});card.addEventListener(&#x27;pointercancel&#x27;,()=&gt;{card.classList.remove(&#x27;dragging&#x27;);card.style.transform=&#x27;&#x27;;drag=null;});});})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+    <p class="tour__note">表示しているのはデモ用のデータです。 <a id="taskflow-open" href="/portfolio-lp/lp_saas.html#try" target="_blank" rel="noopener">別のタブで大きく開く</a></p>
   </div>
 </section>
 
-<section class="section" id="features" aria-labelledby="features-title">
+<section class="panel section" id="features" aria-labelledby="features-title">
   <div class="shell">
     <p class="kicker">FEATURES</p>
     <h2 id="features-title">決めることに、時間を使うための6つの機能。</h2>
@@ -272,7 +325,7 @@ footer a{color:var(--ink);}
   </div>
 </section>
 
-<section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+<section class="panel section pricing" id="pricing" aria-labelledby="pricing-title">
   <div class="shell">
     <p class="kicker">PRICING</p>
     <h2 id="pricing-title">料金（架空）</h2>
@@ -284,47 +337,42 @@ footer a{color:var(--ink);}
   </div>
 </section>
 
-<section class="section faq" id="faq" aria-labelledby="faq-title">
+<section class="panel section faq" id="faq" aria-labelledby="faq-title">
   <div class="shell">
     <div><p class="kicker">FAQ</p><h2 id="faq-title">よくある質問</h2></div>
     <div>
-      <details><summary>無料期間のあと、自動で課金されますか？</summary><p>されません。14日間の無料期間のあと、プランを選んだときに初めて料金がかかる想定です。</p></details>
-      <details><summary>今使っているツールから移せますか？</summary><p>CSVで書き出せるツールであれば、取り込める想定です。</p></details>
-      <details><summary>人数が変わったときは？</summary><p>いつでも追加・削除でき、料金は月末に精算する想定です。</p></details>
-      <details><summary>セキュリティは？</summary><p>通信の暗号化と、プロジェクトごとの権限設定を備える想定です。架空のサービスのため、第三者の認証は取得していません。</p></details>
+      <details open><summary>無料期間のあと、自動で課金されますか？</summary><p>されません。14日間の無料期間のあと、プランを選んだときに初めて料金がかかる想定です。</p></details>
+      <details open><summary>今使っているツールから移せますか？</summary><p>CSVで書き出せるツールであれば、取り込める想定です。</p></details>
+      <details open><summary>人数が変わったときは？</summary><p>いつでも追加・削除でき、料金は月末に精算する想定です。</p></details>
+      <details open><summary>セキュリティは？</summary><p>通信の暗号化と、プロジェクトごとの権限設定を備える想定です。架空のサービスのため、第三者の認証は取得していません。</p></details>
     </div>
   </div>
 </section>
 
-<section class="cta" id="cta" aria-labelledby="cta-title">
+<section class="panel cta" id="cta" aria-labelledby="cta-title">
   <div class="shell">
     <div><h2 id="cta-title">まずは1つのプロジェクトから。</h2><p>14日間の無料期間で、チームの使い方に合うか確かめられます。</p></div>
-    <div class="hero-actions"><a class="btn btn-blue" href="#">無料で試す</a><a class="btn btn-line" href="/contact/?source=lp_saas">このLPの制作を相談する</a></div>
+    <div class="cta-buttons">
+      <a class="cta-doc" href="/contact/?source=lp_saas_document"><span class="cta-doc__cover" aria-hidden="true">画像：<br>資料の表紙</span><span class="cta-doc__text">資料について相談<span aria-hidden="true">↓</span></span><span class="cta-doc__badge">表紙は準備中</span></a>
+      <a class="cta-sub" href="/contact/?source=lp_saas">LPの制作を相談する<span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="panel panel--footer">
   <div class="shell"><span>TaskFlow（架空のサービス）｜和-Node 制作サンプル</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div>
 </footer>
 
 <script>
-(function(){
-  var plans={
-    '新サービスのLPを公開する':[['公開日と担当を決める','今日','hi'],['伝えたいことを3つに絞る','明日',''],['文章と画像をそろえる','3日後',''],['フォームの送信テスト','5日後','hi'],['公開のお知らせを準備','6日後','']],
-    '展示会の出展を準備する':[['出展の目的と目標件数を決める','今日','hi'],['ブースの配置と備品を決める','3日後',''],['配布資料を作る','1週間後','hi'],['名刺の受け取り方を決める','10日後',''],['会期後の連絡文を準備','2週間後','']],
-    '新しいメンバーを受け入れる':[['初日の予定を決める','今日','hi'],['アカウントと権限を用意','2日後','hi'],['最初の1週間の担当を決める','3日後',''],['よく使う資料をまとめる','4日後',''],['1か月後の面談を予定する','5日後','']]
-  };
-  var fallback=[['目標と期限を決める','今日','hi'],['必要な作業を書き出す','明日',''],['担当を決める','2日後',''],['途中で確認する日を決める','3日後','hi'],['ふり返りの日を決める','1週間後','']];
-  var form=document.getElementById('tryForm'),input=document.getElementById('tryInput'),out=document.getElementById('tryOut');
-  function render(goal){
-    var list=plans[goal.trim()]||fallback;
-    out.textContent='';
-    var head=document.createElement('p');head.className='ai-note';head.innerHTML='<strong>作業の案：</strong>';head.appendChild(document.createTextNode('「'+goal.trim()+'」を5つの作業に分けました。'));out.appendChild(head);
-    list.forEach(function(t){var row=document.createElement('div');row.className='task';var i=document.createElement('i');var s=document.createElement('span');s.textContent=t[0];var c=document.createElement('em');c.className='chip'+(t[2]?' hi':'');c.textContent=t[2]?'優先・高｜'+t[1]:t[1];row.append(i,s,c);out.appendChild(row);});
-  }
-  form.addEventListener('submit',function(e){e.preventDefault();if(input.value.trim())render(input.value);});
-  document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.preset;render(input.value);});});
+(()=>{
+ const frame=document.getElementById('taskflow-frame');
+ const source=frame.getAttribute('srcdoc');
+ const url=URL.createObjectURL(new Blob([source],{type:'text/html;charset=utf-8'}));
+ frame.removeAttribute('srcdoc');frame.src=url;
+ document.getElementById('taskflow-open').href=url;
+ frame.addEventListener('load',()=>document.querySelector('.tour__loading').hidden=true);
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(()=>{document.documentElement.classList.add('js-saas');document.querySelectorAll('.faq details').forEach(d=>d.open=false);observer.disconnect();});observer.observe(document.body);}
 })();
 </script>
 </body>

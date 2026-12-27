@@ -15,6 +15,7 @@ const cases = [
 ];
 ---
 
+<div class="b2b-pattern-home">
 <section class="b2b-home-hero">
   <div class="b2b-container b2b-hero-grid">
     <p class="b2b-hero-scale"><i aria-hidden="true"></i>PRECISION / FIXTURE / QUALITY<br />{b2bCompany.englishName}</p>
@@ -32,8 +33,7 @@ const cases = [
 
 <section class="b2b-section" aria-labelledby="b2b-policy-title">
   <div class="b2b-container">
-    <span class="b2b-eyebrow">POLICY</span>
-    <h2 class="b2b-section-title" id="b2b-policy-title">作る前に、<br />決めることを決める。</h2>
+    <header class="sec-label"><p class="sec-label__index">(01 — PRECISION)</p><h2 class="b2b-section-title" id="b2b-policy-title">作る前に、<br />決めることを決める。</h2></header>
     <div class="b2b-trust-grid" style="margin-top:48px">
       <div class="b2b-trust-item"><em>01</em><strong>相談段階から対応</strong><span>図面や仕様が固まる前でも整理します</span></div>
       <div class="b2b-trust-item"><em>02</em><strong>試作から量産まで</strong><span>工程を分断せず、条件を引き継ぎます</span></div>
@@ -44,8 +44,7 @@ const cases = [
 
 <section class="b2b-section navy">
   <div class="b2b-container">
-    <span class="b2b-eyebrow">WHAT WE DO</span>
-    <h2 class="b2b-section-title">加工だけで終わらせない、<br />三つの技術領域。</h2>
+    <header class="sec-label"><p class="sec-label__index">(02 — TECHNOLOGY)</p><h2 class="b2b-section-title">加工だけで終わらせない、<br />三つの技術領域。</h2></header>
     <p class="b2b-section-lead">部品、工程、検査を別々に考えず、量産後も困りにくい形へ整理します。</p>
     <div class="b2b-feature-grid">
       {capabilities.map((item) => (
@@ -53,6 +52,11 @@ const cases = [
           <MaterialIcon name={item.icon} />
           <h3>{item.title}</h3>
           <p>{item.text}</p>
+          <dl class="spec">
+            <div class="spec__row"><dt>加工精度（架空仕様）</dt><dd>±0.01 mm</dd></div>
+            <div class="spec__row"><dt>対応材質（架空仕様）</dt><dd>アルミ・ステンレス・真鍮</dd></div>
+            <div class="spec__row"><dt>最大寸法（架空仕様）</dt><dd>300 × 200 × 150 mm</dd></div>
+          </dl>
           <a href={item.href}>詳しく見る <MaterialIcon name="arrow_forward" /></a>
         </article>
       ))}
@@ -62,34 +66,41 @@ const cases = [
 
 <section class="b2b-section alt">
   <div class="b2b-container">
-    <span class="b2b-eyebrow">PROJECT FLOW</span>
-    <h2 class="b2b-section-title">作れるか、の前に。<br />確認する順番を整えます。</h2>
+    <header class="sec-label"><p class="sec-label__index">(03 — PROCESS)</p><h2 class="b2b-section-title">作れるか、の前に。<br />確認する順番を整えます。</h2></header>
     <p class="b2b-section-lead">希望納期だけで判断せず、品質に影響する条件と、誰が何を確認するかを最初に共有します。</p>
-    <ol class="b2b-flow" aria-label="相談から量産までの流れ">
-      <li><b>01</b><strong>用途・数量・<br />希望時期を確認</strong></li>
-      <li><b>02</b><strong>加工条件と<br />懸念点を整理</strong></li>
-      <li><b>03</b><strong>試作・測定・<br />レビュー</strong></li>
-      <li><b>04</b><strong>量産条件と<br />記録を引き継ぐ</strong></li>
-    </ol>
+    <div class="steps" aria-label="相談から量産までの流れ">
+      <div class="steps__stage">
+        {[
+          ['用途・数量・希望時期を確認','DESIGN','設計条件をそろえる'],
+          ['加工条件と懸念点を整理','MACHINING','切削と試作を確かめる'],
+          ['試作・測定から量産へ引き継ぐ','INSPECT / SHIP','検査・出荷の記録を残す'],
+        ].map((step,i)=>(<article class:list={['step',i===0 && 'is-active']} style={`--step:${i+1}`}>
+          <div class="step__background" aria-hidden="true"></div>
+          <div class="step__band"><span>step ({String(i+1).padStart(2,'0')})</span><em>{step[1]}</em></div>
+          <img class="step__photo" src="/images/case-studies/b2b/hokushin-factory-hero.webp" alt={step[2]} width="224" height="299" loading="lazy" style={`object-position:${25+i*25}% center`} />
+          <div class="step__name"><h3>{step[0]}</h3><p>{step[2]}</p></div>
+        </article>))}
+      </div>
+      <div class="steps__markers" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i></div>
+    </div>
     <div class="b2b-actions"><a class="b2b-button secondary" href="/portfolio-b2b/solutions/">課題解決の進め方を見る<MaterialIcon name="arrow_forward" /></a></div>
   </div>
 </section>
 
 <section class="b2b-section">
   <div class="b2b-container">
-    <span class="b2b-eyebrow">CASE STUDIES</span>
-    <h2 class="b2b-section-title">課題と判断が見える導入事例。</h2>
-    <p class="b2b-section-lead">数値を大きく見せるのではなく、課題、変更、確認方法を追える構成にしています。</p>
+    <header class="sec-label"><p class="sec-label__index">(04 — CASE STUDIES)</p><h2 class="b2b-section-title">課題と判断が見える導入事例。</h2></header>
+    <p class="b2b-section-lead">課題、変更、確認方法を、架空の成果とあわせて追える構成にしています。</p>
     <div class="b2b-case-row">
-      {cases.map((item, i) => (
-        <a class="b2b-case-item" href="/portfolio-b2b/cases/">
-          <em>{String(i + 1).padStart(2, '0')}</em>
-          <span>{item.category}</span>
-          <div><h3>{item.title}</h3><p>{item.text}</p></div>
-          <i aria-hidden="true"><MaterialIcon name="arrow_forward" /></i>
-        </a>
-      ))}
+      {cases.map((item,i)=>(<article class="case">
+        <img src="/images/case-studies/b2b/hokushin-factory-hero.webp" alt={`${item.category}の製造現場を想定した写真`} width="310" height="183" loading="lazy" style={`object-position:${i*35}% center`} />
+        <p class="case__tag">導入後の成果（仮）</p>
+        <h3><span>不良率 </span><strong>{[30,25,20][i]}%</strong><span> 減</span></h3>
+        <p class="case__text">{item.title}。{item.text}</p>
+        <p class="case__industry">{item.category} ｜ 架空事例 <a href="/portfolio-b2b/cases/">事例を見る →</a></p>
+      </article>))}
     </div>
+    <p class="case__note">数字は仮のものです。実在企業の実績ではありません。</p>
   </div>
 </section>
 
@@ -102,3 +113,77 @@ const cases = [
     <a class="b2b-button" href="/portfolio-b2b/contact/">相談の入口を確認する<MaterialIcon name="arrow_forward" /></a>
   </div>
 </section>
+
+</div>
+<style>
+ .b2b-pattern-home { color:var(--b2b-navy); }
+ .b2b-pattern-home :global(*) { border-radius:0!important; box-shadow:none!important; text-shadow:none!important; }
+ .b2b-pattern-home .b2b-section { padding:48px 0; }
+ .b2b-pattern-home .b2b-section-title { font-size:26px; font-weight:400; line-height:1.4; }
+ .sec-label { display:flex;flex-direction:column;gap:24px;padding-bottom:24px; }
+ .sec-label__index { display:flex;flex-direction:column;gap:12px;margin:0;color:#52647b;font:400 13px/24px 'Outfit',sans-serif;letter-spacing:.3px;white-space:nowrap; }
+ .sec-label__index::after { content:'';display:block;width:100%;height:1px;background:#bdc9d7; }
+ .navy .sec-label__index { color:#e1e9f3; }
+ .b2b-pattern-home .b2b-section-lead { margin:8px 0 24px; }
+ .b2b-pattern-home .b2b-feature-grid { margin-top:24px; }
+ .b2b-pattern-home .b2b-feature-card { padding:20px;background:transparent;border:1px solid #a8b7ca; }
+ .b2b-pattern-home .b2b-feature-card > :global(.material-icon) { display:none; }
+ .b2b-pattern-home .b2b-feature-card > p { margin:12px 0; }
+ .spec { background:white;color:#1a1a1a;margin:20px 0; }
+ .spec__row { display:grid;grid-template-columns:1fr;gap:8px;padding:15px 12px;border-top:1px solid #d8dde3; }
+ .spec__row:last-child { border-bottom:1px solid #d8dde3; }
+ .spec dt { color:#626262;font-size:12px;line-height:1.55; }
+ .spec dd { margin:0;font-size:14px;line-height:1.6; }
+ .step { min-height:100svh;display:grid;align-content:center;gap:24px;padding:32px 20px;background:#0d2b5e;color:white; }
+ .step__background { background:linear-gradient(#071c3be0,#071c3be0),url('/images/case-studies/b2b/hokushin-factory-hero.webp') center/cover;min-height:90px; }
+ .step__band { display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid white;font-size:13px;font-weight:500; }
+ .step__band em { font-size:18px;font-family:serif; }
+ .step__band > span { white-space:nowrap; }
+ .step__photo { display:block;width:224px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:auto; }
+ .step__name h3 { font-size:22px;font-weight:400;line-height:1.5; }
+ .step__name p { font-size:13px;color:white; }
+ .steps__markers { display:none; }
+ :global(html.js-steps) .steps { height:calc(100svh * 4.5);position:relative; }
+ :global(html.js-steps) .steps__stage { position:sticky;top:0;height:100svh;overflow:hidden; }
+ :global(html.js-steps) .step { position:absolute;inset:0;z-index:var(--step);background:transparent; }
+ :global(html.js-steps) .step__background { position:absolute;inset:0;z-index:-1;clip-path:inset(0 0 100%);transition:clip-path .9s cubic-bezier(.52,.29,.18,1); }
+ :global(html.js-steps) .step__photo { clip-path:inset(100% 0 0);transition:clip-path 1.2s cubic-bezier(.03,.9,.15,1); }
+ :global(html.js-steps) .step__band,:global(html.js-steps) .step__name { opacity:0;transition:opacity .6s cubic-bezier(.83,0,.34,1); }
+ :global(html.js-steps) .is-active .step__background,:global(html.js-steps) .is-past .step__background,:global(html.js-steps) .is-active .step__photo,:global(html.js-steps) .is-past .step__photo { clip-path:inset(0); }
+ :global(html.js-steps) .is-active .step__band,:global(html.js-steps) .is-active .step__name { opacity:1; }
+ :global(html.js-steps) .steps__markers { display:block;position:absolute;inset:0;pointer-events:none; }
+ :global(html.js-steps) .steps__markers i { display:block;height:100svh; }
+ .b2b-pattern-home .b2b-case-row { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border:0; }
+ .case { background:#f6f7f8;padding:16px 16px 24px;border:1px solid #bdc9d7;min-width:0; }
+ .case > img { width:100%;height:auto;aspect-ratio:310/183;object-fit:cover; }
+ .case__tag { position:relative;display:table;margin:-14px 0 28px;background:#0d2b5e;color:white;padding:6px 13px;font-size:13px;font-weight:600; }
+ .case h3 { font-size:24px;line-height:1.5;font-weight:700; }
+ .case h3 strong { color:#0d2b5e;border-bottom:1px dotted #0d2b5e;padding-bottom:3px; }
+ .case__text { font-size:14px;line-height:1.8;margin:16px 0 32px; }
+ .case__industry,.case__note { font-size:12px;color:#52647b; }
+ .b2b-pattern-home .b2b-home-hero { padding-top:40px; }
+ .b2b-pattern-home .b2b-hero-photo { margin-top:28px; }
+ @media(max-width:700px) {
+ .b2b-pattern-home .b2b-section { padding:32px 0; }
+ .b2b-pattern-home .b2b-case-row { grid-template-columns:1fr; }
+ .b2b-pattern-home .b2b-feature-grid { gap:0; }
+ .b2b-pattern-home .b2b-feature-card { padding:16px; }
+ .b2b-pattern-home .b2b-trust-grid { margin-top:8px!important; }
+ .b2b-pattern-home .b2b-trust-item { padding:12px 0; }
+ .b2b-pattern-home .b2b-hero-copy h1 { font-size:36px; }
+ .case__text { margin:12px 0 16px; }
+ }
+ @media(prefers-reduced-motion:reduce) { .b2b-pattern-home :global(*) { transition:none!important;animation:none!important; } }
+</style>
+<script>
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const steps=document.querySelector<HTMLElement>('.steps');
+ if(steps && !reduce.matches && 'IntersectionObserver' in window) {
+  const articles=Array.from(steps.querySelectorAll('.step'));
+  const sync=()=>{const y=-steps.getBoundingClientRect().top;const active=Math.max(0,Math.min(2,Math.floor((y+innerHeight*.5)/innerHeight)));articles.forEach((a,i)=>{a.classList.toggle('is-active',i===active);a.classList.toggle('is-past',i<active);});};
+  const observer=new IntersectionObserver(()=>{if(reduce.matches)return;document.documentElement.classList.add('js-steps');sync();},{rootMargin:'-49% 0px -49% 0px'});
+  steps.querySelectorAll('[data-step]').forEach(marker=>observer.observe(marker));
+  addEventListener('scroll',sync,{passive:true});
+  reduce.addEventListener('change',()=>{if(reduce.matches)document.documentElement.classList.remove('js-steps');});
+ }
+</script>

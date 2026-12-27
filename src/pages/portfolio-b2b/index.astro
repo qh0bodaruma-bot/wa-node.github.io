@@ -12,3 +12,12 @@ export const prerender = true;
 >
   <B2BHome />
 </B2BShowcaseLayout>
+
+<style>
+  /* このページだけ、共有ナビゲーションの小文字を読みやすくする。 */
+  :global(.b2b-demo .b2b-brand small), :global(.b2b-demo .b2b-nav li a span) { font-size:11px; }
+  @media (prefers-reduced-motion:reduce) {
+    :global(html) { scroll-behavior:auto; }
+    :global(.b2b-demo *),:global(.b2b-demo *::before),:global(.b2b-demo *::after) { animation:none!important;transition:none!important; }
+  }
+</style>

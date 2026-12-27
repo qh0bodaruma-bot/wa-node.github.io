@@ -4,118 +4,396 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+location.hostname+location.pathname+location.search);</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【ポートフォリオ】ECサイト・商品販売LPサンプル | 高品質デザイン</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>【ポートフォリオ】HOP SOCKS | 靴下ブランドの商品販売LPサンプル</title>
 <link rel="canonical" href="https://www.wa-node.com/portfolio-lp/lp_ec.html">
-<meta name="description" content="和-NodeによるECサイト・商品販売向けランディングページの制作サンプルです。商品の魅力を最大化するビジュアル配置と、購買意欲を高めるストーリー構成を体験いただけます。">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="和-Nodeによる商品販売（EC）向けランディングページの制作サンプルです。色とサイズを選ぶと在庫・届く日の目安・合計金額がその場で変わり、送料や返品の条件を購入ボタンのそばに並べています。">
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+/* 既存のピンクを保持し、定番3色に商品ごとの役割を割り当てる。見出しは太いゴシックと欧文。手本：Jeton（OS-08）の1色で通す配色と大きな文字・最後の画面幅いっぱいのブランド名、
+   柴田ケイコ 公式サイト（KW-02）の1色の地に棚の見立てで並べる一覧、Seed（OS-10）の特徴を短く並べる帯。選ぶと変わる購入の欄は和-Nodeの独自の工夫 */
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--accent:#ff4500;--bg:#fff;--text:#333;}
+:root{--ink:#111;--muted:#5a5a5a;--pink:#e6407f;--pink-ink:#b8245e;--pink-pale:#fde8f0;--line:#e5e5e5;}
 html{scroll-behavior:smooth;}
-body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.6;}
-.portfolio-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#0f4c5c,#c5a059);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px 16px;letter-spacing:0.04em;}
-.portfolio-banner span{background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:4px;margin-right:8px;font-size:10px;}
+body{font-family:'Outfit','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.8;letter-spacing:.02em;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+.shell{width:min(1160px,calc(100% - 48px));margin:0 auto;}
+.en{font-family:'Outfit',sans-serif;letter-spacing:.04em;}
+.sample-bar{background:var(--ink);color:#d6d6d6;font-size:12px;text-align:center;padding:7px 16px;}
+.sample-bar a{color:#fff;margin-left:10px;}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);}
+header .shell{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none;}
+.logo span{color:var(--pink);}
+header nav{display:flex;gap:26px;font-size:14px;font-weight:600;}
+header nav a{text-decoration:none;}
+header nav a:hover{color:var(--pink-ink);}
+.cart{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:14px;}
+.cart b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--pink);color:var(--ink);font-size:13px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 32px;border-radius:999px;font:inherit;font-weight:800;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background .2s;}
+.btn-pink{background:var(--pink);color:var(--ink);}
+.btn-pink:hover{transform:translateY(-2px);}
+.btn-line{background:#fff;}
+.btn-line:hover{background:var(--pink-pale);}
 
-.hero-ec{height:100vh;background:#fdf5e6;display:flex;align-items:center;justify-content:center;text-align:center;padding:52px 20px 20px;}
-.hero-ec h1{font-size:clamp(32px,6vw,64px);color:var(--accent);line-height:1.2;margin-bottom:20px;}
+/* 最初の画面：白地に大きな文字と1色 */
+.hero .shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:56px 0 72px;}
+.hero p.en{font-size:14px;font-weight:700;color:var(--pink-ink);}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1.12;font-weight:800;letter-spacing:-.03em;margin:14px 0 22px;word-break:auto-phrase;}
+.hero h1 em{font-style:normal;color:var(--pink);}
+.hero p{color:var(--muted);max-width:28em;}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:24px 0 26px;}
+.price-line strong{font-size:40px;font-weight:800;letter-spacing:-.02em;}
+.price-line small{color:var(--muted);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.hero-photo{aspect-ratio:1/1;border-radius:32px;background:var(--pink-pale);}
 
-.section{padding:100px 20px;max-width:1000px;margin:0 auto;}
-.sec-h2{text-align:center;font-size:32px;margin-bottom:60px;position:relative;padding-bottom:15px;}
-.sec-h2::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:4px;background:var(--accent);}
+/* 特徴の帯（Seed） */
+.specs{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+.specs ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);}
+.specs li{padding:22px 22px;border-left:1px solid var(--line);}
+.specs li:first-child{border-left:0;padding-left:0;}
+.specs b{display:block;font-size:30px;font-weight:800;line-height:1.2;}
+.specs span{font-size:13px;color:var(--muted);}
 
-.feature-item{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:80px;}
-.feature-img{height:300px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:80px;}
+.section{padding:104px 0;}
+.kicker{font-size:13px;font-weight:800;color:var(--pink-ink);margin-bottom:8px;}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.25;font-weight:800;letter-spacing:-.02em;word-break:auto-phrase;}
+.lead{margin-top:14px;color:var(--muted);max-width:36em;}
 
-.lp-long-content{background:#fff;}
-.lp-dummy-box{padding:40px;border:2px dashed #ddd;margin-bottom:30px;text-align:center;color:#999;}
+/* 棚の見立て（柴田ケイコ） */
+.shelf{background:var(--pink);}
+.shelf .kicker{color:var(--ink);}
+.shelf .lead{color:#2a0a17;}
 
-.price-box{background:#fffaf0;padding:60px 40px;text-align:center;border:2px solid var(--accent);border-radius:20px;}
-.price-val{font-size:48px;font-weight:900;color:var(--accent);margin:20px 0;}
+/* 購入の欄 */
+.buy .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;}
+.buy-card{border:2px solid var(--ink);border-radius:24px;padding:30px;}
+.buy-card h3{font-size:24px;font-weight:800;}
+.field{margin-top:22px;}
+.field>p{font-size:13px;font-weight:700;margin-bottom:8px;}
+.field>p span{font-weight:400;color:var(--muted);margin-left:8px;}
 
-.btn-ec{background:var(--accent);color:#fff;padding:25px 60px;font-size:24px;font-weight:900;text-decoration:none;display:inline-block;border-radius:50px;box-shadow:0 10px 0 #cc3700;transition:0.2s;}
-.btn-ec:active{transform:translateY(5px);box-shadow:0 5px 0 #cc3700;}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;}
+.sizes button{font:inherit;min-width:96px;min-height:48px;padding:4px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;line-height:1.3;color:var(--ink);}
+.sizes button small{display:block;font-size:11px;color:var(--muted);}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.sizes button[aria-pressed="true"] small{color:#ccc;}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden;}
+.qty button{width:48px;height:44px;font:inherit;font-size:20px;background:#fff;border:0;cursor:pointer;color:var(--ink);}
+.qty output{min-width:44px;text-align:center;font-weight:800;font-size:18px;}
+.status{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--pink-pale);display:grid;gap:6px;font-size:14px;}
+.status div{display:flex;justify-content:space-between;gap:12px;}
+.status dt{color:var(--muted);}
+.status dd{font-weight:700;text-align:right;}
+.status .out{color:var(--pink-ink);}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;border-top:2px solid var(--ink);padding-top:14px;}
+.total strong{font-size:34px;font-weight:800;letter-spacing:-.02em;}
+.buy-card .btn{width:100%;margin-top:16px;}
+.toast{margin-top:12px;font-size:13px;font-weight:700;min-height:1.6em;}
+.terms h3{font-size:22px;font-weight:800;}
+.terms dl{margin-top:14px;border-top:2px solid var(--ink);}
+.terms dl div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.terms dt{font-weight:700;}
+.terms dd{color:var(--muted);}
 
-@media(max-width:768px){
-  .feature-item{grid-template-columns:1fr;}
+/* はき心地 */
+.feel{background:var(--pink-pale);}
+.feel .shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch;}
+.feel-copy{display:flex;flex-direction:column;justify-content:center;}
+.feel-copy p{margin-top:16px;color:var(--muted);}
+.feel-photo{border-radius:24px;border:2px solid var(--ink);min-height:360px;background:#f6d3e1 center/cover no-repeat;}
+.feel-photo.feet{background:#fff;}
+.feel-photo.knit{background:#fff;}
+
+/* FAQ */
+.faq .shell{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;}
+.faq details{border-top:2px solid var(--ink);padding:18px 0;}
+.faq details:last-child{border-bottom:2px solid var(--ink);}
+.faq summary{cursor:pointer;font-weight:800;}
+.faq details p{margin-top:8px;color:var(--muted);font-size:15px;}
+
+.law{padding:0 0 64px;}
+.law details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14px;}
+.law summary{cursor:pointer;font-weight:700;}
+.law dl{margin-top:10px;}
+.law dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);}
+.law dt{color:var(--muted);}
+
+footer{background:var(--pink);overflow:hidden;}
+.big-name{font-size:clamp(64px,18vw,270px);padding-left:12px;font-weight:800;letter-spacing:-.05em;line-height:.85;white-space:nowrap;padding-top:40px;}
+footer .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:20px 0 28px;font-size:13px;}
+.sticky{display:none;}
+
+@media (max-width:900px){
+  header nav{display:none;}
+  .hero .shell{grid-template-columns:1fr;gap:28px;padding-top:32px;}
+  .hero-photo{order:-1;aspect-ratio:4/3;}
+  .specs ul{grid-template-columns:repeat(2,1fr);}
+  .specs li:nth-child(3){border-left:0;padding-left:0;}
+  .specs li:nth-child(n+3){border-top:1px solid var(--line);}
+  
+  .buy .shell,.faq .shell{grid-template-columns:1fr;}
+  .feel .shell{grid-template-columns:1fr 1fr;}
+  .feel-copy{grid-column:1/3;}
+  .feel-photo{min-height:260px;}
 }
-.reveal{opacity:0;transform:translateY(30px);transition:0.8s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
+@media (max-width:560px){
+  .shell{width:min(100% - 32px,1160px);}
+  .section{padding:72px 0;}
+  .hero-actions .btn{flex:1 1 100%;}
+  .specs b{font-size:22px;}
+  .specs li{padding:16px 12px;}
+  .buy-card{padding:22px 18px;}
+  .feel .shell{grid-template-columns:1fr;}
+  .feel-copy{grid-column:1;}
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:block;}
+  .sticky a{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:999px;border:2px solid var(--ink);background:var(--pink);font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(17,17,17,.2);}
+  body{padding-bottom:80px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
+
+/* MV-04 / BG-05 / CD-01 / CT-01：写真待ちの制作サンプル */
+:root{--cherry:#d93a4a;--lemon:#f2d43d;--mint:#7fd1b9;--cherry-dark:#a52130;--lemon-dark:#665300;--mint-dark:#195e4b;--selected-band:#d93a4a;--selected-text:#111;}
+header{position:fixed;inset:0 0 auto;height:56px;background:#fff;}header .shell{width:100%;min-height:56px;gap:8px;padding-left:28px;}.logo{font-size:19px;background:var(--cherry);height:56px;display:flex;align-items:center;padding:0 12px;color:#111;}.logo span{color:#111;}header nav{gap:16px;}header .cart{display:none;}.sample-bar{margin-top:56px;}
+.product-tabs{display:flex;flex-shrink:0;height:56px;}.product-tabs a{display:grid;place-items:center;width:56px;border-left:2px solid white;text-decoration:none;font-size:22px;font-weight:800;color:#111;}
+.product-tabs a:nth-child(1){background:var(--cherry);}.product-tabs a:nth-child(2){background:var(--lemon);}.product-tabs a:nth-child(3){background:var(--mint);}
+.hero h1{font-size:clamp(38px,5.6vw,76px);}.hero h1 span:nth-child(1){color:var(--cherry-dark);}.hero h1 span:nth-child(2){color:var(--lemon-dark);}.hero h1 span:nth-child(3){color:var(--mint-dark);}.hero h1 em{color:inherit;}
+.hero-photo{background:none;aspect-ratio:auto;border:0;border-radius:0;}.hero-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.hero-products a{text-decoration:none;text-align:center;font-size:13px;font-weight:700;}.hero-products img{width:100%;display:block;border:2px solid var(--ink);border-radius:80px 80px 4px 4px;}
+.selection-band{background:var(--selected-band);color:var(--selected-text);padding:18px 14px;text-align:center;border-block:2px solid var(--ink);font-weight:800;font-size:18px;}.shelf{background:var(--pink);}.shelf .shell{max-width:1160px;}.viewer{max-width:620px;margin:32px auto 48px;padding:0 14px;}.viewer__main{aspect-ratio:1;margin-top:12px;border:2px solid var(--ink);border-radius:4px;background:#f6f6f6;}.viewer__main img{display:block;width:100%;height:100%;object-fit:contain;}.viewer__color-name{text-align:center;font-size:13px;font-weight:400;margin:16px 0 12px;color:#111;}.viewer__colors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px 12px;background:white;border-radius:999px;width:fit-content;margin:auto;}.viewer__colors button{display:grid;place-items:center;width:44px;height:44px;border:0;background:white;border-radius:50%;cursor:pointer;}.viewer__colors button span{width:24px;height:24px;border-radius:50%;background:var(--c);border:1px solid #777;}.viewer__colors button[aria-pressed=true] span{outline:1px solid #111;outline-offset:2px;}.viewer__angles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:16px;padding-bottom:8px;}.viewer__angles button{min-height:54px;background:white;border:0;border-bottom:1px solid transparent;cursor:pointer;color:#111;font:inherit;font-size:13px;}.viewer__angles img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;}.viewer__angles button[aria-pressed=true]{border-bottom-color:#111;}.viewer__underline{display:none;}
+.js-viewer .viewer__main{position:relative;}.js-viewer .viewer__main img{position:absolute;inset:0;}.js-viewer .viewer__main .viewer__incoming{opacity:0;transition:opacity .6s ease;}.js-viewer .viewer__main .viewer__incoming.is-visible{opacity:1;}.js-viewer .viewer__underline{display:block;position:absolute;bottom:8px;height:1px;background:#111;transition:left .18s cubic-bezier(.22,1,.36,1),width .18s cubic-bezier(.22,1,.36,1);}.js-viewer .viewer__angles button[aria-pressed=true]{border-color:transparent;}
+.entry{display:flex;flex-direction:column;gap:0;width:88vw;max-width:520px;margin:0 auto;background:#111;}.entry__card{display:block;aspect-ratio:344/480;border-radius:32px;overflow:hidden;padding:16px;background:var(--product);box-shadow:0 0 60px #1117;text-decoration:none;color:var(--product-dark);}.entry__panel{height:100%;background:var(--product-pale);border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;}.entry__art{height:60%;width:100%;border-radius:50% 50% 0 0 / 30% 30% 0 0;overflow:hidden;}.entry__art img{width:100%;height:100%;object-fit:cover;}.entry__lead{font-size:13px;font-weight:700;background:white;padding:2px 6px;margin-top:20px;}.entry__title{font-size:28px;line-height:1.3;text-align:center;margin-top:12px;}
+.product-cherry{--product:var(--cherry);--product-dark:var(--cherry-dark);--product-pale:#fff0f2;}.product-lemon{--product:var(--lemon);--product-dark:var(--lemon-dark);--product-pale:#fff9d9;}.product-mint{--product:var(--mint);--product-dark:var(--mint-dark);--product-pale:#eaf8f2;}
+.ink-wrap{position:relative;isolation:isolate;--shift:5px;border-radius:999px;margin:16px 5px 5px 0;}.ink-wrap:after{content:'';position:absolute;inset:0;transform:translate(var(--shift),var(--shift));background:var(--ink);border-radius:inherit;z-index:0;pointer-events:none;}.ink-wrap>a,.ink-wrap>button{position:relative;z-index:1;display:flex;width:100%;min-height:70px;border:2px solid var(--ink);border-radius:inherit;align-items:center;justify-content:center;gap:12px;background:var(--pink);color:#111;text-decoration:none;font:inherit;font-size:18px;font-weight:800;transition:transform .15s;cursor:pointer;padding:10px 16px;}.ink-wrap small{display:block;font-size:14px;}.ink-arrow{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;border-radius:50%;background:#111;color:white;font-size:24px;}.store-ink{border-radius:3px;margin-top:24px;}.store-ink>a{min-height:83px;background:#fff;padding:0;gap:0;font-size:16px;}.store-ink span{display:grid;place-items:center;align-self:stretch;width:50%;padding:12px;}.store-ink span+span{background:var(--lemon);}.store-note{font-size:13px;margin-top:14px;}.btn:hover{transform:none;}.buy-card,.status,.feel-photo,.law details{border:2px solid #111;border-radius:4px;box-shadow:none;}.status{background:#f6f6f6;}.feel{background:#f6f6f6;}.feel-photo{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff!important;}.feel-photo small{font-size:13px;}.sticky{display:none;}body{padding-bottom:0;}.hero-actions{display:block;}.hero-actions>.ink-wrap{max-width:400px;}.hero-actions>.btn-line{margin-top:16px;}.buy-card .ink-wrap button{margin:0;}.buy-card .btn{width:100%;}
+footer{background:var(--cherry);}.footer-band{padding:22px 24px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}.footer-band:nth-child(1){background:var(--mint);}.footer-band:nth-child(2){background:var(--lemon);}.footer-band:nth-child(3){background:var(--cherry);}.big-name{font-size:clamp(42px,14vw,190px);padding:12px 0;white-space:normal;width:100%;}.footer-band a{font-weight:700;}section[id]{scroll-margin-top:76px;}
+a:focus-visible,button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid var(--cherry-dark);outline-offset:3px;}.ink-wrap>a:active,.ink-wrap>button:active{transform:translate(var(--shift),var(--shift));}
+@media(hover:hover) and (min-width:768px){.ink-wrap>a:hover,.ink-wrap>button:hover{transform:translate(var(--shift),var(--shift));}}
+@media(max-width:900px){header nav{display:none;}.hero-photo{order:-1;}.hero .shell{padding-top:28px;}.entry{max-width:420px;}}
+@media(max-width:560px){header .shell{padding-left:0;}.logo{font-size:17px;padding:0 10px;}.product-tabs a{width:48px;}.hero h1{font-size:42px;}.entry{width:88vw;}.entry__panel{padding:10px;}.entry__lead{margin-top:12px;}.law dl div{grid-template-columns:1fr;gap:4px;}.price-line{flex-wrap:wrap;}}
+.logo,.logo span,.product-tabs a:first-child,.footer-band:nth-child(3){color:#000;}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* 2回目：色の操作は1か所、紹介は3枚の入口カードに集約する。 */
+.viewer{margin:24px auto 40px;}
+.viewer__colors{max-width:100%;}
+.entry{scroll-margin-top:76px;}
+.entry__card{scroll-margin-top:76px;}
+.shelf .viewer__color-name{color:#111;}
+.hero-actions>.btn-line{box-shadow:none;}
+@media(max-width:560px){
+  .section{padding:56px 0;}
+  .viewer{padding:0;margin-bottom:32px;}
+  .viewer__colors{border-radius:28px;padding:4px 8px;}
+  .feel .shell{gap:20px;}
+  .feel-photo{min-height:220px;}
+  .faq .shell{gap:28px;}
+  .buy .shell{gap:32px;}
+}
 </style>
-<link rel="stylesheet" href="premium_upgrade.css">
 </head>
 <body>
-<div class="portfolio-banner"><span>PORTFOLIO</span>架空の商品販売LPを題材にした制作サンプルです。実在の商品・企業・成果を示すものではありません。</div>
+<div class="sample-bar">和-Node 制作サンプル｜架空の靴下ブランドを題材にした商品販売LPです。ブランド名・価格・在庫・事業者情報はすべて架空で、注文はできません。<a href="/lp-portfolio/">サンプル集へ戻る</a></div>
 
-<section class="hero-ec">
-  <div>
-    <p style="font-weight:900; letter-spacing:0.2em; margin-bottom:10px;">PREMIUM PRODUCT SHOWCASE</p>
-    <h1>感動の使い心地。<br>あなたの毎日を、もっと豊かに。<br>特別価格 ¥4,980！</h1>
-    <p style="margin-top:30px;">厳選された素材と、熟練の職人による確かな品質をお届けします。</p>
-    <a href="#order" class="btn-ec" style="margin-top:40px;">今すぐ注文する</a>
+<header>
+  <div class="shell">
+    <a class="logo en" href="#top">HOP<span>.</span>SOCKS</a>
+    <nav aria-label="ページ内"><a href="#shelf">色を選ぶ</a><a href="#buy">サイズと購入</a><a href="#feel">はき心地</a><a href="#faq">よくある質問</a></nav>
+    <div class="product-tabs" aria-label="定番3色"><a href="#product-cherry" aria-label="チェリーの靴下">●</a><a href="#product-lemon" aria-label="レモンの靴下">●</a><a href="#product-mint" aria-label="ミントの靴下">●</a></div>
   </div>
-</section>
+</header>
 
-<section class="section">
-  <h2 class="sec-h2">こんなお悩みありませんか？</h2>
-  <div style="background:#fefefe; padding:40px; border-radius:20px; border:1px solid #eee;">
-    <p style="margin-bottom:20px;">✅ 毎日使うものだから、もっと品質にこだわりたい</p>
-    <p style="margin-bottom:20px;">✅ 大切な人へのギフト選びに迷っている</p>
-    <p style="margin-bottom:20px;">✅ 手に取るたびに心が躍るような体験がしたい</p>
-  </div>
-</section>
-
-<section class="section" style="background:#fff7f7;">
-  <h2 class="sec-h2">商品のこだわり</h2>
-  <div class="feature-item reveal">
-    <div class="feature-img">📦</div>
-    <div><h3>最高級の素材</h3><p>世界中から厳選された天然素材のみを使用。肌に触れる瞬間の心地よさを追求しました。</p></div>
-  </div>
-  <div class="feature-item reveal" style="direction:rtl;">
-    <div class="feature-img">🔬</div>
-    <div style="direction:ltr;"><h3>独自の技術</h3><p>最新のテクノロジーと伝統的な手法を融合。他にはない耐久性と美しさを両立しています。</p></div>
-  </div>
-  <div class="feature-item reveal">
-    <div class="feature-img">✨</div>
-    <div><h3>安心の品質</h3><p>国内自社工場で一点一点丁寧に検品。末永くご愛用いただけることをお約束します。</p></div>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="sec-h2">ご愛用者の声</h2>
-  <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;">
-    <div style="padding:30px; background:#f9f9f9; border-radius:10px;" class="reveal">
-      <p style="font-weight:700; margin-bottom:10px;">田中 結衣さん（30代）</p>
-      <p>初めて手にした時、その質感の良さに驚きました。毎日の生活が少しだけ特別になった気がします。友人にも勧めたいです！</p>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <div>
+      <p class="en">Everyday colored socks</p>
+      <h1 id="hero-title"><span>今日の気分で、</span><br><span><em>色</em>から</span><span>選ぶ。</span></h1>
+      <p>8色・3サイズの、毎日はく靴下です。服に合わせるのも、あえて外すのも自由。色とサイズを選ぶと、届く日の目安と合計金額がすぐに分かります。</p>
+      <div class="price-line"><strong class="en">1,650円</strong><small>1足（税込）</small></div>
+      <div class="hero-actions"><div class="ink-wrap"><a href="#shelf"><span>色を選ぶ<small>8色から、今日の1足。</small></span><span class="ink-arrow" aria-hidden="true">↗</span></a></div><a class="btn btn-line" href="#terms">送料と返品の条件</a></div>
     </div>
-    <div style="padding:30px; background:#f9f9f9; border-radius:10px;" class="reveal">
-      <p style="font-weight:700; margin-bottom:10px;">佐藤 健一さん（40代）</p>
-      <p>デザインの美しさだけでなく、実用性の高さも兼ね備えているのが素晴らしいですね。長く使い続けたい一品に出会えました。</p>
+    <div class="hero-photo"><div class="hero-products"><a href="#product-cherry"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 正面の写真の置き場">チェリー</a><a href="#product-lemon"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS レモン 正面の写真の置き場">レモン</a><a href="#product-mint"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS ミント 正面の写真の置き場">ミント</a></div></div>
+  </div>
+</section>
+
+<div class="selection-band" aria-live="polite">HOP SOCKS / <span id="bandName">チェリー</span> / EVERYDAY COLOR</div>
+<div class="specs" aria-label="商品の特徴">
+  <div class="shell">
+    <ul>
+      <li><b class="en">8</b><span>色。棚から選べます</span></li>
+      <li><b class="en">3</b><span>サイズ（22〜28cm）</span></li>
+      <li><b class="en">綿 80%</b><span>綿・ナイロン・ポリウレタン</span></li>
+      <li><b>洗濯機OK</b><span>ネットに入れて洗えます</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="section shelf" id="shelf" aria-labelledby="shelf-title">
+  <div class="shell">
+    <p class="kicker en">COLORS</p>
+    <h2 id="shelf-title">棚から、1色選んでください。</h2>
+    <p class="lead">選んだ色が、下の購入の欄に入ります。</p>
+    <div class="viewer" aria-label="色と角度で見る靴下"><figure class="viewer__main"><img id="viewerMain" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 正面"></figure><p class="viewer__color-name" aria-live="polite">チェリー</p><div class="viewer__colors" role="group" aria-label="写真の色"><button type="button" data-color="0" aria-pressed="true" aria-label="チェリー" style="--c:#d93a4a"><span></span></button><button type="button" data-color="1" aria-pressed="false" aria-label="レモン" style="--c:#f2d43d"><span></span></button><button type="button" data-color="2" aria-pressed="false" aria-label="ミント" style="--c:#7fd1b9"><span></span></button><button type="button" data-color="3" aria-pressed="false" aria-label="スカイ" style="--c:#6fb3e8"><span></span></button><button type="button" data-color="4" aria-pressed="false" aria-label="ネイビー" style="--c:#243a73"><span></span></button><button type="button" data-color="5" aria-pressed="false" aria-label="グレー" style="--c:#9a9a9a"><span></span></button><button type="button" data-color="6" aria-pressed="false" aria-label="ブラック" style="--c:#1d1d1d"><span></span></button><button type="button" data-color="7" aria-pressed="false" aria-label="ホワイト" style="--c:#f4f4f4"><span></span></button></div><div class="viewer__angles" role="group" aria-label="写真の角度"><button type="button" data-angle="0" aria-pressed="true" aria-label="正面"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 正面">正面</button><button type="button" data-angle="1" aria-pressed="false" aria-label="横"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 横">横</button><button type="button" data-angle="2" aria-pressed="false" aria-label="後ろ"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 後ろ">後ろ</button><button type="button" data-angle="3" aria-pressed="false" aria-label="編み目"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HOP SOCKS チェリー 編み目">編み目</button><span class="viewer__underline" aria-hidden="true"></span></div></div><nav class="entry" aria-label="定番3色のコレクション"><a class="entry__card product-cherry" id="product-cherry" href="#buy" data-product="0"><div class="entry__panel"><div class="entry__art"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="チェリーの靴下の写真の置き場"></div><p class="entry__lead">毎日はく、定番の1色。</p><h2 class="entry__title">HOP SOCKS<br>チェリー</h2></div></a><a class="entry__card product-lemon" id="product-lemon" href="#buy" data-product="1"><div class="entry__panel"><div class="entry__art"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="レモンの靴下の写真の置き場"></div><p class="entry__lead">毎日はく、定番の1色。</p><h2 class="entry__title">HOP SOCKS<br>レモン</h2></div></a><a class="entry__card product-mint" id="product-mint" href="#buy" data-product="2"><div class="entry__panel"><div class="entry__art"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ミントの靴下の写真の置き場"></div><p class="entry__lead">毎日はく、定番の1色。</p><h2 class="entry__title">HOP SOCKS<br>ミント</h2></div></a></nav>  </div>
+</section>
+
+<section class="section buy" id="buy" aria-labelledby="buy-title">
+  <div class="shell">
+    <div class="buy-card">
+      <a class="cart" href="#buy">カート <b id="cartCount" aria-live="polite">0</b></a>
+      <p class="kicker en">ORDER</p>
+      <h3 id="buy-title">HOP SOCKS <span id="selName">チェリー</span></h3>
+      <div class="field"><p>色<span id="selColorText">チェリー</span></p></div>
+      <div class="field"><p>サイズ</p>
+        <div class="sizes" role="group" aria-label="サイズ">
+          <button type="button" data-size="S" aria-pressed="false">S<small>22–24cm</small></button>
+          <button type="button" data-size="M" aria-pressed="true">M<small>24–26cm</small></button>
+          <button type="button" data-size="L" aria-pressed="false">L<small>26–28cm</small></button>
+        </div>
+      </div>
+      <div class="field"><p>数量</p><div class="qty"><button type="button" id="minus" aria-label="1足減らす">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="plus" aria-label="1足増やす">＋</button></div></div>
+      <dl class="status" aria-live="polite">
+        <div><dt>在庫</dt><dd id="stock">在庫あり</dd></div>
+        <div><dt>届く日の目安</dt><dd id="arrive">注文後2〜4日ごろ（目安）</dd></div>
+        <div><dt>送料</dt><dd id="ship">330円</dd></div>
+      </dl>
+      <div class="total"><span>合計（税込）</span><strong class="en" id="total">1,980円</strong></div>
+      <div class="ink-wrap"><button type="button" id="addCart"><span>カートに入れる<small>制作サンプル・注文できません</small></span><span class="ink-arrow" aria-hidden="true">↗</span></button></div>
+      <p class="toast" id="toast" aria-live="polite"></p>
+    </div>
+    <div class="terms" id="terms">
+      <h3>買う前に、知っておいてほしいこと</h3>
+      <dl>
+        <div><dt>送料</dt><dd>全国一律 330円。合計 4,950円以上で無料。</dd></div>
+        <div><dt>発送</dt><dd>在庫ありは、注文の翌日〜2日以内に発送。取り寄せの色・サイズは7〜10日。</dd></div>
+        <div><dt>返品・交換</dt><dd>未使用で、届いてから8日以内ならお受けします。サイズ・色の交換の送料は当店が負担します。</dd></div>
+        <div><dt>支払い方法</dt><dd>クレジットカード・コンビニ払い・代金引換（手数料 330円）。</dd></div>
+        <div><dt>そのほか</dt><dd>画面の色は、端末によって実物と少し違って見えることがあります。</dd></div>
+      </dl>
+<div class="ink-wrap store-ink"><a href="#buy"><span>HOP SOCKS<br>（架空）</span><span>オンラインストアはこちら</span></a></div><p class="store-note">仮のオンラインストア・1足 1,650円（税込）。このページで選び方を試せます。店頭販売の設定はありません。</p>    </div>
+  </div>
+</section>
+
+<section class="section feel" id="feel" aria-labelledby="feel-title">
+  <div class="shell">
+    <div class="feel-copy">
+      <p class="kicker en">FEEL</p>
+      <h2 id="feel-title">はき口はゆるめ、かかとはしっかり。</h2>
+      <p>足首を締めつけにくいよう、はき口のゴムをゆるめに編んでいます。かかとは厚めの編み目で、靴の中でずれにくくしました。</p>
+    </div>
+    <div class="feel-photo feet" role="img" aria-label="ピンクの靴下をはいて、スニーカーの横に立つ足元の写真の置き場">足元の写真の置き場<small>ピンクの靴下とスニーカー</small></div>
+    <div class="feel-photo knit" role="img" aria-label="靴下のかかとの編み目のアップの写真の置き場">編み目の写真の置き場<small>かかとの編み目のアップ</small></div>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <div><p class="kicker en">FAQ</p><h2 id="faq-title">よくある質問</h2></div>
+    <div>
+      <details open><summary>サイズに迷ったら？</summary><p>足の長さが境目の場合（24cm・26cmなど）は、大きいほうのサイズをおすすめしています。届いてから8日以内なら、未使用のものは交換できます。</p></details>
+      <details open><summary>色落ちはしますか？</summary><p>濃い色は、はじめの数回の洗濯で少し色が出ることがあります。はじめは単独で洗ってください。</p></details>
+      <details open><summary>ギフト用の包装はできますか？</summary><p>1注文につき1つ、無料で包装します。注文の画面でお選びください。</p></details>
+      <details open><summary>在庫が「取り寄せ」の色は、いつ届きますか？</summary><p>注文から7〜10日ほどで発送します。購入の欄に、届く日の目安を表示しています。</p></details>
     </div>
   </div>
 </section>
 
-<section class="section" id="order">
-  <div class="price-box reveal">
-    <h2 style="color:var(--accent);">特別限定価格</h2>
-    <div class="price-val">¥4,980 <span style="font-size:16px; color:#333;">(税込)</span></div>
-    <p>期間限定の特別価格です。この機会をお見逃しなく。</p>
-    <a href="#" class="btn-ec" style="margin-top:30px; width:100%;">ご購入はこちら</a>
-    <p style="font-size:12px; margin-top:20px; color:#999;">※ 在庫が無くなり次第、終了とさせていただきます。</p>
+<section class="law" aria-label="特定商取引法にもとづく表示">
+  <div class="shell">
+    <details open>
+      <summary>特定商取引法にもとづく表示（架空）</summary>
+      <dl>
+        <div><dt>販売事業者</dt><dd>HOP SOCKS（架空）</dd></div>
+        <div><dt>所在地</dt><dd>○○県○○市（架空）</dd></div>
+        <div><dt>連絡先</dt><dd>000-0000-0000（平日 10:00–17:00・架空）</dd></div>
+        <div><dt>販売価格</dt><dd>商品ごとに表示（税込）</dd></div>
+        <div><dt>送料・手数料</dt><dd>上の「買う前に、知っておいてほしいこと」に記載</dd></div>
+        <div><dt>返品</dt><dd>未使用で、到着から8日以内</dd></div>
+      </dl>
+    </details>
   </div>
 </section>
+</main>
 
-<footer style="padding:60px; background:#333; color:#fff; text-align:center;">
-  <p>© 2026 Sample Shop. All Rights Reserved.</p>
-  <p style="margin-top:10px; color:var(--accent); font-weight:900;">和-Node プロデュース</p>
-</footer>
-
-<a href="/works/" style="position:fixed; bottom:20px; left:20px; background:#2c2c2a; color:#fff; padding:10px 20px; border-radius:30px; text-decoration:none; z-index:9999; font-size:14px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.3s;" onmouseover="this.style.background='#d14d3a'" onmouseout="this.style.background='#2c2c2a'">← 制作例・デモに戻る</a>
+<footer><div class="footer-band"><a href="#shelf">色を選ぶ</a><a href="#feel">はき心地</a><a href="#faq">よくある質問</a></div><div class="footer-band"><span>毎日はく、色を楽しむ。</span><a href="/lp-portfolio/">LP制作サンプル集へ戻る</a></div><div class="footer-band"><p class="big-name en" aria-hidden="true">HOP SOCKS</p><span>HOP SOCKS（架空）｜和-Node 制作サンプル</span></div></footer>
+<nav class="sticky" aria-label="購入"><a href="#buy">色とサイズを選んで購入</a></nav>
 
 <script>
-const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function(){
+  // 色・在庫はすべて架空。stock: 0=取り寄せ / 1=在庫あり（S・M・Lの順）
+  var colors=[
+    {id:'cherry',name:'チェリー',c:'#d93a4a',stock:[1,1,1]},
+    {id:'lemon',name:'レモン',c:'#f2d43d',stock:[1,1,0]},
+    {id:'mint',name:'ミント',c:'#7fd1b9',stock:[1,0,1]},
+    {id:'sky',name:'スカイ',c:'#6fb3e8',stock:[1,1,1]},
+    {id:'navy',name:'ネイビー',c:'#243a73',stock:[1,1,1]},
+    {id:'gray',name:'グレー',c:'#9a9a9a',stock:[0,1,1]},
+    {id:'black',name:'ブラック',c:'#1d1d1d',stock:[1,1,1]},
+    {id:'white',name:'ホワイト',c:'#f4f4f4',stock:[1,1,0]}
+  ];
+  var PRICE=1650, SHIP=330, FREE=4950, SIZES=['S','M','L'];
+  var st={color:0,size:1,qty:1}, cart=0;
+  var photoSources=[["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23d93a4a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%81%E3%82%A7%E3%83%AA%E3%83%BC%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f2d43d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%AC%E3%83%A2%E3%83%B3%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%237fd1b9%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9F%E3%83%B3%E3%83%88%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%236fb3e8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B9%E3%82%AB%E3%82%A4%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%236fb3e8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B9%E3%82%AB%E3%82%A4%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%236fb3e8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B9%E3%82%AB%E3%82%A4%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%236fb3e8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B9%E3%82%AB%E3%82%A4%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23243a73%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%8D%E3%82%A4%E3%83%93%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23243a73%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%8D%E3%82%A4%E3%83%93%E3%83%BC%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23243a73%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%8D%E3%82%A4%E3%83%93%E3%83%BC%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23243a73%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%8D%E3%82%A4%E3%83%93%E3%83%BC%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%239a9a9a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B0%E3%83%AC%E3%83%BC%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%239a9a9a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B0%E3%83%AC%E3%83%BC%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%239a9a9a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B0%E3%83%AC%E3%83%BC%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%239a9a9a%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%82%B0%E3%83%AC%E3%83%BC%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%231d1d1d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%231d1d1d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%231d1d1d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%231d1d1d%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"], ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f4f4f4%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%20%2F%20%E6%AD%A3%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f4f4f4%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%20%2F%20%E6%A8%AA%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f4f4f4%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%20%2F%20%E5%BE%8C%E3%82%8D%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cstyle%3E%40media%28max-width%3A200px%29%7Btext%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23f4f4f4%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%22520%22%20height%3D%22520%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3EHOP%20SOCKS%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%20%2F%20%E7%B7%A8%E3%81%BF%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22355%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E%E5%86%99%E7%9C%9F%E3%81%AE%E7%BD%AE%E3%81%8D%E5%A0%B4%3C%2Ftext%3E%3C%2Fsvg%3E"]];
+  var angleNames=["正面", "横", "後ろ", "編み目"];
+  var angle=0, imageToken=0, fadeTimer;
+
+  var mainImage=document.getElementById('viewerMain'), figure=mainImage.parentElement;
+  var requestedSource=mainImage.getAttribute('src');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function updateUnderline(){var b=document.querySelector('[data-angle="'+angle+'"]'), line=document.querySelector('.viewer__underline');line.style.left=b.offsetLeft+'px';line.style.width=b.offsetWidth+'px';}
+  function updateViewer(){
+    var col=colors[st.color], src=photoSources[st.color][angle], alt='HOP SOCKS '+col.name+' '+angleNames[angle];
+    document.querySelector('.viewer__color-name').textContent=col.name;
+    document.getElementById('bandName').textContent=col.name;
+    document.documentElement.style.setProperty('--selected-band',col.c);
+    document.documentElement.style.setProperty('--selected-text',[4,6].indexOf(st.color)>-1?'#fff':'#111');
+    document.querySelectorAll('[data-color]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.color===st.color));});
+    document.querySelectorAll('[data-angle]').forEach(function(b,i){b.setAttribute('aria-pressed',String(i===angle));b.querySelector('img').src=photoSources[st.color][i];b.querySelector('img').alt='HOP SOCKS '+col.name+' '+angleNames[i];});
+    updateUnderline();
+    if(requestedSource===src)return;
+    requestedSource=src;
+    var token=++imageToken;clearTimeout(fadeTimer);
+    var previous=figure.querySelector('.viewer__incoming');if(previous){mainImage.src=previous.src;mainImage.alt=previous.alt;previous.remove();}
+    if(!document.documentElement.classList.contains('js-viewer')||reduced.matches){mainImage.src=src;mainImage.alt=alt;return;}
+    var next=new Image();next.className='viewer__incoming';next.alt=alt;
+    next.onload=function(){if(token!==imageToken)return;figure.appendChild(next);requestAnimationFrame(function(){requestAnimationFrame(function(){if(token!==imageToken)return;next.classList.add('is-visible');fadeTimer=setTimeout(function(){if(token!==imageToken)return;mainImage.src=src;mainImage.alt=alt;next.remove();},620);});});};next.src=src;
+  }
+  document.querySelectorAll('[data-angle]').forEach(function(b){b.addEventListener('click',function(){angle=+b.dataset.angle;updateViewer();});});
+  if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(){document.documentElement.classList.add('js-ready');document.querySelectorAll('.faq details').forEach(function(d){d.open=false;});if(!reduced.matches)document.documentElement.classList.add('js-viewer');updateUnderline();observer.disconnect();});observer.observe(figure);}
+  reduced.addEventListener('change',function(){if(reduced.matches){document.documentElement.classList.remove('js-viewer');imageToken++;clearTimeout(fadeTimer);var next=figure.querySelector('.viewer__incoming');if(next)next.remove();mainImage.src=photoSources[st.color][angle];mainImage.alt='HOP SOCKS '+colors[st.color].name+' '+angleNames[angle];}});
+  window.addEventListener('resize',updateUnderline);
+
+  document.querySelectorAll('[data-color]').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.color);});});
+  document.querySelectorAll('[data-product]').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.product);});});
+  function fmt(n){return n.toLocaleString('ja-JP')+'円';}
+  function day(d){return (d.getMonth()+1)+'月'+d.getDate()+'日';}
+  function render(){
+    updateViewer();
+    var col=colors[st.color], inStock=col.stock[st.size]===1;
+    document.querySelectorAll('.sizes button').forEach(function(b,i){b.setAttribute('aria-pressed',String(i===st.size));});
+    document.getElementById('selName').textContent=col.name+'／'+SIZES[st.size];
+    document.getElementById('selColorText').textContent=col.name;
+    document.getElementById('qty').textContent=st.qty;
+    var stock=document.getElementById('stock');
+    stock.textContent=inStock?'在庫あり':'取り寄せ（7〜10日で発送）';stock.className=inStock?'':'out';
+    var now=new Date(), a=new Date(now), b=new Date(now);
+    a.setDate(now.getDate()+(inStock?2:8)); b.setDate(now.getDate()+(inStock?4:12));
+    document.getElementById('arrive').textContent=day(a)+'〜'+day(b)+'ごろ';
+    var sub=PRICE*st.qty, ship=sub>=FREE?0:SHIP;
+    document.getElementById('ship').textContent=ship?fmt(ship)+'（あと'+fmt(FREE-sub)+'で無料）':'無料';
+    document.getElementById('total').textContent=fmt(sub+ship);
+  }
+  function pick(i){st.color=i;document.getElementById('toast').textContent='';render();}
+  document.querySelectorAll('.sizes button').forEach(function(b,i){b.addEventListener('click',function(){st.size=i;render();});});
+  document.getElementById('minus').addEventListener('click',function(){if(st.qty>1){st.qty--;render();}});
+  document.getElementById('plus').addEventListener('click',function(){if(st.qty<10){st.qty++;render();}});
+  document.getElementById('addCart').addEventListener('click',function(){
+    cart+=st.qty;document.getElementById('cartCount').textContent=cart;
+    document.getElementById('toast').textContent=colors[st.color].name+'（'+SIZES[st.size]+'）を'+st.qty+'足、カートに入れました。制作サンプルのため、注文はできません。';
+  });
+  render();
+})();
 </script>
-<script src="premium_upgrade.js"></script>
 </body>
 </html>
+<!-- 和-Node プロデュース -->

@@ -123,6 +123,15 @@ footer a{color:#fff;}
   .hero h1 span{white-space:normal;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn,.toc a span{transition:none;}}
+
+/* 設計の型：既存の節を置換。黄色は灯りの帯と番号に限定する。 */
+.band{position:relative;padding:155px 0 60px}.sec__en{position:absolute;left:20px;top:10px;margin:0;font:italic 400 38px/1.3 Georgia,serif;color:#667281}.band--navy .sec__en{color:#fff}.band h2{font-size:31px;line-height:1.5;letter-spacing:.02em}.band>.shell{width:calc(100% - 40px);max-width:1120px}
+.features__head{height:48px;display:grid;place-items:center;background:var(--nezu);color:#fff;font-size:16px;margin-top:24px}.features{list-style:none;background:#f5f7f9}.features li{border-top:1px solid var(--nezu)}.features a{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 24px;text-decoration:none;transition:background-color .3s;font-size:14px;font-weight:700;line-height:1.4}.features__num{font-size:32px;line-height:1;transform:translateY(4px);color:var(--nezu)}.features a:hover,.features a:focus-visible{background:#e8ecf0}.features a:focus-visible{outline:2px solid var(--nezu);outline-offset:-2px}.biz-list{display:block;margin:0}.biz{position:relative;display:grid;grid-template-columns:30% 1fr;border:0;border-radius:0;border-bottom:1px solid var(--nezu);overflow:visible;padding:24px 62px 24px 0;scroll-margin-top:16px}.biz figure{border:0;aspect-ratio:1;align-self:center}.biz-body{padding:8px 12px}.biz-body h3{font-size:18px}.biz-body p{font-size:14px}.features__point{position:absolute;right:0;top:64px;width:54px;height:70px;background:var(--nezu);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.features__point span:first-child{font-size:12px}.features__point span:last-child{font-size:32px;line-height:1.1;color:var(--yellow)}
+.promise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}.promise{border:0;padding:0}.promise:last-child{grid-column:1/-1;border-top:1px solid #8693a3;padding-top:20px}.promise b{color:#fff}.person{position:relative;width:100%;max-width:360px;margin:0 0 20px;padding-bottom:70px;container-type:inline-size}.person__photo{width:72%;aspect-ratio:6/7;border-radius:16px;background:#dfe4ea;color:var(--nezu);display:grid;place-items:center;font-size:12px}.person__tag{position:absolute;left:46%;right:0;top:calc(100cqw * .72 * 7 / 6 * .77);background:#fff;border-radius:10px;padding:12px 16px 12px 32px;color:var(--nezu);font-size:12px;line-height:1.5}.person__tag strong{display:block;font-size:16px;white-space:nowrap}.person__tag>span:last-child{color:#5f6b7a}.person__dept{display:block;position:relative;font-weight:700;margin-bottom:6px;letter-spacing:.05em}.person__dept:before{content:'';position:absolute;left:-18px;top:5px;width:8px;height:8px;background:var(--nezu);border-radius:50%}
+.peek{position:relative;min-height:600px;background:var(--nezu)}.peek__window{position:absolute;inset:0;clip-path:inset(0);z-index:0}.peek__photo{position:fixed;inset:0;background:#34455a url('images/hero_corporate.webp') center/cover}.peek__photo:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.7)}.peek__body{position:relative;z-index:1;padding:80px 20px;text-align:center;color:#fff}.peek__body h2{font-size:24px}.peek__body p{font-size:16px;line-height:1.75;margin:24px 0}.peek__body .btn{background:var(--yellow);color:var(--nezu);border-color:var(--yellow)}
+.logo i:after{background:#fff;box-shadow:0 8px 0 -3px #fff}.btn-yellow{background:var(--nezu);border-color:var(--nezu);color:#fff}.btn-yellow:hover{background:#5c6b7d;border-color:#5c6b7d}header nav a:hover{text-decoration-color:var(--nezu)}.hero h1 mark{background:none}.toc a.is-current i{background:var(--nezu)}.band--yellow{background:#f5f7f9}a:focus-visible,button:focus-visible{outline-color:var(--nezu)}.band--navy a:focus-visible,.peek a:focus-visible{outline-color:#fff}
+@media(max-width:700px){.promise-grid{grid-template-columns:1fr}.person{max-width:360px}.biz{grid-template-columns:28% 1fr;padding-right:58px}.biz-body{padding:8px}.biz-body h3{font-size:17px}.biz-body p{line-height:1.65}.profile{gap:24px;margin-top:28px}.cta-grid{margin-top:28px;gap:16px}.cta-card{padding:22px}.band{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -162,34 +171,36 @@ footer a{color:#fff;}
 </section>
 
 <section class="band band--white" id="business" aria-labelledby="business-title">
+  <p class="sec__en" aria-hidden="true">Business</p>
   <div class="shell">
-    <p class="kicker">BUSINESS</p>
     <h2 id="business-title">町の、この一角で働いています。</h2>
     <p class="lead">新しくつくる工事から、毎年の点検、急な故障の対応まで。同じ担当が続けて見るので、建物ごとの事情を覚えています。</p>
+    <h3 class="features__head">灯和設備の仕事</h3><ol class="features"><li><a href="#business-1"><span class="features__num" aria-hidden="true">01</span><span>電気工事</span></a></li><li><a href="#business-2"><span class="features__num" aria-hidden="true">02</span><span>空調工事</span></a></li><li><a href="#business-3"><span class="features__num" aria-hidden="true">03</span><span>給排水工事</span></a></li><li><a href="#business-4"><span class="features__num" aria-hidden="true">04</span><span>点検と保守の契約</span></a></li></ol>
     <div class="biz-list">
-      <article class="biz"><figure><img src="images/corporate/scene-electric.svg" alt="電柱と分電盤を確かめる作業員のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><b>電気</b><h3>電気工事</h3><p>照明・コンセントの増設から、分電盤の交換、店舗の電気設備まで。</p></div></article>
-      <article class="biz"><figure><img src="images/corporate/scene-aircon.svg" alt="空調の室内機と室外機を整える作業員のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><b>空調</b><h3>空調工事</h3><p>エアコンの入れ替え、教室や店舗の業務用空調の工事と分解洗浄。</p></div></article>
-      <article class="biz"><figure><img src="images/corporate/scene-water.svg" alt="床下の配管と継手のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><b>水まわり</b><h3>給排水工事</h3><p>台所・浴室・トイレの配管工事、水漏れの調査と修理。</p></div></article>
-      <article class="biz"><figure><img src="images/corporate/scene-maintenance.svg" alt="事務所の前に停まる作業車と点検表のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><b>保守</b><h3>点検と保守の契約</h3><p>年ごとの点検の計画、記録の共有、故障時の優先対応。</p></div></article>
+      <section class="biz" id="business-1" aria-label="電気工事"><div class="features__point"><span>Point</span><span>01</span></div><figure><img src="images/corporate/scene-electric.svg" alt="電柱と分電盤を確かめる作業員のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><h3>電気工事</h3><p>照明・コンセントの増設から、分電盤の交換、店舗の電気設備まで。</p></div></section>
+      <section class="biz" id="business-2" aria-label="空調工事"><div class="features__point"><span>Point</span><span>02</span></div><figure><img src="images/corporate/scene-aircon.svg" alt="空調の室内機と室外機を整える作業員のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><h3>空調工事</h3><p>エアコンの入れ替え、教室や店舗の業務用空調の工事と分解洗浄。</p></div></section>
+      <section class="biz" id="business-3" aria-label="給排水工事"><div class="features__point"><span>Point</span><span>03</span></div><figure><img src="images/corporate/scene-water.svg" alt="床下の配管と継手のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><h3>給排水工事</h3><p>台所・浴室・トイレの配管工事、水漏れの調査と修理。</p></div></section>
+      <section class="biz" id="business-4" aria-label="点検と保守の契約"><div class="features__point"><span>Point</span><span>04</span></div><figure><img src="images/corporate/scene-maintenance.svg" alt="事務所の前に停まる作業車と点検表のイラスト" width="600" height="420" loading="lazy"></figure><div class="biz-body"><h3>点検と保守の契約</h3><p>年ごとの点検の計画、記録の共有、故障時の優先対応。</p></div></section>
     </div>
   </div>
 </section>
 
 <section class="band band--navy" id="promise" aria-labelledby="promise-title">
+  <p class="sec__en" aria-hidden="true">Promise</p>
   <div class="shell">
-    <p class="kicker">OUR PROMISE</p>
     <h2 id="promise-title">止まって困るものを、止めないために。</h2>
     <div class="promise-grid">
-      <article class="promise"><b>1</b><h3>見積りは、現地を見てから</h3><p>写真だけで決めず、建物と使い方を確かめてから内容と金額をお伝えします。</p></article>
-      <article class="promise"><b>2</b><h3>工事のあとも、同じ担当が</h3><p>工事をした担当が点検にも伺い、建物ごとの記録を残します。</p></article>
+      <article class="promise"><figure class="person"><div class="person__photo" role="img" aria-label="田中 灯の人物写真の置き場">人物写真の置き場</div><figcaption class="person__tag"><span class="person__dept">工事部（架空）</span><strong>田中 灯</strong><span>Akari Tanaka</span></figcaption></figure><h3>見積りは、現地を見てから</h3><p>写真だけで決めず、建物と使い方を確かめてから内容と金額をお伝えします。</p></article>
+      <article class="promise"><figure class="person"><div class="person__photo" role="img" aria-label="森 直人の人物写真の置き場">人物写真の置き場</div><figcaption class="person__tag"><span class="person__dept">保守部（架空）</span><strong>森 直人</strong><span>Naoto Mori</span></figcaption></figure><h3>工事のあとも、同じ担当が</h3><p>工事をした担当が点検にも伺い、建物ごとの記録を残します。</p></article>
       <article class="promise"><b>3</b><h3>急ぎの連絡は、その日のうちに</h3><p>故障の連絡には、まず電話で状況をお聞きし、対応の目安をお伝えします。</p></article>
     </div>
   </div>
 </section>
 
+<section class="peek" aria-labelledby="peek-title"><div class="peek__window" aria-hidden="true"><div class="peek__photo"></div></div><div class="peek__body"><h2 id="peek-title">灯りを絶やさない。</h2><p>工事のあとも、同じ担当が。<br>建物ごとの記録を、次の点検へつなぎます。</p><a class="btn" href="#contact">工事・点検のご相談</a></div></section>
 <section class="band band--pale" id="company" aria-labelledby="company-title">
+  <p class="sec__en" aria-hidden="true">Company</p>
   <div class="shell">
-    <p class="kicker">COMPANY</p>
     <h2 id="company-title">会社概要</h2>
     <div class="profile">
       <table>
@@ -205,8 +216,8 @@ footer a{color:#fff;}
 </section>
 
 <section class="band band--yellow" id="contact" aria-labelledby="contact-title">
+  <p class="sec__en" aria-hidden="true">Contact</p>
   <div class="shell">
-    <p class="kicker">RECRUIT ／ CONTACT</p>
     <h2 id="contact-title">一緒に町を支える人、ご相談のある方へ。</h2>
     <div class="cta-grid">
       <article class="cta-card"><h3>採用情報</h3><p>未経験から資格を取って働く人もいます。現場の見学もできます（架空）。</p><a class="btn btn-line" href="#">募集の内容を見る</a></article>
