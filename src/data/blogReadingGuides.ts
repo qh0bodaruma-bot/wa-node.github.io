@@ -21,6 +21,11 @@ interface ReadingGuide {
 }
 
 export const blogReadingGuides: Record<string, ReadingGuide> = {
+  nvos2_fyx6t: {
+    topic: 'operations',
+    audience: '休業中もLINEで問い合わせを受け付ける事業者へ',
+    points: ['休業案内に、担当者が確認を始める日を書きます。', '休業中の問い合わせが、連携先で未対応に残ることを確認します。', '営業再開後に誰がどの一覧を確認するか、休業前に決めます。'],
+  },
   ypmdlroe3x: {
     topic: 'operations',
     audience: 'LINE連携の導入・改修を受け入れる方へ',
