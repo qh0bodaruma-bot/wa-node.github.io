@@ -1,5 +1,4 @@
 ---
-import { existsSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   createBreadcrumbSchema,
@@ -29,7 +28,9 @@ const courses = [
 // 写真は Codex で生成（仕様：output/portfolio-renewal/20261217_講座販売サイト_写真の仕様とプロンプト_V01.md）
 const photo = (name: string) => {
  const source = `/images/demos/learnory/${name}.webp`;
- if(existsSync(`public${source}`)) return source;
+ // 写真を public/images/demos/learnory/ に置いたら、その名前を photoFiles に足す（本番のビルドでは node:fs を使えない）
+ const photoFiles = new Set<string>([]);
+ if (photoFiles.has(name)) return source;
  const labels: Record<string,string> = { 'hero-desk':'学びの机', 'hero-hands':'ノートを書く手元', classroom:'教室', instructor:'講師の手元', schedule:'講義' };
  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#e6eaf0"/><title>${labels[name] || name}｜写真の置き場</title></svg>`)}`;
 };
