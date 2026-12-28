@@ -3,6 +3,7 @@ import DeliveryChecks from '../components/DeliveryChecks.astro';
 import MaterialIcon from '../components/MaterialIcon.astro';
 import StepTimeline from '../components/StepTimeline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/career-line.css';
 // 見出し用の明朝体（Shippori Mincho）を他ページと同じく読み込む
 import '../styles/service-pages.css';
 import '../styles/japanese-page-intros.css';
@@ -105,14 +106,14 @@ const structuredData = [
 
         <div class="career-box" id="experience">
           <h3>これまでの経歴</h3>
-          <ol class="career-list">
-            <li><span class="career-year">1999〜2004</span><p>飲食店の店長・フランチャイズ店舗のマネジメント。スタッフの人事管理を担当。2002年に産業カウンセラーの資格を取得。</p></li>
-            <li><span class="career-year">2004</span><p>製造業の現場で、UNIXサーバーの稼働監視とシステム運用。</p></li>
-            <li><span class="career-year">2004〜2008</span><p>飲食店向けPOSシステムの保守・修理（MS-DOS／Windows XP）と、店舗のLAN配線工事。</p></li>
-            <li><span class="career-year">2008〜2010</span><p>リユースショップ運営会社で社内のIT・業務改善を担当。小型PCとリモート操作ソフトで独自のモバイル端末をつくり、現場の作業時間を約半分にしました。Accessによる売上データの集約、サーバーの導入・保守も担当。</p></li>
-            <li><span class="career-year">2010〜2024</span><p>個人で、Web制作やシステム関連の案件を請け負う。</p></li>
-            <li><span class="career-year">2024〜2025</span><p>IT・Webサービス運営会社で、BubbleとGoogleスプレッドシートによるデータ管理システムの運用、WordPressメディアの運営を担当。</p></li>
-            <li><span class="career-year">2026</span><p>和-Nodeを開業。業務改善・ICT活用、LINE連携・アプリ開発に取り組む。</p></li>
+          <ol class="career-list" data-flow-trace data-flow-draw="260">
+            <li data-flow-step><span class="career-year">1999〜2004</span><p>飲食店の店長・フランチャイズ店舗のマネジメント。スタッフの人事管理を担当。2002年に産業カウンセラーの資格を取得。</p></li>
+            <li data-flow-step><span class="career-year">2004</span><p>製造業の現場で、UNIXサーバーの稼働監視とシステム運用。</p></li>
+            <li data-flow-step><span class="career-year">2004〜2008</span><p>飲食店向けPOSシステムの保守・修理（MS-DOS／Windows XP）と、店舗のLAN配線工事。</p></li>
+            <li data-flow-step><span class="career-year">2008〜2010</span><p>リユースショップ運営会社で社内のIT・業務改善を担当。小型PCとリモート操作ソフトで独自のモバイル端末をつくり、現場の作業時間を約半分にしました。Accessによる売上データの集約、サーバーの導入・保守も担当。</p></li>
+            <li data-flow-step><span class="career-year">2010〜2024</span><p>個人で、Web制作やシステム関連の案件を請け負う。</p></li>
+            <li data-flow-step><span class="career-year">2024〜2025</span><p>IT・Webサービス運営会社で、BubbleとGoogleスプレッドシートによるデータ管理システムの運用、WordPressメディアの運営を担当。</p></li>
+            <li data-flow-step><span class="career-year">2026</span><p>和-Nodeを開業。業務改善・ICT活用、LINE連携・アプリ開発に取り組む。</p></li>
           </ol>
         </div>
 

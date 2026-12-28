@@ -38,6 +38,7 @@ const structuredData = createBlogPostingSchema({
 <BaseLayout noindex={OFF_TOPIC_POSTS.includes(slug)} title={`${displayTitle}｜和-Node コラム`} description={description} image={post.eyecatch?.url} structuredData={structuredData}>
   <main id="main">
   <article class="post-single">
+    <div class="reading-progress" aria-hidden="true"></div>
     <div class="post-header">
       <div class="container-narrow">
         <div class="post-meta">
@@ -118,6 +119,19 @@ const structuredData = createBlogPostingSchema({
   .article-layout{max-width:1160px;margin:0 auto}.article-reading{min-width:0}.content-wrap :global(h2),.content-wrap :global(h3){scroll-margin-top:35px}
   @media(min-width:1100px){.article-layout.has-toc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}}
   .post-single { padding-bottom: 0; }
+
+  /* 読了線：本文（記事の末尾の案内を除く）をどこまで読んだかを、画面の上端の線で示す。
+     スクロール位置に連動するCSSだけで動かし、使えないブラウザと、動きを減らす設定では出さない */
+  .reading-progress { display: none; }
+  @supports (animation-timeline: view()) and (timeline-scope: --a) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .post-single { timeline-scope: --article-body; }
+      .post-body { view-timeline: --article-body block; }
+      .reading-progress { display: block; position: fixed; inset: 0 0 auto; z-index: 1001; height: 4px; background: var(--trust, #0f4c5c); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; animation: reading-progress linear both; animation-timeline: --article-body; animation-range: contain; }
+      :global(html[data-motion="reduce"]) .reading-progress { display: none; }
+    }
+  }
+  @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .container-narrow { max-width: 800px; margin: 0 auto; padding: 0 20px; }
   
   .post-header { padding: 100px 0 40px; text-align: center; }

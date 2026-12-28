@@ -1,0 +1,48 @@
+/*
+  和-Nodeについて（日英仏）の経歴：年の並びを1本の線でつなぐ。
+  画面に入った順に、線が次の年へ届いて丸が点灯する（scripts/flow-trace.ts）。隠すのは線と丸の色だけで、文字は常に表示する。
+  最後の行（和-Nodeの開業）だけ、丸を朱色にして現在地を示す。
+*/
+#main .career-list li {
+  --career-dot: var(--trust, #0f4c5c);
+  position: relative;
+  padding-left: 30px;
+}
+#main .career-list li:last-child { --career-dot: #c7352f; }
+
+/* 丸と線の中心は、年の1行目の中央にそろえる */
+#main .career-list li::before,
+#main .career-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(14px + .9em);
+}
+#main .career-list li::before {
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--career-dot);
+  border-radius: 50%;
+  background: var(--career-dot);
+  transform: translateY(-50%);
+}
+#main .career-list li:not(:last-child)::after {
+  left: 5px;
+  bottom: calc(-15px - .9em);
+  width: 2px;
+  background: var(--trust, #0f4c5c);
+}
+
+@media screen {
+  #main .career-list.is-armed li::before { transition: background-color var(--motion-feedback, 180ms) ease-out; }
+  #main .career-list.is-armed li:not(.is-lit)::before { background: #fff; }
+  #main .career-list.is-armed li.is-lit::before { animation: career-arrive 320ms var(--motion-ease, ease-out) 1; }
+  #main .career-list.is-armed li:not(:last-child)::after { clip-path: inset(0 0 100% 0); transition: clip-path var(--flow-draw, 260ms) cubic-bezier(.4, 0, .2, 1); }
+  #main .career-list.is-armed li.is-linked:not(:last-child)::after { clip-path: inset(0); }
+}
+@keyframes career-arrive {
+  0% { transform: translateY(-50%) scale(.9); }
+  45% { transform: translateY(-50%) scale(1.35); }
+  100% { transform: translateY(-50%); }
+}

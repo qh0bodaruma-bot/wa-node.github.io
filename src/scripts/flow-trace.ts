@@ -5,7 +5,7 @@
 
 import { isReducedMotion, onReducedMotionChange } from './motion-pref';
 
-/** 線が次の手順に届くまでの時間（ミリ秒）。CSS の --flow-draw と合わせる */
+/** 線が次の手順に届くまでの時間（ミリ秒）。図の data-flow-draw で変えられる。CSS には --flow-draw で渡す */
 const DRAW_MS = 420;
 /** 点灯してから、次の線を引き始めるまでの間 */
 const HOLD_MS = 120;
@@ -20,6 +20,7 @@ function traceFigure(figure: HTMLElement): () => void {
   // すでに通り過ぎた位置から表示した場合は、完成した図のままにする
   if (figure.getBoundingClientRect().bottom < 0) return () => {};
 
+  const drawMs = Number(figure.dataset.flowDraw) || DRAW_MS;
   const timers = new Set<number>();
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms);
@@ -30,7 +31,7 @@ function traceFigure(figure: HTMLElement): () => void {
   let busy = false;
   let delivered = false;
 
-  figure.style.setProperty('--flow-draw', `${DRAW_MS}ms`);
+  figure.style.setProperty('--flow-draw', `${drawMs}ms`);
   figure.classList.add('is-armed');
 
   function finish() {
@@ -55,7 +56,7 @@ function traceFigure(figure: HTMLElement): () => void {
     if (next === 0) { light(); return; }
     steps[next - 1].classList.add('is-linked');
     links[next - 1]?.classList.add('is-drawn');
-    later(light, DRAW_MS);
+    later(light, drawMs);
   }
 
   const io = new IntersectionObserver((entries) => {
