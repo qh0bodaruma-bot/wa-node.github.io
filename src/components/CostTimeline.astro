@@ -36,7 +36,7 @@ const c = {
   },
 }[lang];
 ---
-<figure class="cost-timeline" aria-label={c.label}>
+<figure class="cost-timeline" data-flow-trace aria-label={c.label}>
   <div class="ct-grid">
     <div class="ct-axis" aria-hidden="true">
       <span class="ct-phase">{c.phases[0]}</span>
@@ -45,7 +45,7 @@ const c = {
     </div>
     <ul class="ct-lanes">
       {c.lanes.map((lane) => (
-        <li class={`ct-lane ct-${lane.kind}`}>
+        <li class={`ct-lane ct-${lane.kind}`} data-flow-step>
           <div class="ct-lane-name"><div class="ct-picture"><ExplanationIllustration name={`cost-${lane.kind}`} /></div>{lane.lane}</div>
           <div class="ct-bar">
             <p class="ct-when">{lane.when}</p>
@@ -89,5 +89,15 @@ const c = {
     .ct-service .ct-bar { grid-column: 2 / 4; }
     .ct-care .ct-bar { grid-column: 3; margin-left: 6px; }
     .ct-bar .ct-when { display: none; }
+  }
+
+  /* 画面に入った順に、帯が時期の向き（左から右）へ伸びる（scripts/flow-trace.ts）。伸びるのは帯の色と枠だけで、文字は常に表示する */
+  @media screen {
+    .is-armed .ct-bar { position: relative; isolation: isolate; background: none; border-color: transparent; }
+    .is-armed .ct-bar::before { content: ""; position: absolute; inset: -1px -1px -1px -4px; z-index: -1; border-radius: 8px; clip-path: inset(0 100% 0 0); transition: clip-path 560ms cubic-bezier(.4, 0, .2, 1); }
+    .is-armed .ct-build .ct-bar::before { background: #dfeae6; border: 1px solid #b9cfc8; border-left: 4px solid var(--deep); }
+    .is-armed .ct-service .ct-bar::before { background: repeating-linear-gradient(135deg, #f6efe0 0 10px, #efe4cc 10px 20px); border: 1px solid #dccaa2; border-left: 4px solid var(--gold-muted, #8c6b1f); }
+    .is-armed .ct-care .ct-bar::before { inset: -2px; background: #fffefa; border: 2px dashed #b9cfc8; }
+    .is-armed .ct-lane.is-lit .ct-bar::before { clip-path: inset(0); }
   }
 </style>
