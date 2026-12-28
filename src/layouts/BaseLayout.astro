@@ -157,6 +157,7 @@ const getLocalizedHref = (l: string) => {
       document.addEventListener('astro:after-swap', markRevealReady);
 
       let revealObserver = null;
+      let revealSafety = 0;
       function markHeadingRevealTargets() {
         document.querySelectorAll('.section-title, .issues-head').forEach((element) => {
           if (!element.closest('[data-reveal="off"]')) {
@@ -186,7 +187,15 @@ const getLocalizedHref = (l: string) => {
         markHeadingRevealTargets();
         markCardRevealTargets();
 
+        // 監視が一度も動かない環境では、2.5秒後にすべて表示する（内容が見えないまま残るのを防ぐ）
+        let delivered = false;
+        clearTimeout(revealSafety);
+        revealSafety = setTimeout(() => {
+          if (!delivered) document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        }, 2500);
+
         revealObserver = new IntersectionObserver((entries) => {
+          delivered = true;
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('active');
@@ -239,6 +248,8 @@ const getLocalizedHref = (l: string) => {
       import '../scripts/site-analytics';
       import { initMotion, watchReducedMotion } from '../scripts/motion';
       import { initCtaCue } from '../scripts/cta-cue';
+      import { initFlowTrace } from '../scripts/flow-trace';
+      import { initSwimlaneLinks } from '../scripts/swimlane-links';
       function initSkipLink() {
         const skip = document.querySelector<HTMLAnchorElement>('.skip-link');
         if (!skip || skip.dataset.initialized) return;
@@ -257,12 +268,21 @@ const getLocalizedHref = (l: string) => {
       watchReducedMotion();
       let disposeMotion: (() => void) | null = null;
       let disposeCtaCue: (() => void) | null = null;
+      let disposeFlow: (() => void) | null = null;
       function runMotion() {
         disposeMotion?.();
         disposeMotion = initMotion(document);
         disposeCtaCue?.();
         disposeCtaCue = initCtaCue(document);
       }
+      // 図の動きは、初回表示でも astro:page-load だけで始める（二重に始めて途中から再生し直すのを防ぐ）
+      document.addEventListener('astro:page-load', () => {
+        disposeFlow?.();
+        const stopLinks = initSwimlaneLinks(document);
+        const stopTrace = initFlowTrace(document);
+        disposeFlow = () => { stopTrace(); stopLinks(); };
+      });
+      document.addEventListener('astro:before-swap', () => { disposeFlow?.(); disposeFlow = null; });
       document.addEventListener('DOMContentLoaded', runMotion);
       document.addEventListener('astro:page-load', runMotion);
       document.addEventListener('astro:before-swap', () => { disposeMotion?.(); disposeMotion = null; disposeCtaCue?.(); disposeCtaCue = null; });

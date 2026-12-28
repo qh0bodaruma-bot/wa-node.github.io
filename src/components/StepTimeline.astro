@@ -17,11 +17,11 @@ const pictures = illustrations === 'contact'
   ? ['contact-send', 'contact-reply', 'contact-talk', 'contact-propose', 'contact-start']
   : illustrations === 'pricing' ? ['pricing-talk', 'pricing-scope', 'pricing-quote', 'pricing-start'] : [];
 ---
-<figure class="step-timeline" style={`--steps:${steps.length}`} aria-label={label}>
+<figure class="step-timeline" data-flow-trace style={`--steps:${steps.length}`} aria-label={label}>
   {bracket && <figcaption class="st-bracket"><span style={`grid-column:${bracket.from + 1} / ${bracket.to + 2}`}>{bracket.label}</span></figcaption>}
   <ol class="st-list">
     {steps.map((step, i) => (
-      <li class:list={['st-step', { 'is-optional': step.optional, 'is-bracketed': inBracket(i), 'next-optional': steps[i + 1]?.optional, 'bracket-end': bracket && i === bracket.to }]}>
+      <li class:list={['st-step', { 'is-optional': step.optional, 'is-bracketed': inBracket(i), 'next-optional': steps[i + 1]?.optional, 'bracket-end': bracket && i === bracket.to }]} data-flow-step>
         <span class="st-node" aria-hidden="true"><MaterialIcon name={step.icon} /></span>
         <div class="st-body">
           {pictures[i] && <div class="st-picture"><ExplanationIllustration name={pictures[i]} /></div>}
@@ -73,4 +73,18 @@ const pictures = illustrations === 'contact'
     .is-bracketed .st-body { padding: 0; }
     .st-body h3 { margin-top: 0; }
   }
+
+  /* 画面に入った順に、線が次の丸へ届いて点灯する（scripts/flow-trace.ts）。隠すのは線と丸の色だけ */
+  @media screen {
+    .is-armed .st-node { transition: background-color var(--motion-feedback, 180ms) ease-out, color var(--motion-feedback, 180ms) ease-out; box-shadow: inset 0 0 0 2px var(--deep); }
+    .is-armed .st-step:not(.is-lit) .st-node { background: #fff; color: var(--deep); }
+    .is-armed .is-optional .st-node { box-shadow: none; }
+    .is-armed .st-step.is-lit .st-node { animation: st-arrive 320ms var(--motion-ease, ease-out) 1; }
+    .is-armed .st-step:not(:last-child)::after { clip-path: inset(0 0 100% 0); transition: clip-path var(--flow-draw, 420ms) cubic-bezier(.4, 0, .2, 1); }
+    @container (min-width: 720px) {
+      .is-armed .st-step:not(:last-child)::after { clip-path: inset(0 100% 0 0); }
+    }
+    .is-armed .st-step.is-linked:not(:last-child)::after { clip-path: inset(0); }
+  }
+  @keyframes st-arrive { 0% { transform: scale(.92); } 45% { transform: scale(1.1); } 100% { transform: none; } }
 </style>

@@ -48,8 +48,15 @@ export function initMotion(root: ParentNode = document): () => void {
   already.forEach((el) => el.classList.add('is-visible'));
   if (!pending.length) return () => {};
 
+  // 監視が一度も動かない環境では、2.5秒後にすべて表示する（内容が見えないまま残るのを防ぐ）
+  let delivered = false;
+  const safety = window.setTimeout(() => {
+    if (!delivered) pending.forEach((el) => el.classList.add('is-visible'));
+  }, 2500);
+
   const io = new IntersectionObserver(
     (entries) => {
+      delivered = true;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
@@ -62,7 +69,7 @@ export function initMotion(root: ParentNode = document): () => void {
   );
 
   pending.forEach((el) => io.observe(el));
-  return () => io.disconnect();
+  return () => { clearTimeout(safety); io.disconnect(); };
 }
 
 // ページ内で1つだけ保持するべきグローバル監視。端末の設定・サイト上の切替のどちらかで控えめになった時点で登場演出をcancelする。

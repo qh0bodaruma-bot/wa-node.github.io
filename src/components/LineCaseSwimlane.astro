@@ -21,7 +21,7 @@ const firstStaff = steps.findIndex((s) => s.lane === 'staff');
   <div class="container">
     <h2>問い合わせから対応まで、<br />誰が何をするか。</h2>
     <p class="swimlane-lead">自動で進める部分と、担当者が判断する部分を分けることで、対応漏れと誤登録の両方を防ぎやすくします。</p>
-    <figure class="swimlane" aria-label={`LINEから${config.vendorName}までの流れと役割分担`} style={`--steps:${steps.length}`}>
+    <figure class="swimlane" data-flow-trace aria-label={`LINEから${config.vendorName}までの流れと役割分担`} style={`--steps:${steps.length}`}>
       <div class="sl-grid">
         {laneOrder.map((key, row) => (
           <div class={`sl-lane sl-lane-${key}`} style={`--row:${row + 1}`} aria-hidden="true">
@@ -31,7 +31,7 @@ const firstStaff = steps.findIndex((s) => s.lane === 'staff');
         ))}
         <ol class="sl-steps">
           {steps.map((s, i) => (
-            <li class={`sl-step sl-step-${s.lane}`} style={`--row:${laneOrder.indexOf(s.lane) + 1};--col:${i + 2}`}>
+            <li class={`sl-step sl-step-${s.lane}`} data-flow-step style={`--row:${laneOrder.indexOf(s.lane) + 1};--col:${i + 2}`}>
               <p class="sl-who"><MaterialIcon name={lanes[s.lane].icon} />{lanes[s.lane].label}</p>
               <span class="sl-num">{s.step}</span>
               <h3>{s.title}</h3>
@@ -45,6 +45,10 @@ const firstStaff = steps.findIndex((s) => s.lane === 'staff');
             </li>
           ))}
         </ol>
+        {/* 次の手順へ渡す線。位置は scripts/swimlane-links.ts が測って入れる */}
+        <svg class="sl-links" aria-hidden="true" focusable="false">
+          {steps.slice(1).map(() => <g><path class="sl-link" pathLength="1" /><path class="sl-head" /><path class="sl-packet" pathLength="1" /></g>)}
+        </svg>
       </div>
     </figure>
   </div>
@@ -55,7 +59,7 @@ const firstStaff = steps.findIndex((s) => s.lane === 'staff');
   .swimlane-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; color: var(--text-deep); margin-bottom: 14px; line-height: 1.4; }
   .swimlane-lead { color: #555; line-height: 1.9; max-width: 46em; margin: 0 0 28px; }
   .swimlane { container-type: inline-size; margin: 0; }
-  .sl-lane { display: none; }
+  .sl-lane, .sl-links { display: none; }
   .sl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 
   /* 縦並び（既定）：各手順に、誰の作業かを色付きの札で示す */
@@ -97,6 +101,28 @@ const firstStaff = steps.findIndex((s) => s.lane === 'staff');
     .sl-step-staff { border-top-color: #b07d2b; }
     .sl-who { display: none; }
     .sl-step:not(:last-child)::after { left: auto; right: -17px; top: 50%; bottom: auto; width: 16px; height: 16px; background: none; border-top: 2px solid var(--trust, #0f4c5c); border-right: 2px solid var(--trust, #0f4c5c); transform: translateY(-50%) rotate(45deg) scale(.6); }
+    /* 線を引けたときは、小さな矢印の代わりに、次の枠まで届く線を見せる */
+    .sl-links { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .has-links .sl-step:not(:last-child)::after { display: none; }
   }
   }
+  .sl-links path { fill: none; stroke: var(--trust, #0f4c5c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sl-links .sl-packet { display: none; }
+
+  /* 画面に入った順に、受け渡しの線が届いて次の手順が点灯する（scripts/flow-trace.ts）。隠すのは線と枠の色だけ */
+  @media screen {
+    .is-armed .sl-step { transition: border-color var(--motion-feedback, 180ms) ease-out; }
+    .is-armed .sl-step:not(.is-lit) { border-color: #cfd8d8; }
+    .is-armed .sl-step.is-lit { animation: sl-arrive 480ms ease-out 1; }
+    .is-armed .sl-step:not(:last-child)::after { clip-path: inset(0 0 100% 0); transition: clip-path var(--flow-draw, 420ms) ease-out; }
+    .is-armed .sl-step.is-linked:not(:last-child)::after { clip-path: inset(0); }
+    .is-armed .sl-link { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset var(--flow-draw, 420ms) cubic-bezier(.4, 0, .2, 1); }
+    .is-armed .sl-head { opacity: 0; transition: opacity 100ms ease-out calc(var(--flow-draw, 420ms) - 60ms); }
+    .is-armed .is-drawn .sl-link { stroke-dashoffset: 0; opacity: 1; }
+    .is-armed .is-drawn .sl-head { opacity: 1; }
+    /* 長さ0の破線と丸い端で、線の上を進む点を描く */
+    .is-armed .is-drawn .sl-packet { display: block; stroke: #c7352f; stroke-width: 9; stroke-dasharray: 0 2; animation: sl-packet var(--flow-draw, 420ms) cubic-bezier(.4, 0, .2, 1) 1 both; }
+  }
+  @keyframes sl-packet { 0% { stroke-dashoffset: 0; opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+  @keyframes sl-arrive { 0% { box-shadow: 0 0 0 0 rgba(15, 76, 92, .28); } 100% { box-shadow: 0 0 0 10px rgba(15, 76, 92, 0); } }
 </style>
