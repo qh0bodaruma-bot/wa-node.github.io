@@ -22,5 +22,23 @@ fr: {
 }
 }[lang];
 ---
-<section id="delivery-checks" class="delivery-checks"><h2>{c.whyEyebrow}</h2><p>{c.whyLead}</p><dl>{c.whyChecks.map(([title, description]) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl><p>{c.whyClose}</p></section>
-<style>.delivery-checks{margin-block:3rem;scroll-margin-top:7rem}.delivery-checks dl>div{padding:1rem 0;border-top:1px solid var(--rule,#ddd)}.delivery-checks dt{font-weight:700}.delivery-checks dd{margin:.5rem 0 0;line-height:1.9}</style>
+<section id="delivery-checks" class="delivery-checks"><h2>{c.whyEyebrow}</h2><p>{c.whyLead}</p><dl data-flow-trace data-flow-draw="220">{c.whyChecks.map(([title, description]) => <div data-flow-step><dt>{title}</dt><dd>{description}</dd></div>)}</dl><p>{c.whyClose}</p></section>
+<style>.delivery-checks{margin-block:3rem;scroll-margin-top:7rem}.delivery-checks dl>div{padding:1rem 0;border-top:1px solid var(--rule,#ddd)}.delivery-checks dt{font-weight:700}.delivery-checks dd{margin:.5rem 0 0;line-height:1.9}
+  /* 確認の印：トップの「納品前に確認すること」と同じ形。四角は ::before、チェックは ::after */
+  .delivery-checks dl > div { position: relative; padding-left: 34px; }
+  .delivery-checks dt { line-height: 1.8; }
+  .delivery-checks dl > div::before,
+  .delivery-checks dl > div::after { content: ""; position: absolute; left: 0; top: calc(1rem + .9em - 10px); box-sizing: border-box; width: 20px; height: 20px; border-radius: 5px; }
+  .delivery-checks dl > div::before { border: 2px solid #164f4d; background: #164f4d; }
+  .delivery-checks dl > div::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+
+  /* 画面に入った順に、四角が塗られてチェックが左から描かれる（scripts/flow-trace.ts）。隠すのは印だけで、文字は常に表示する */
+  @media screen {
+    .delivery-checks .is-armed > div::before { transition: background-color var(--motion-feedback, 180ms) ease-out, border-color var(--motion-feedback, 180ms) ease-out; }
+    .delivery-checks .is-armed > div:not(.is-lit)::before { border-color: #7f918c; background: #fff; }
+    .delivery-checks .is-armed > div.is-lit::before { animation: check-arrive 280ms var(--motion-ease, ease-out) 1; }
+    .delivery-checks .is-armed > div::after { clip-path: inset(0 100% 0 0); }
+    .delivery-checks .is-armed > div.is-lit::after { clip-path: inset(0); transition: clip-path 240ms cubic-bezier(.4, 0, .2, 1) 80ms; }
+  }
+  @keyframes check-arrive { 0% { transform: scale(.92); } 45% { transform: scale(1.12); } 100% { transform: none; } }
+</style>
