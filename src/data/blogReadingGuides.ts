@@ -21,6 +21,11 @@ interface ReadingGuide {
 }
 
 export const blogReadingGuides: Record<string, ReadingGuide> = {
+  yum6iob5t7: {
+    topic: 'operations',
+    audience: 'LINEと予約台帳で案内や記録が食い違うときの対応を決めたい方へ',
+    points: ['予約枠を確定する場所を決めます。', '予約番号と変更履歴で食い違いを確認します。', '参照する記録・照合キー・判断者を運用メモに残します。'],
+  },
   nvos2_fyx6t: {
     topic: 'operations',
     audience: '休業中もLINEで問い合わせを受け付ける事業者へ',
